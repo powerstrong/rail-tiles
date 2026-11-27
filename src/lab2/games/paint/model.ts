@@ -10,6 +10,8 @@ export type Bottle = readonly number[];
 export interface Puzzle {
   cap: number;
   bottles: readonly Bottle[];
+  /** Name-tag bottles: tags[i] is the only colour bottle i takes (-1 or missing = any colour). */
+  tags?: readonly number[];
 }
 export interface Move {
   from: number;
@@ -29,7 +31,9 @@ export function topRun(b: Bottle): number {
 
 export const isComplete = (b: Bottle, cap: number) => b.length === cap && topRun(b) === cap;
 
-export type PourCheck = 'ok' | 'same' | 'empty' | 'full' | 'color' | 'done';
+export type PourCheck = 'ok' | 'same' | 'empty' | 'full' | 'color' | 'done' | 'tag';
+
+export const tagOf = (p: Puzzle, i: number) => p.tags?.[i] ?? -1;
 
 /** Why a pour is (not) allowed, so the screen can say it in words. */
 export function checkPour(p: Puzzle, from: number, to: number): PourCheck {
@@ -39,6 +43,8 @@ export function checkPour(p: Puzzle, from: number, to: number): PourCheck {
   if (!a.length) return 'empty';
   if (isComplete(a, p.cap)) return 'done';
   if (b.length >= p.cap) return 'full';
+  const t = tagOf(p, to);
+  if (t >= 0 && top(a) !== t) return 'tag';
   if (b.length && top(b) !== top(a)) return 'color';
   return 'ok';
 }
@@ -50,7 +56,7 @@ export function pour(p: Puzzle, from: number, to: number): Puzzle {
   const n = pourAmount(p, from, to);
   const c = top(p.bottles[from]);
   const bottles = p.bottles.map((b, i) => (i === from ? b.slice(0, b.length - n) : i === to ? [...b, ...Array(n).fill(c)] : b));
-  return { cap: p.cap, bottles };
+  return p.tags ? { cap: p.cap, bottles, tags: p.tags } : { cap: p.cap, bottles };
 }
 
 export function solved(p: Puzzle): boolean {
@@ -67,17 +73,18 @@ export function solved(p: Puzzle): boolean {
 /** Legal, useful moves (a pour of a whole one-colour bottle into an empty bottle is skipped: it changes nothing). */
 export function moves(p: Puzzle): Move[] {
   const out: Move[] = [];
-  let emptyTried = false;
   for (let from = 0; from < p.bottles.length; from++) {
     const a = p.bottles[from];
     if (!a.length || isComplete(a, p.cap)) continue;
-    const uniform = topRun(a) === a.length;
-    emptyTried = false;
+    // A one-colour bottle moved into an empty one changes nothing (unless it lands in its own name-tag bottle).
+    const uniform = topRun(a) === a.length && tagOf(p, from) < 0;
+    const emptyTried = new Set<number>();
     for (let to = 0; to < p.bottles.length; to++) {
       if (checkPour(p, from, to) !== 'ok') continue;
       if (!p.bottles[to].length) {
-        if (uniform || emptyTried) continue; // all empty bottles are the same
-        emptyTried = true;
+        const t = tagOf(p, to);
+        if ((uniform && t < 0) || emptyTried.has(t)) continue; // empty bottles with the same tag are the same
+        emptyTried.add(t);
       }
       out.push({ from, to });
     }
@@ -86,7 +93,7 @@ export function moves(p: Puzzle): Move[] {
 }
 
 /** Bottles are interchangeable for the solver, so the key ignores their order. */
-export const keyOf = (p: Puzzle) => p.bottles.map((b) => b.join('')).sort().join('|');
+export const keyOf = (p: Puzzle) => p.bottles.map((b, i) => `${p.tags && p.tags[i] >= 0 ? `${p.tags[i]}:` : ''}${b.join('')}`).sort().join('|');
 
 /** Admissible estimate: every pour removes at most one colour run in total. */
 export function estimate(p: Puzzle): number {
@@ -110,7 +117,7 @@ export function solve(p: Puzzle, limit = 400000): { par: number; path: Move[] } 
 /** True only when no pour order can finish from here any more (searched to the end). */
 export const deadEnd = (p: Puzzle, limit = 60000) => search(p, limit) === 'dead';
 
-function search(p: Puzzle, limit: number): { par: number; path: Move[] } | 'dead' | 'limit' {
+export function search(p: Puzzle, limit: number): { par: number; path: Move[] } | 'dead' | 'limit' {
   if (solved(p)) return { par: 0, path: [] };
   interface Node { p: Puzzle; g: number; f: number; prev: Node | null; move: Move | null }
   const startNode: Node = { p, g: 0, f: estimate(p), prev: null, move: null };
@@ -151,13 +158,42 @@ export function hint(p: Puzzle): Move | null {
   return r && r.path.length ? r.path[0] : null;
 }
 
-/** ★★★ at par, ★★ within 3 extra pours, ★ otherwise. */
-export function starsFor(movesUsed: number, par: number): LabStars {
-  return movesUsed <= par ? 3 : movesUsed <= par + 3 ? 2 : 1;
+/**
+ * The hint button: the next pour of a shortest finish, 'dead' when no order can finish any more
+ * (searched to the end), or 'limit' when the search gave up (never said as "stuck").
+ */
+export function hintFor(p: Puzzle, limit = 60000): Move | 'dead' | 'limit' {
+  const r = search(p, limit);
+  if (r === 'dead' || r === 'limit') return r;
+  return r.path.length ? r.path[0] : 'dead';
+}
+
+/** How many undos get from the last state back to one that can still finish (0 when it is not stuck). */
+export function undosNeeded(states: readonly Puzzle[], limit = 60000): number {
+  for (let k = 0; k < states.length; k++) {
+    const q = states[states.length - 1 - k];
+    if (solved(q) || !deadEnd(q, limit)) return k;
+  }
+  return states.length - 1;
+}
+
+/** Most pours that still give ★★★ and ★★: honest play gets a little room above the fewest pours. */
+export function starLimits(par: number): { three: number; two: number } {
+  const three = Math.max(par + 2, Math.ceil(par * 1.2));
+  return { three, two: Math.max(three + 2, Math.ceil(par * 1.6)) };
+}
+
+/** ★★★ within starLimits().three, ★★ within .two, ★ otherwise. Using a hint caps it at ★★. */
+export function starsFor(movesUsed: number, par: number, hinted = false): LabStars {
+  const { three, two } = starLimits(par);
+  const s: LabStars = movesUsed <= three ? 3 : movesUsed <= two ? 2 : 1;
+  return hinted ? (Math.min(s, 2) as LabStars) : s;
 }
 
 /** Parse 'RB.R.' style rows used in stage data: one string per bottle, bottom first, letters = colours. */
 export const COLOUR_LETTERS = 'RBYGPOKC';
+export const parseTags = (tags: string | undefined, n: number): number[] | undefined =>
+  tags ? Array.from({ length: n }, (_, i) => (tags[i] && tags[i] !== '.' ? COLOUR_LETTERS.indexOf(tags[i]) : -1)) : undefined;
 export function parseBottles(rows: readonly string[]): number[][] {
   return rows.map((r) => [...r].map((ch) => {
     const i = COLOUR_LETTERS.indexOf(ch);
