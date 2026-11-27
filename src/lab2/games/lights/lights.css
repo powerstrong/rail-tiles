@@ -1,0 +1,116 @@
+/* 반딧불 정원 끄기. The garden is always a night scene, so it reads the same in light and dark mode. */
+.lights-garden {
+  position: relative;
+  border-radius: 20px;
+  padding: 2.2cqmin;
+  background: linear-gradient(180deg, #1d2a5a 0%, #183a44 60%, #1b4a3a 100%);
+  box-shadow: var(--shadow), inset 0 -10px 20px #0004;
+  overflow: hidden;
+}
+.lights-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--w), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--h), minmax(0, 1fr));
+  gap: 1.4cqmin;
+}
+.lights-cell, .lights-rock {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  background: #ffffff10;
+  display: grid;
+  place-items: center;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.lights-rock { background: none; }
+.lights-rock svg { width: 82%; height: 82%; }
+.lights-stone { fill: #6f7a83; stroke: #2d343a; stroke-width: 1.5; }
+.lights-moss { fill: none; stroke: #6fbf73; stroke-width: 4; stroke-linecap: round; }
+.lights-cell.on { background: radial-gradient(circle, #ffd76a55 0%, #ffd76a1a 55%, #ffffff10 75%); }
+.lights-cell:active { transform: scale(0.94); }
+.lights-cell:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+.lights-flip { width: 86%; height: 86%; display: grid; place-items: center; }
+.lights-flip.go { animation: lights-flip 0.28s ease-out; }
+@keyframes lights-flip {
+  0% { transform: scale(0.7) rotate(-8deg); }
+  60% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: none; }
+}
+.lights-lantern { width: 100%; height: 100%; overflow: visible; }
+.lights-string { stroke: #c9b48a; stroke-width: 1.6; }
+.lights-cap { fill: #7a4a2a; }
+.lights-body { fill: #4a5378; stroke: #2a3050; stroke-width: 1.4; transition: fill 0.15s; }
+.lights-rib { fill: none; stroke: #00000030; stroke-width: 1.1; }
+.lights-face { fill: #1f2440; stroke: #1f2440; stroke-width: 1.3; stroke-linecap: round; }
+.lights-face path { fill: none; }
+.lights-blush { fill: #ff8a8a; stroke: none; opacity: 0.8; }
+.on .lights-body { fill: #ffd25a; stroke: #e39b2b; filter: drop-shadow(0 0 5px #ffd25acc); }
+.on .lights-face { fill: #6b3b12; stroke: #6b3b12; }
+.lights-cell:not(.on) .lights-face { stroke: #c8cff0; }
+/* A firefly dancing beside each lit lantern. */
+.lights-cell.on::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  right: 14%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ff9a;
+  box-shadow: 0 0 6px 2px #e8ff6a;
+  animation: lights-buzz 2.4s ease-in-out infinite;
+}
+@keyframes lights-buzz {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(-180%, 140%); opacity: 0.5; }
+}
+.lights-cell.hint {
+  box-shadow: 0 0 0 3px #fff, 0 0 18px 4px #9fd2ff;
+  animation: lights-hint 0.9s ease-in-out infinite alternate;
+}
+@keyframes lights-hint { to { box-shadow: 0 0 0 5px #9fd2ff, 0 0 26px 8px #9fd2ff; } }
+.lights-over { color: #d9534f; }
+.lights-part { white-space: nowrap; }
+
+/* Clear: the garden dims, the moon rises, the fireflies fly home. */
+.lights-garden.done .lights-grid { animation: lights-sleep 0.9s ease-out forwards; }
+@keyframes lights-sleep { to { filter: brightness(0.75) saturate(0.8); } }
+.lights-sky { position: absolute; inset: 0; pointer-events: none; container-type: size; }
+.lights-moon {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  font-size: 34cqmin;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 18px #fff6b0);
+  animation: lights-moon 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes lights-moon { from { transform: translate(-50%, 10%) scale(0.3); opacity: 0; } }
+.lights-sky i {
+  position: absolute;
+  bottom: 6%;
+  left: calc(6% + var(--k) * 8%);
+  width: max(6px, 2.2cqmin);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ff9a;
+  box-shadow: 0 0 8px 3px #e8ff6a;
+  opacity: 0;
+  animation: lights-fly 1.6s ease-out calc(var(--k) * 0.07s) forwards;
+}
+@keyframes lights-fly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc((var(--k) - 5.5) * 3cqmin), -90cqh); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights-flip.go, .lights-cell.on::after, .lights-cell.hint, .lights-moon, .lights-sky i, .lights-garden.done .lights-grid { animation: none; }
+  .lights-sky i { display: none; }
+}
