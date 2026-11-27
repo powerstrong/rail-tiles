@@ -1,0 +1,72 @@
+/* 섬 다리 놓기. All sizes inside the SVG are in cells (viewBox = columns × rows). */
+.bridges-svg {
+  --bridges-sea: #cbeefb;
+  --bridges-sea-edge: #8fd3ef;
+  --bridges-wave: #ffffffcc;
+  --bridges-sand: #f6dfa8;
+  --bridges-sand-edge: #d9b26a;
+  --bridges-grass: #7cc36b;
+  --bridges-full: #9fe08a;
+  --bridges-full-edge: #4d9c48;
+  --bridges-over: #ffb3a7;
+  --bridges-over-edge: #d9483b;
+  --bridges-wood: #a56a3c;
+  --bridges-wood-hi: #e0a874;
+  --bridges-num: #3b2a1a;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+}
+html[data-theme='dark'] .bridges-svg {
+  --bridges-sea: #1f4b62;
+  --bridges-sea-edge: #2f6d8c;
+  --bridges-wave: #9fd7f055;
+  --bridges-wood: #c98e5c;
+  --bridges-wood-hi: #f0c08f;
+}
+.bridges-sea { fill: var(--bridges-sea); stroke: var(--bridges-sea-edge); stroke-width: 0.04; }
+.bridges-wave { fill: none; stroke: var(--bridges-wave); stroke-width: 0.045; stroke-linecap: round; }
+
+/* bridges: a dark rail under light planks */
+.bridges-rail { stroke: var(--bridges-wood); stroke-width: 0.17; stroke-linecap: round; }
+.bridges-plank { stroke: var(--bridges-wood-hi); stroke-width: 0.11; stroke-dasharray: 0.07 0.06; }
+.bridges-bridge { animation: bridges-in 0.18s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes bridges-in { from { opacity: 0; transform: scale(0.6); } }
+.bridges-bridge.blocked .bridges-rail, .bridges-bridge.wrong .bridges-rail { stroke: var(--bridges-over-edge); animation: bridges-blink 0.5s ease-in-out 3; }
+.bridges-bridge.wrong .bridges-plank { stroke: var(--bridges-over); }
+@keyframes bridges-blink { 50% { opacity: 0.25; } }
+.bridges-ghost .bridges-rail { stroke: var(--lab2-color); stroke-width: 0.2; opacity: 0.9; }
+.bridges-ghost .bridges-plank { stroke: #fff; stroke-dasharray: 0.12 0.08; opacity: 0.9; }
+.bridges-ghost.remove .bridges-rail { stroke: var(--bridges-over-edge); stroke-dasharray: 0.1 0.1; }
+.bridges-ghost.hint { animation: bridges-blink 0.9s ease-in-out infinite; }
+.bridges-nowhere { fill: none; stroke: var(--bridges-over-edge); stroke-width: 0.05; stroke-dasharray: 0.08 0.08; }
+
+/* islands */
+.bridges-island { cursor: pointer; outline: none; }
+.bridges-pop { transition: transform 0.15s; }
+.bridges-ring { fill: transparent; stroke: transparent; stroke-width: 0.06; }
+.bridges-sand { fill: var(--bridges-sand); stroke: var(--bridges-sand-edge); stroke-width: 0.05; transition: fill 0.2s, stroke 0.2s; }
+.bridges-grass { fill: var(--bridges-grass); opacity: 0.85; }
+.bridges-num { font-size: 0.46px; font-weight: 900; fill: var(--bridges-num); pointer-events: none; }
+.bridges-island.full .bridges-sand { fill: var(--bridges-full); stroke: var(--bridges-full-edge); }
+.bridges-island.full .bridges-pop { animation: bridges-pop 0.3s ease-out; }
+.bridges-island.over .bridges-sand { fill: var(--bridges-over); stroke: var(--bridges-over-edge); }
+.bridges-island.over .bridges-pop { animation: bridges-shake 0.3s; }
+.bridges-island.sel .bridges-ring, .bridges-island.glow .bridges-ring, .bridges-island:focus-visible .bridges-ring { stroke: var(--lab2-color); fill: color-mix(in srgb, var(--lab2-color) 25%, transparent); }
+.bridges-island.sel .bridges-pop { transform: scale(1.1); }
+@keyframes bridges-pop { 40% { transform: scale(1.18); } }
+@keyframes bridges-shake { 25% { transform: translateX(-0.06px); } 75% { transform: translateX(0.06px); } }
+
+/* clear: bridges turn gold, islands hop one after another, sparkles */
+.bridges-svg.won .bridges-rail { stroke: #e7a521; transition: stroke 0.4s; }
+.bridges-svg.won .bridges-plank { stroke: #ffe58a; }
+.bridges-svg.won .bridges-island .bridges-pop { animation: bridges-hop 0.5s ease-out calc(var(--i) * 0.05s) 2 both; }
+@keyframes bridges-hop { 40% { transform: translateY(-0.18px) scale(1.12); } }
+.bridges-spark { font-size: 0.4px; fill: #f2b01e; pointer-events: none; animation: bridges-spark 0.9s ease-out calc(var(--i) * 0.05s) both; }
+@keyframes bridges-spark { from { opacity: 0; transform: translateY(0.2px); } 50% { opacity: 1; } to { opacity: 0.9; transform: translateY(-0.05px); } }
+@media (prefers-reduced-motion: reduce) {
+  .bridges-svg *, .bridges-svg.won * { animation: none !important; }
+}
