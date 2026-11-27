@@ -1,0 +1,200 @@
+/* 동물 친구 스도쿠. Classes start with asd- (animalsudoku). Theme tokens keep dark mode readable.
+   Sizes come from layout.ts (grid side, palette rows × columns) through CSS variables. */
+.asd-root {
+  --gap: 8px;
+  --pc: var(--n);
+  --pr: 1;
+  --frame: color-mix(in srgb, var(--lab2-color) 45%, var(--ink));
+  --r0: color-mix(in srgb, #ffd7b0 75%, var(--card));
+  --r1: color-mix(in srgb, #bfe6d8 75%, var(--card));
+  --r2: color-mix(in srgb, #d9ccf5 75%, var(--card));
+  --r3: color-mix(in srgb, #fbe3a0 75%, var(--card));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.asd-root.side { flex-direction: row; }
+.asd-gridwrap { position: relative; flex: none; width: 100%; aspect-ratio: 1; min-width: 0; min-height: 0; }
+.asd-root.side .asd-gridwrap { width: auto; height: 100%; }
+.asd-grid {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  padding: calc(var(--edge) / 2);
+  border-radius: calc(var(--edge) * 3);
+  background: var(--frame);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.asd-cell {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 0 solid var(--frame);
+  border-radius: 0;
+  background: var(--r0);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.asd-cell.rc1 { background: var(--r1); }
+.asd-cell.rc2 { background: var(--r2); }
+.asd-cell.rc3 { background: var(--r3); }
+.asd-tile {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: stretch;
+  padding: 5%;
+  border-radius: 18%;
+  background: var(--card);
+  transition: transform 0.1s;
+}
+.asd-cell:active .asd-tile { transform: scale(0.93); }
+/* Friends that were there from the start sit on the room colour; your own get a white tile with a ring. */
+.asd-cell.given .asd-tile { background: transparent; }
+.asd-cell.mine .asd-tile { box-shadow: inset 0 0 0 max(2px, 0.06em) color-mix(in srgb, var(--lab2-color) 75%, #fff); }
+.asd-cell.diag:not(.given) .asd-tile { background: color-mix(in srgb, #fff3b0 65%, var(--card)); }
+.asd-cell.same .asd-tile { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--lab2-color) 85%, #fff); background: color-mix(in srgb, var(--lab2-color) 16%, var(--card)); }
+.asd-cell.unit .asd-tile { background: color-mix(in srgb, #fff3a6 80%, var(--card)); }
+.asd-cell.unit.given .asd-tile { background: color-mix(in srgb, #fff3a6 55%, transparent); }
+.asd-cell.why .asd-tile { box-shadow: inset 0 0 0 3px #e5484d; }
+.asd-cell.bad .asd-tile { background: #ffb3b3; }
+.asd-cell.bad .asd-face { animation: asd-shake 0.35s; }
+.asd-cell.hint .asd-tile, .asd-cell.hint-wrong .asd-tile { outline: 3px solid #ffb300; outline-offset: -3px; animation: asd-blink 0.9s ease-in-out infinite alternate; }
+.asd-cell.hint-wrong .asd-tile { outline-color: #e5484d; }
+.asd-cell.spark0 .asd-tile, .asd-cell.spark1 .asd-tile { animation: asd-spark0 0.7s ease-out; }
+.asd-cell.spark1 .asd-tile { animation-name: asd-spark1; }
+.asd-face { width: 100%; height: 100%; min-width: 0; min-height: 0; display: block; }
+.asd-nope { place-self: center; }
+.asd-face.pop { animation: asd-pop 0.25s ease-out; }
+.asd-face.ghost { opacity: 0.4; }
+.asd-nope { color: #e5484d; font-weight: 900; font-size: calc(var(--g, 300px) / var(--n) * 0.45); line-height: 1; opacity: 0.8; }
+
+/* pencil marks */
+.asd-marks { width: 100%; height: 100%; display: grid; gap: 4%; }
+.asd-marks.c2 { grid-template-columns: repeat(2, 1fr); }
+.asd-marks.c3 { grid-template-columns: repeat(3, 1fr); }
+.asd-marks > span { display: grid; place-items: center; min-width: 0; min-height: 0; }
+.asd-marks svg { width: 100%; height: 100%; }
+.asd-marks.small { position: relative; display: block; }
+.asd-mark-big { position: absolute; left: 19%; top: 0; width: 62%; height: 62%; opacity: 0.6; }
+.asd-marks.small > .asd-dots { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 6%; }
+.asd-dots i { display: block; width: 26%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px #0004; }
+
+/* diagonals: a dashed gold line over the board */
+.asd-diag { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.asd-diag path { fill: none; stroke: #f0b400; stroke-width: 0.9; stroke-dasharray: 2.2 2.2; opacity: 0.75; vector-effect: non-scaling-stroke; stroke-width: 3px; }
+
+/* palette */
+.asd-palette {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  /* tracks are set from Screen.tsx in half-steps so a short last line (5 = 3 + 2) sits in the middle */
+  gap: var(--gap);
+}
+.asd-root.side .asd-palette { row-gap: 0; }
+.asd-root.side .asd-pick { margin: calc(var(--gap) / 2) 0; }
+.asd-pick {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8%;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--line);
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.asd-pick svg { height: 100%; width: 100%; max-width: 96px; max-height: 96px; min-height: 0; }
+.asd-pick { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.asd-pick.on { border-color: var(--lab2-color); background: color-mix(in srgb, var(--lab2-color) 22%, var(--card)); transform: translateY(-2px); }
+.asd-pick.full svg { opacity: 0.45; }
+.asd-check {
+  position: absolute;
+  right: 4%;
+  top: 4%;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  background: #2fa463;
+  border-radius: 999px;
+  width: 1.6em;
+  height: 1.6em;
+  display: grid;
+  place-items: center;
+}
+.asd-root.side .asd-pick { padding: 4px; }
+.asd-root.side .asd-pick.on { transform: none; }
+
+/* clear: every friend hops in a wave, the stage's emoji bursts out, chapter end gives a sticker */
+.asd-root.won .asd-face { animation: asd-hop 0.6s ease-in-out var(--d) 2; }
+.asd-root.won .asd-grid { animation: asd-glow 1.2s ease-out; }
+.asd-burst { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; }
+.asd-burst span { grid-area: 1 / 1; font-size: clamp(20px, 8%, 44px); opacity: 0; animation: asd-burst 1.1s ease-out forwards; }
+.asd-sticker {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 38%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  padding: 6% 4% 3%;
+  border-radius: 24px;
+  background: var(--card);
+  border: 4px dashed var(--lab2-color);
+  box-shadow: var(--shadow);
+  animation: asd-sticker 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.asd-sticker svg { width: 100%; aspect-ratio: 1; }
+.asd-sticker b { font-size: 16px; font-weight: 900; color: var(--lab2-color); }
+
+@keyframes asd-pop { from { transform: scale(0.4); } 70% { transform: scale(1.15); } }
+@keyframes asd-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12%) rotate(-8deg); } 75% { transform: translateX(12%) rotate(8deg); } }
+@keyframes asd-blink { to { outline-color: transparent; } }
+@keyframes asd-hop { 40% { transform: translateY(-18%) scale(1.1); } }
+@keyframes asd-glow { 40% { box-shadow: 0 0 0 12px #ffd93d88; } }
+@keyframes asd-spark0 { 30% { background: #fff6a8; transform: scale(1.06); } }
+@keyframes asd-spark1 { 30% { background: #fff6a8; transform: scale(1.06); } }
+@keyframes asd-burst {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(0.4); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-170%) scale(1.3); }
+}
+@keyframes asd-sticker { from { transform: scale(0) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .asd-root.won .asd-face, .asd-face.pop, .asd-cell.bad .asd-face, .asd-cell .asd-tile, .asd-root.won .asd-grid, .asd-burst span, .asd-sticker { animation: none !important; }
+  .asd-burst { display: none; }
+}
+
+/* Reserve two lines for the message so the board never jumps when a hint or tip wraps. */
+.lab2-layout:has(.asd-root) .lab2-status { min-height: 2.7em; display: grid; place-items: center; line-height: 1.3; }
+@media (max-height: 480px) {
+  .lab2-layout:has(.asd-root) .lab2-status { min-height: 0; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@container lab2stage (min-width: 540px) and (min-aspect-ratio: 6 / 5) {
+  .lab2-layout:has(.asd-root) .lab2-status { place-items: end start; font-size: 17px; }
+}
+
+html[data-theme='dark'] .asd-root {
+  --r0: color-mix(in srgb, #ffb877 26%, var(--card));
+  --r1: color-mix(in srgb, #6fd3b0 24%, var(--card));
+  --r2: color-mix(in srgb, #a98bf0 26%, var(--card));
+  --r3: color-mix(in srgb, #f0c64a 24%, var(--card));
+}
+html[data-theme='dark'] .asd-cell.bad .asd-tile { background: #8a3434; }
+html[data-theme='dark'] .asd-cell.unit .asd-tile { background: color-mix(in srgb, #ffe066 28%, var(--card)); }
+html[data-theme='dark'] .asd-cell.diag:not(.given) .asd-tile { background: color-mix(in srgb, #ffe066 16%, var(--card)); }
