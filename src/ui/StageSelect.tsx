@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react';
 import type { Chapter } from '../stages/stages';
 import type { Stars } from '../engine/stars';
 import { withObject } from './korean';
@@ -107,8 +107,21 @@ export function StarRow({ count, className }: { count: number; className?: strin
 
 export function StageSelect({ stages, heading = '스테이지 선택', theme, chapters, stars, cleared, allCleared, onPick, onBack, onStory, onFarewell, daily, collection }: Props) {
   const totalStars = stages.reduce((sum, s) => sum + (stars[s.id] ?? 0), 0);
+  // The stage to play next: the first open one not cleared yet (a main stage before a bonus).
+  const open = stages.map((_, i) => i).filter((i) => !cleared.has(stages[i].id) && isUnlocked(stages, cleared, i));
+  const next = open.find((i) => !isBonus(stages[i])) ?? open[0];
+  const nextChapter = next === undefined ? undefined : chapters.find((c) => next >= c.start && next < c.start + c.count);
+  const list = useRef<HTMLElement>(null);
+  // Coming back from a stage deep in a world: show the next card instead of the top of the list.
+  useLayoutEffect(() => {
+    const card = next === undefined ? null : list.current?.querySelector<HTMLElement>(`[data-stage-index="${next}"]`);
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    if (box.bottom > window.innerHeight - 96) window.scrollTo({ top: window.scrollY + box.top - window.innerHeight / 2 + box.height / 2, behavior: 'instant' });
+    // Only on arrival: playing on in another tab must not move the list under the finger.
+  }, []);
   return (
-    <main className={`select ${theme ?? ''}`}>
+    <main className={`select ${theme ?? ''}`} ref={list}>
       <header className="select-head">
         <button className="icon-btn" onClick={onBack} aria-label="여행지 목록으로">
           <svg viewBox="0 0 24 24" aria-hidden>
@@ -164,6 +177,7 @@ export function StageSelect({ stages, heading = '스테이지 선택', theme, ch
                   <li key={stage.id}>
                     <button
                       className={`stage-card ${done ? 'done' : ''} ${unlocked ? '' : 'locked'} ${kind}`}
+                      data-stage-index={i}
                       disabled={!unlocked}
                       onClick={() => onPick(i)}
                       aria-label={`챕터 ${ch.number} 스테이지 ${k + 1} ${stage.title}${done ? `, 별 ${stars[stage.id]}개` : unlocked ? '' : ', 잠김'}`}
@@ -188,6 +202,13 @@ export function StageSelect({ stages, heading = '스테이지 선택', theme, ch
           </section>
         );
       })}
+      {next !== undefined && nextChapter && (
+        <div className="select-next">
+          <button className="primary" onClick={() => onPick(next)} aria-label={`다음 판 바로 하기: ${nextChapter.number}-${next - nextChapter.start + 1}`}>
+            <span aria-hidden>▶</span> {nextChapter.number}-{next - nextChapter.start + 1} <span className="select-next-title">{stages[next].title}</span>
+          </button>
+        </div>
+      )}
     </main>
   );
 }

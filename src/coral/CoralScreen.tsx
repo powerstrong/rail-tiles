@@ -26,7 +26,11 @@ export function CoralScreen({ stage, hasNext, bestStars, onBack, onNext, onClear
     return { ...g, history: [...g.history, next], hint: null, revision: g.revision + 1, waveFrom: state.mask, note: gain >= 4 ? `${gain}칸이 차례차례! 큰 물결이 이어졌어요!` : gain ? `${gain}칸의 새 친구를 만났어요.` : '색이 바뀌었어요. +숫자가 있는 색은 새 친구를 만나요.' };
   }, { history: [reef.initial()], hinted: false, hint: null, revision: 0, note: '', waveFrom: null });
   const state = game.history.at(-1)!, moves = game.history.length - 1, won = reef.won(state);
-  const [over, setOver] = useState<number | null>(null), [help, setHelp] = useState(false), [muted, setMute] = useState(isMuted);
+  // The colour being looked at: a focused button wins over one the mouse happens to rest on
+  // (the next stage can appear under a resting pointer and fake a hover).
+  const [hovered, setOver] = useState<number | null>(null), [focused, setFocused] = useState<number | null>(null);
+  const over = focused ?? hovered;
+  const [help, setHelp] = useState(false), [muted, setMute] = useState(isMuted);
   const [busy, setBusy] = useState(false);
   const worker = useRef<Worker | null>(null), timeout = useRef<ReturnType<typeof setTimeout>>();
   const hintRequest = useRef(0);
@@ -68,7 +72,7 @@ export function CoralScreen({ stage, hasNext, bestStars, onBack, onNext, onClear
     } catch { done(null); }
   };
   const choose = (color: number) => { if (reef.move(state, color)) play('splash'); dispatch({ type: 'move', color }); };
-  return <main className="coral-play">
+  return <main className="coral-play play-fit">
     <header className="coral-top"><button onClick={onBack} aria-label="스테이지 고르기">←</button><span><CoralEmblem />무지개 산호초</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMute(!muted); }}>{muted ? '♪ 꺼짐' : '♪ 켜짐'}</button></header>
     <div className="coral-heading"><p>{chapter.number}장 · {chapter.title} <span>{stage.number} / 30</span></p><h1 tabIndex={-1} ref={heading}>{stage.title}</h1>{bestStars > 0 && <span className="coral-best">최고 <StarRow count={bestStars} /></span>}</div>
     <div className="coral-goal"><p>{chapter.number === 1 ? '깃발에서 같은 색 이웃을 쭉 이어요.' : chapter.number === 2 ? '가운데 깃발에서 사방으로 이어요.' : '바위는 두고, 산호를 모두 이어요.'}</p><button onClick={() => setHelp(!help)} aria-expanded={help}>규칙 {help ? '−' : '+'}</button></div>
@@ -95,14 +99,14 @@ export function CoralScreen({ stage, hasNext, bestStars, onBack, onNext, onClear
     <div className="coral-palette" role="group" aria-label="퍼뜨릴 색 고르기" style={{ gridTemplateColumns: `repeat(${reef.palette.length}, minmax(0, 1fr))` }}>
       {reef.palette.map(color => {
         const gain = count(reef.expand(state.mask, color)) - count(state.mask), current = color === state.color;
-        return <button key={color} className={`coral-color${game.hint === color ? ' is-hint' : ''}`} style={{ '--pigment': COLORS[color] } as CSSProperties} disabled={current || won} aria-label={`${COLOR_NAMES[color]} ${SYMBOLS[color]}, ${current ? '현재 색' : `고르면 ${gain}칸 커져요`}`} data-color={color} onClick={() => choose(color)} onPointerEnter={() => setOver(color)} onPointerLeave={() => setOver(null)} onFocus={() => setOver(color)} onBlur={() => setOver(null)}>
+        return <button key={color} className={`coral-color${game.hint === color ? ' is-hint' : ''}`} style={{ '--pigment': COLORS[color] } as CSSProperties} disabled={current || won} aria-label={`${COLOR_NAMES[color]} ${SYMBOLS[color]}, ${current ? '현재 색' : `고르면 ${gain}칸 커져요`}`} data-color={color} onClick={() => choose(color)} onPointerEnter={() => setOver(color)} onPointerLeave={() => setOver(o => (o === color ? null : o))} onFocus={() => setFocused(color)} onBlur={() => setFocused(null)}>
           <span className="coral-swatch"><Pigment color={color} /></span><span>{COLOR_NAMES[color]}</span><strong>{current ? '지금' : `+${gain}칸`}</strong>
         </button>;
       })}
     </div>
     </BoardFirst>
-    <div className="coral-feedback" role="status" aria-live="polite">{won ? '모든 산호가 한 색! 무지개 정원이 반짝여요.' : game.note || '어떤 색이 더 멀리 이어질까요? +숫자를 살펴봐요.'}{game.hinted && <small>힌트 사용 · 이번 완성은 최대 ★★</small>}</div>
-    <div className="coral-tools" aria-label="퍼즐 도움 도구"><button disabled={!moves} onClick={() => { play('erase'); dispatch({ type: 'undo' }); }}>↶ 되돌리기</button><button onClick={() => { dispatch({ type: 'reset' }); showBoard(); }}>↻ 처음부터</button><button disabled={won || busy} aria-busy={busy} onClick={requestHint}>{busy ? '찾는 중…' : '한 걸음 힌트'}</button></div>
+    <div className="coral-feedback play-keep" role="status" aria-live="polite">{won ? '모든 산호가 한 색! 무지개 정원이 반짝여요.' : game.note || '어떤 색이 더 멀리 이어질까요? +숫자를 살펴봐요.'}{game.hinted && <small>힌트 사용 · 이번 완성은 최대 ★★</small>}</div>
+    <div className="coral-tools play-keep" aria-label="퍼즐 도움 도구"><button disabled={!moves} onClick={() => { play('erase'); dispatch({ type: 'undo' }); }}>↶ 되돌리기</button><button onClick={() => { dispatch({ type: 'reset' }); showBoard(); }}>↻ 처음부터</button><button disabled={won || busy} aria-busy={busy} onClick={requestHint}>{busy ? '찾는 중…' : '한 걸음 힌트'}</button></div>
     {won && <StageCompletion className="coral-clear" stars={starsFor(moves, stage.par, game.hinted)} hasNext={hasNext} onNext={onNext} onBack={onBack} nextClassName="coral-primary" note={clearNote} />}
   </main>;
 }

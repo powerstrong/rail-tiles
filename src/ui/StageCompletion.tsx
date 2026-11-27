@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import { StarRow } from './StageSelect';
+import { FIT_QUERY } from './BoardFirst';
 
 /** Shared success content; recording, sound and board celebrations stay with each game. */
 export function StageCompletion({ stars, hasNext, onNext, onBack, className, nextClassName,
@@ -17,9 +18,11 @@ export function StageCompletion({ stars, hasNext, onNext, onBack, className, nex
     const button = card.current?.querySelector<HTMLButtonElement>('button');
     button?.focus({ preventScroll: true });
     // Reveal the whole card so its stars and the focused button's outline stay visible.
-    if (scroll) card.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+    // A fitted phone play screen (`.play-fit`) makes room for the card itself: no scroll there.
+    const fitted = !!card.current?.closest('.play-fit') && window.matchMedia(FIT_QUERY).matches;
+    if (scroll && !fitted) card.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }, [overlay, scroll]);
-  return <section ref={card} className={className} aria-label="스테이지 완료">
+  return <section ref={card} className={`${className} stage-clear${overlay ? '' : ' play-keep'}`} aria-label="스테이지 완료">
     <StarRow count={stars} className="result-stars" />
     {children}
     {notice && <p className="clear-note">{notice}</p>}

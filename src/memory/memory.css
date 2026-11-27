@@ -77,3 +77,4 @@
 .memory-postcard-large svg { aspect-ratio: 8 / 5; height: auto; }
 .memory-postcard-large figcaption { padding: 8px; font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) { .memory-postcard-covers span { transition: none; } }
+.memory-heading h1:focus { outline: none; }

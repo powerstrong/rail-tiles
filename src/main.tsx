@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
 import './coverScreen.css';
+import './phoneLayout.css';
 import './theme.css';
 import { initializeTheme } from './theme';
 import { listenForInstall } from './ui/InstallButton';

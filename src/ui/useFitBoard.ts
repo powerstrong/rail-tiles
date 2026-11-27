@@ -23,9 +23,14 @@ export function useFitBoard<T extends HTMLElement>() {
       const cs = getComputedStyle(game);
       let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       let shown = 0;
+      // On a wide screen the header and controls stand in a column beside the board
+      // (phoneLayout.css): they do not take height away from it.
+      const column = board.getBoundingClientRect();
       for (const child of flattened(game)) {
         const pos = getComputedStyle(child).position;
         if (pos === 'absolute' || pos === 'fixed' || child.offsetHeight === 0) continue;
+        const box = child.getBoundingClientRect();
+        if (box.left >= column.right - 1 || box.right <= column.left + 1) continue;
         used += child.offsetHeight;
         shown++;
       }

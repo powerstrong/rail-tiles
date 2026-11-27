@@ -110,7 +110,7 @@ export function PuzzleScreen({ stage, bestStars, hasNext, onCleared, onBack, onN
   }, [stage.kind, won]);
   const total = stagesFor(stage.kind).length;
   const progressText = stage.kind === 'bee' ? `방문한 꽃길 ${state.length} / ${stage.terrain!.filter(Boolean).length}` : `${moves}번 움직였어요`;
-  return <main className={`lab lab-play lab-${concept.id}`} style={{ '--lab-accent': `var(--lab-theme-accent, ${concept.color})`, '--lab-wash': `var(--lab-theme-wash, ${concept.wash})`, '--lab-board-ratio': stage.cols / stage.rows, '--lab-board-cols': stage.cols } as CSSProperties}>
+  return <main className={`lab lab-play lab-${concept.id} play-fit`} style={{ '--lab-accent': `var(--lab-theme-accent, ${concept.color})`, '--lab-wash': `var(--lab-theme-wash, ${concept.wash})`, '--lab-board-ratio': stage.cols / stage.rows, '--lab-board-cols': stage.cols } as CSSProperties}>
     <header className="lab-top"><button className="lab-back" onClick={onBack}>← 스테이지 고르기</button><span className="lab-play-world"><span aria-hidden="true">{concept.icon}</span>{concept.title}</span>
       <button className="lab-mute" onClick={toggleMute} aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" />{muted ? <path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5" /> : <path d="M15.5 9 Q17.5 12 15.5 15 M18 6.5 Q22 12 18 17.5" />}</svg></button></header>
     <div className="lab-play-heading"><div><p className="lab-eyebrow">{concept.chapters[Math.floor((stage.number - 1) / 10)]} · {stage.number} / {total}</p><h1 tabIndex={-1} ref={heading}>{stage.title}</h1></div>{bestStars > 0 && <span className="lab-done-tag">✓ 최고 별 {bestStars}개</span>}</div>
@@ -127,7 +127,7 @@ export function PuzzleScreen({ stage, bestStars, hasNext, onCleared, onBack, onN
         {recoveryIndex >= 0 && <button aria-label="마지막으로 풀 수 있던 지점으로 되돌리기" onClick={() => { hint.clear(); dispatch({ type: 'recover', index: recoveryIndex }); }}>풀 수 있던 곳으로 ↶</button>}
       </div> : <div className={`lab-feedback-line${game.note || hint.text ? ' has-message' : ''}`} role="status" aria-live="polite">{game.note || hint.text || (won ? `${concept.cheer} 오늘도 새로운 생각을 찾았어요.` : stage.kind === 'bee' ? '이웃 꽃을 잇고, 직전 꽃으로 되짚어요.' : '두 친구를 함께 집으로 데려가요.')}</div>}
     </div>
-    <div className="lab-tools" aria-label="퍼즐 도움 도구">
+    <div className="lab-tools play-keep" aria-label="퍼즐 도움 도구">
       <button onClick={() => dispatch({ type: 'undo' })} disabled={moves === 0}><span aria-hidden="true">↶</span><span>되돌리기</span></button>
       <button onClick={() => { hint.clear(); setHinted(false); dispatch({ type: 'reset' }); showBoard(); }}><span aria-hidden="true">↻</span><span>처음부터</span></button>
       <button onClick={() => { dispatch({ type: 'clear-note' }); setHinted(true); hint.request(); }} disabled={hint.busy || won} aria-busy={hint.busy}><span aria-hidden="true">{hint.busy ? '◌' : '💡'}</span><span>{hint.busy ? '생각하는 중…' : '한 걸음 힌트'}</span></button>
