@@ -38,6 +38,8 @@
   .route-head { margin-bottom: 2px; gap: 6px; padding-inline: 8px; }
   .route-head h1 { font-size: 18px; }
   .route-guide { margin-bottom: 2px; font-size: 10px; }
+  .route-guide-row { margin: 0 8px 2px; }
+  .route-lab { padding: 0 10px; font-size: 12px; }
   .route-panel { gap: 6px; padding: 4px 8px var(--cover-bottom); }
   .route-card { min-height: 56px; padding: 4px 6px; gap: 6px; }
   .route-card-emblem { width: 36px; height: 36px; }

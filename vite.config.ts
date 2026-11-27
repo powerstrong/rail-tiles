@@ -15,6 +15,17 @@ export default defineConfig({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(buildVersion) },
   plugins: [react(), serviceWorker()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Lab games' chunks are named after their folder (never another "index-*.js").
+        chunkFileNames: (chunk) => {
+          const game = chunk.facadeModuleId?.match(/lab2\/games\/([^/]+)\/(\w+)\.tsx?$/);
+          return game ? `assets/lab2-${game[1]}-${game[2]}-[hash].js` : 'assets/[name]-[hash].js';
+        },
+      },
+    },
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

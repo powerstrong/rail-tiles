@@ -1,0 +1,300 @@
+/* 실험실 (lab2). Uses the shared theme tokens, so dark mode follows automatically. */
+.lab2 {
+  --lab2-color: var(--teal);
+  --lab2-gap: 8px;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  color: var(--ink);
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.lab2-page { min-height: 100dvh; width: min(760px, 100%); }
+.lab2-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex: none; }
+.lab2-head h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(17px, 4.8vw, 22px);
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab2-q { font-size: 20px; font-weight: 900; color: var(--ink); }
+.lab2-pill {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.lab2-lead { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); word-break: keep-all; }
+.lab2-empty, .lab2-loading { padding: 24px 8px; text-align: center; color: var(--ink-soft); font-weight: 800; }
+
+/* ---- game cards */
+.lab2-cards {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.lab2-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--lab2-color);
+}
+.lab2-card-open {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  border-radius: 12px;
+}
+.lab2-emoji {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--lab2-color) 18%, var(--card));
+}
+.lab2-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; word-break: keep-all; }
+.lab2-card-text strong { font-size: 17px; font-weight: 900; }
+.lab2-card-text > span { font-size: 13px; color: var(--ink-soft); }
+.lab2-card-count { flex: none; font-weight: 900; color: var(--ink-soft); font-size: 14px; }
+.lab2-devtag { margin-left: 6px; font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--line); color: var(--ink-soft); }
+.lab2-ratings-btn { width: 100%; min-height: 48px; }
+
+/* ---- feedback faces */
+.lab2-feedback { display: flex; flex-direction: column; gap: 4px; }
+.lab2-feedback.compact { flex-direction: row; align-items: center; gap: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.lab2-feedback-q { font-size: 12px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.lab2-faces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lab2-face {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 22px;
+  line-height: 1;
+}
+.lab2-face small { font-size: 12px; font-weight: 800; }
+.lab2-face[aria-pressed='true'] { border-color: var(--lab2-color); background: color-mix(in srgb, var(--lab2-color) 20%, var(--card)); }
+.lab2-memo-btn { min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--ink-soft); font-weight: 800; font-size: 13px; }
+.lab2-memo { display: flex; gap: 6px; }
+.lab2-memo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.lab2-memo .primary { padding: 8px 16px; font-size: 15px; }
+
+/* ---- stage list */
+.lab2-chapter { margin-bottom: 14px; }
+.lab2-chapter h2 { font-size: 15px; font-weight: 900; color: var(--ink-soft); margin: 0 0 8px; }
+.lab2-stages { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.lab2-stage-btn {
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--line);
+  word-break: keep-all;
+}
+.lab2-stage-btn b { font-size: 22px; font-weight: 900; color: var(--lab2-color); }
+.lab2-stage-btn span { font-size: 12px; font-weight: 800; text-align: center; }
+.lab2-stage-btn.next { outline: 3px solid var(--lab2-color); outline-offset: -3px; }
+.lab2-stage-btn .star-row svg { width: 16px; height: 16px; }
+
+/* ---- play: exactly one screen, no page scroll */
+.lab2-play {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.lab2-play-head { margin-bottom: 6px; }
+.lab2-play-head h1 { color: var(--ink); }
+.lab2-stage { flex: 1; min-height: 0; container: lab2stage / size; position: relative; }
+.lab2-layout {
+  height: 100%;
+  display: grid;
+  gap: var(--lab2-gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'status' 'board' 'controls';
+}
+.lab2-status { grid-area: status; min-height: 22px; text-align: center; font-weight: 800; font-size: 15px; color: var(--ink-soft); word-break: keep-all; }
+.lab2-board { grid-area: board; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+.lab2-board-fit { width: min(100cqw, calc(100cqh * var(--aspect, 1))); aspect-ratio: var(--aspect, 1); }
+.lab2-board-fit > * { width: 100%; height: 100%; }
+.lab2-controls { grid-area: controls; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lab2-controls:empty { display: none; }
+.lab2-tool {
+  min-width: 64px;
+  min-height: 52px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--line);
+}
+.lab2-tool:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.lab2-tool:disabled { opacity: 0.4; }
+.lab2-tool[aria-pressed='true'] { background: var(--lab2-color); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--lab2-color) 60%, #000); }
+.lab2-tool-icon { font-size: 20px; line-height: 1; }
+.lab2-tool-label { font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+/* Short windows (Flip cover, landscape phone): tools go beside the board as icons. */
+@container lab2stage (max-height: 380px) and (min-aspect-ratio: 1 / 1) {
+  .lab2-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'status status' 'board controls';
+  }
+  .lab2-controls { flex-direction: column; flex-wrap: nowrap; justify-content: center; }
+  .lab2-tool { min-width: 48px; min-height: 44px; padding: 2px 6px; }
+  .lab2-tool-label { display: none; }
+}
+
+/* Unfolded Fold / landscape: board on the left, status and controls in a side column. */
+@container lab2stage (min-width: 540px) and (min-aspect-ratio: 6 / 5) {
+  .lab2-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 180px);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'board status' 'board controls';
+    column-gap: 16px;
+  }
+  .lab2-status { text-align: left; align-self: end; }
+  .lab2-controls { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; }
+  .lab2-tool { flex-direction: row; gap: 8px; justify-content: flex-start; padding: 6px 14px; }
+  .lab2-tool-label { display: inline; font-size: 15px; }
+  .lab2-tool { min-width: 0; }
+}
+
+/* ---- clear card: pinned to the bottom, never scrolled to */
+.lab2-clear {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 -4px 30px #0003, var(--shadow);
+  border-top: 6px solid var(--lab2-color);
+  animation: lab2-up 0.25s ease-out;
+}
+@keyframes lab2-up { from { transform: translate(-50%, 30px); opacity: 0; } }
+.lab2-clear-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.lab2-clear-top strong { font-size: 20px; font-weight: 900; }
+.lab2-clear-stars.result-stars { margin: 0; }
+.lab2-clear-stars.result-stars svg { width: 34px; height: 34px; }
+.lab2-clear-stars.result-stars svg:nth-child(1) { animation-delay: 0.15s; }
+.lab2-clear-stars.result-stars svg:nth-child(2) { animation-delay: 0.33s; }
+.lab2-clear-stars.result-stars svg:nth-child(3) { animation-delay: 0.51s; }
+@media (prefers-reduced-motion: reduce) {
+  .lab2-clear, .lab2-clear-stars.result-stars svg { animation: none; }
+}
+.lab2-clear-actions { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; }
+.lab2-clear-actions button { min-height: 48px; padding: 8px 6px; font-size: 16px; }
+.lab2-clear .lab2-feedback { align-items: center; }
+
+/* ---- sheets (rules), ratings */
+.lab2-sheet-back { position: fixed; inset: 0; z-index: 30; display: grid; place-items: end center; background: #0005; padding: 8px; }
+.lab2-sheet {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: env(safe-area-inset-bottom);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+}
+.lab2-sheet h2 { font-size: 19px; font-weight: 900; }
+.lab2-intro { white-space: pre-line; font-size: 16px; line-height: 1.55; word-break: keep-all; }
+.lab2-sheet .primary { min-height: 48px; }
+.lab2-broken { height: 100%; display: grid; place-content: center; gap: 12px; text-align: center; font-weight: 800; }
+
+.lab2-ratings { display: flex; flex-direction: column; height: 100dvh; }
+.lab2-ratings-text {
+  flex: 1;
+  min-height: 160px;
+  width: 100%;
+  resize: none;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 14px/1.5 ui-monospace, monospace;
+}
+.lab2-ratings-actions { display: flex; gap: 10px; margin-top: 10px; }
+.lab2-ratings-actions button { flex: 1; min-height: 48px; }
+
+/* Flip cover screen and other short windows. */
+@media (max-height: 480px) {
+  .lab2 { padding: var(--cover-top, 4px) var(--cover-right, 8px) var(--cover-bottom, 6px) var(--cover-left, 8px); }
+  .lab2-head { margin-bottom: 4px; gap: 6px; }
+  .lab2-head h1 { font-size: 16px; }
+  .lab2-pill { padding: 4px 8px; font-size: 12px; }
+  .lab2-status { min-height: 18px; font-size: 13px; }
+  .lab2 { --lab2-gap: 4px; }
+  .lab2-tool { min-height: 44px; min-width: 52px; padding: 2px 8px; }
+  .lab2-tool-icon { font-size: 17px; }
+  .lab2-tool-label { font-size: 11px; }
+  .lab2-clear { gap: 4px; padding: 8px; }
+  .lab2-clear-stars.result-stars svg { width: 26px; height: 26px; }
+  .lab2-clear-actions button { min-height: 44px; padding: 4px; font-size: 14px; }
+  .lab2-face small { display: none; }
+}
+

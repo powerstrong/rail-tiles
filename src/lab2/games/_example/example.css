@@ -1,0 +1,5 @@
+/* Game styles live in the game folder and load with its Screen chunk. Prefix classes with the game id. */
+.lab2x-grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; padding: 6px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+.lab2x-tile { border: 0; border-radius: 10px; background: var(--line); min-width: 0; min-height: 0; transition: background 0.15s; }
+.lab2x-tile.on { background: #f6c443; box-shadow: 0 0 12px #f6c44399; }
+.lab2x-tile.glow { outline: 4px solid var(--lab2-color); outline-offset: -4px; }

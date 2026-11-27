@@ -30,6 +30,8 @@ interface Props {
   dailyOpen: number;
   dailyDone: number;
   totalStars: number;
+  /** Opens the 실험실 (new games still being tried out). */
+  onLab?: () => void;
 }
 
 /** Map units per second the train runs at. */
@@ -89,7 +91,7 @@ const pressKeys = (e: KeyboardEvent, f: () => void) => {
   f();
 };
 
-export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, continueText, continueResume, onContinue, newLooks, dailyOpen, dailyDone, totalStars }: Props) {
+export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, continueText, continueResume, onContinue, newLooks, dailyOpen, dailyDone, totalStars, onLab }: Props) {
   const { smoke } = useLook();
   const trainRef = useRef<SVGGElement>(null);
   const smokeRef = useRef<SVGGElement>(null);
@@ -197,7 +199,14 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
       </header>
 
 
-      <p className="route-guide">{stations.length}개 여행지 · 아래로 내려 더 둘러보세요</p>
+      <div className="route-guide-row">
+        <p className="route-guide">{stations.length}개 여행지 · 아래로 내려 더 둘러보세요</p>
+        {onLab && (
+          <button className="route-lab" onClick={onLab} aria-label="실험실: 새 게임 해 보기">
+            🧪 실험실
+          </button>
+        )}
+      </div>
       <div className="route-scroll" ref={scrollRef}>
         <svg className="route-map" viewBox={`0 0 ${MAP_W} ${layout.height}`} role="group" aria-label="노선도">
           <rect width={MAP_W} height={layout.height} fill="var(--map-bg, #F3E8D2)" />

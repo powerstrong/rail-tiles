@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
+import { type Dispatch, type SetStateAction, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { MemoryCollection } from './memory/MemoryCollection';
 import { memoryChapterNote } from './memory/stages';
 import { continueTarget } from './continue';
@@ -18,8 +18,13 @@ import { STORIES, farewellId } from './ui/stories';
 import { WorldStory } from './ui/WorldStory';
 import { WORLDS, type World, type WorldStage, openedNote, stageCards, untouched, worldById } from './worlds';
 
+/** The 실험실: its own chunk, loaded only when opened. */
+const LabApp = lazy(() => import('./lab2/LabApp'));
+
 type Screen =
   | { name: 'title' }
+  /** The 실험실 (lab2): experimental games before they become worlds. */
+  | { name: 'lab' }
   /** `fromMap`: opened from the plaza, so "back" returns there. */
   | { name: 'garage'; fromMap?: boolean }
   | { name: 'save'; fromMap?: boolean }
@@ -193,6 +198,14 @@ function Screens({ progress, setProgress, look }: { progress: Progress; setProgr
     );
   }
 
+  if (screen.name === 'lab') {
+    return (
+      <Suspense fallback={<main className="lab2-boot">🧪</main>}>
+        <LabApp onExit={() => setScreen({ name: 'worlds' })} />
+      </Suspense>
+    );
+  }
+
   if (screen.name === 'save') return <SaveScreen progress={progress} onLoad={setProgress} onBack={() => setScreen(screen.fromMap ? { name: 'worlds' } : { name: 'title' })} />;
 
   /** Today's puzzle of a world, as far as the lists need to know. */
@@ -276,6 +289,7 @@ function Screens({ progress, setProgress, look }: { progress: Progress; setProgr
         dailyOpen={states.filter((x) => x === 'open').length}
         dailyDone={states.filter((x) => x === 'done').length}
         totalStars={stars}
+        onLab={() => setScreen({ name: 'lab' })}
       />
     );
   }
