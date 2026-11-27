@@ -6,7 +6,7 @@ import { mkdir } from 'node:fs/promises';
 const STATIONS = [
   ['들꽃 기차 마을', 120, true], ['거울 토끼의 숲', 90, true], ['꿀벌의 한붓 꽃길', 150, true],
   ['색깔 길 잇기', 90, true], ['조각 맞추기', 90, true], ['무지개 산호초', 90, true],
-  ['별사탕 저울', 90, true], ['구름 자수 공방', 90, true], ['미지의 세계', 90, true],
+  ['별사탕 저울', 90, true], ['구름 자수 공방', 300, true], ['미지의 세계', 90, true],
   ['펭귄 얼음 나라', 90, false], ['기차 차고지', 90, false], ['우주 정거장', 90, false],
   ['로봇 공장', 90, false], ['시계탑', 90, false], ['화산 섬', 90, false],
 ] as const;
@@ -61,7 +61,7 @@ test('390px route map: all fifteen stations have separate labels and touch areas
   await page.getByRole('button', { name: '놀러 가기', exact: true }).click();
   await page.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await expect(page.locator('.select h1')).toHaveText('구름 자수 공방');
-  await expect(page.locator('.stage-card')).toHaveCount(30);
+  await expect(page.locator('.stage-card')).toHaveCount(100);
   expect(errors).toEqual([]);
 });
 

@@ -15,7 +15,7 @@ const EXPECTED: Record<string, readonly [number, string | null, string | null, s
   pieces: [30, null, null, null, 0],
   coral: [30, null, null, null, 0],
   balance: [30, null, null, null, 0],
-  cloud: [30, null, null, null, 0],
+  cloud: [100, null, null, null, 0],
   memory: [30, null, null, null, 0],
   ice: [30, 'last-run', 'ice-snow-pile', 'ice-daily-', 0],
   machine: [30, 'ice-big-adventure', null, null, 3],
@@ -27,10 +27,10 @@ const EXPECTED: Record<string, readonly [number, string | null, string | null, s
 };
 
 describe('world registry', () => {
-  it('registers all 500 stages and 15 stations, keeping the device course inside train', () => {
+  it('registers all 570 stages and 15 stations, keeping the device course inside train', () => {
     expect(Object.fromEntries(WORLDS.map(w => [w.id, w.stages.length])))
       .toEqual(Object.fromEntries(Object.entries(EXPECTED).map(([id, spec]) => [id, spec[0]])));
-    expect(WORLDS.reduce((n, w) => n + w.stages.length, 0)).toBe(500);
+    expect(WORLDS.reduce((n, w) => n + w.stages.length, 0)).toBe(570);
     expect(WORLDS.filter(w => !w.routeOf)).toHaveLength(15);
     expect(WORLDS.filter(w => w.routeOf).map(w => [w.id, w.routeOf])).toEqual([['train2', 'train']]);
     expect(WORLDS.filter(w => !w.unlockAfter).map(w => w.id).sort())

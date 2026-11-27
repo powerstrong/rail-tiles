@@ -1,5 +1,158 @@
-.cloud-screen{--thread:#365f88;max-width:720px;margin:auto;padding:14px 16px 40px;color:#304558;background:#f5f8fb;min-height:100vh;font-family:inherit}
-.cloud-screen *{box-sizing:border-box}.cloud-screen button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #b4c6d6;border-radius:12px;background:#fff;color:#304558;padding:8px 12px;font-weight:700;touch-action:manipulation}.cloud-screen button:disabled{opacity:.45;cursor:default}.cloud-screen button:focus-visible,.cloud-screen summary:focus-visible,.cloud-scroll:focus-visible{outline:3px solid #b47724;outline-offset:2px}.cloud-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.cloud-header>span{font-weight:800;max-width:80px}.cloud-header button{font-size:12px;padding:6px 8px}.cloud-heading{margin:22px 0 12px}.cloud-heading p{font-size:12px;letter-spacing:.06em;color:#5a7288;margin:0 0 5px}.cloud-heading h1{font-size:27px;margin:0;outline:none}.cloud-lesson{font-size:15px;line-height:1.65;min-height:50px;background:#e7eff6;border-radius:14px;padding:12px 14px;margin:10px 0 14px}.cloud-toolbar,.cloud-tools{display:flex;gap:6px}.cloud-toolbar button,.cloud-tools button{flex:1;padding:9px 4px;font-size:14px}.cloud-toolbar button[aria-pressed=true]{background:var(--thread);color:#fff;border:2px solid #183f65;box-shadow:0 3px 0 #a8bfd5}.cloud-caption{font-size:12px;color:#5b6e7d;margin:12px 0;line-height:1.6}.cloud-board-options{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:8px 0}.cloud-board-options button{font-size:12px}.cloud-scroll{max-width:100%;overflow:auto;padding:3px 2px 9px;overscroll-behavior-x:contain}.cloud-board{display:grid;grid-template-columns:60px repeat(var(--cloud-cols),var(--cloud-cell));width:max-content;margin:auto;gap:0;background:#fff;border:1px solid #b8cad9;border-radius:8px;overflow:clip}.cloud-board-row{display:contents}.cloud-screen .cloud-clue{border:0;border-radius:0;padding:4px;font-size:15px;background:#e9eff4;font-variant-numeric:tabular-nums;min-width:0}.cloud-col{display:flex;flex-direction:column;justify-content:end;align-items:center;min-height:66px;gap:3px}.cloud-screen .cloud-row{position:sticky;left:0;z-index:1;letter-spacing:2px;font-size:14px;white-space:nowrap}.cloud-corner{display:flex;align-items:center;justify-content:center;background:#e9eff4;color:#7990a2}.cloud-screen .cloud-clue.selected{background:#cbddeb;box-shadow:inset 0 -3px #365f88}.cloud-screen .cloud-cell{height:var(--cloud-cell);width:var(--cloud-cell);min-height:44px;border-radius:0;padding:5px;border:1px solid #b8cad9;color:#365f88;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:400}.cloud-cell svg{width:100%;height:100%}.cloud-screen .cloud-cell.line-active{background:#edf5fc;border-color:#789ab6}.cloud-screen .mark-2{color:#536c80;background:#f1f4f6}.cloud-screen .cloud-hint-cell{outline:3px dashed #ac7020;outline-offset:-4px;background:#fff0cb}.cloud-feedback{margin:12px 0;font-size:14px;line-height:1.6;border-left:3px solid #88a8c4;padding:8px 11px;background:#fff;min-height:66px}.cloud-feedback button{font-size:12px}.cloud-proof{padding:12px;border:2px dashed #ad7d37;border-radius:14px;background:#fffaed;margin-bottom:12px;font-size:13px}.cloud-proof p{margin:0 0 8px}.cloud-proof p span{display:block;font-size:11px}.cloud-candidates{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cloud-candidates>div{display:flex}.cloud-candidates span{border:1px solid #c3c8c7;width:23px;text-align:center;padding:2px}.cloud-candidates .target{background:#f6dca3;border:2px solid #ad7d37}.cloud-tools{margin-top:12px}.cloud-score{font-size:12px;color:#5b6e7d;line-height:1.6}.cloud-clear{border:2px solid #caa77b;background:#fff9ee;border-radius:22px;text-align:center;padding:16px;margin:18px 0}.cloud-clear h2{font-size:21px;margin:5px}.cloud-stars{color:#916417;font-size:30px;margin:6px}.cloud-art{display:block;width:100%;max-width:280px;margin:auto}.cloud-clear>div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.cloud-screen .cloud-primary{color:#fff;background:#365f88}.cloud-gallery-button{width:100%;margin:8px 0}.cloud-gallery{background:#fff;padding:14px;border-radius:16px}.cloud-gallery h2{font-size:20px}.cloud-gallery p{font-size:13px;line-height:1.6}.cloud-gallery>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cloud-gallery figure{margin:0}.cloud-gallery figcaption{font-size:11px;text-align:center;line-height:1.5}.cloud-rules{font-size:13px;margin-top:20px;line-height:1.7}.cloud-rules summary{cursor:pointer;padding:8px}
-@media(max-width:359px){.cloud-screen{padding-left:10px;padding-right:10px}.cloud-heading h1{font-size:24px}.cloud-toolbar button,.cloud-tools button{font-size:12px}}
+/* Embroidery (nonogram) world. Base rules apply everywhere; the one-screen play layout
+   lives in the min-height:481px block so the Flip cover rules (src/coverScreen.css) keep
+   their own board-first viewport below that height. */
+.cloud-screen{--thread:#365f88;--cloud-line:#c3d2de;--cloud-guide:#6f8ea8;--cloud-clue:#e9eff4;color:#304558;background:#f5f8fb;font-family:inherit;margin:auto}
+.cloud-screen *{box-sizing:border-box}
+.cloud-screen button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #b4c6d6;border-radius:12px;background:#fff;color:#304558;padding:6px 10px;font-weight:700;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.cloud-screen button:disabled{opacity:.45;cursor:default}
+.cloud-screen button:focus-visible,.cloud-screen summary:focus-visible{outline:3px solid #b47724;outline-offset:2px}
 
-.cloud-board.is-finished{border:3px solid #bd956a;background:#fff9ed}.cloud-screen .cloud-board.is-finished .cloud-cell{background:#fff9ed;border-color:#e6d7c2}.cloud-board.is-finished .mark-2 span{visibility:hidden}.cloud-screen .cloud-board.is-finished .cloud-clue,.cloud-board.is-finished .cloud-corner{background:#f1e4ce}
+.cloud-header{display:flex;align-items:center;gap:6px}
+.cloud-screen .cloud-back,.cloud-screen .cloud-icon{width:44px;height:44px;padding:0;flex:none;font-size:19px;line-height:1;display:grid;place-items:center}
+.cloud-heading{flex:1;min-width:0;text-align:center}
+.cloud-heading p{margin:0;font-size:11px;line-height:1.35;color:#526a7f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-score{font-variant-numeric:tabular-nums;font-weight:800;margin-left:4px}
+.cloud-heading h1{margin:0;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none}
+
+.cloud-toolbar,.cloud-tools{display:flex;gap:6px}
+.cloud-screen .cloud-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:15px;padding:4px 6px}
+.cloud-swatch{width:22px;height:22px;flex:none;border-radius:5px;display:grid;place-items:center;font-size:19px;line-height:1;font-weight:800}
+.cloud-mode-fill .cloud-swatch{background:var(--thread)}
+.cloud-mode-cross .cloud-swatch{border:2px solid currentColor}
+.cloud-screen .cloud-mode[aria-pressed=true]{background:var(--thread);color:#fff;border:2px solid #183f65;box-shadow:0 3px 0 #a8bfd5}
+.cloud-screen .cloud-mode-fill[aria-pressed=true] .cloud-swatch{background:#fff}
+.cloud-screen .cloud-tools button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 2px;font-size:19px;line-height:1.15;min-width:44px}
+.cloud-tools small{font-size:11px;font-weight:700}
+
+.cloud-feedback{display:flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.45;background:#fff;border-left:3px solid #88a8c4;border-radius:0 10px 10px 0;padding:4px 6px 4px 10px;min-height:52px;margin:8px 0}
+.cloud-feedback p{margin:0;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cloud-feedback-actions{display:flex;gap:4px;flex:none}
+.cloud-preview{width:44px;height:44px;flex:none;color:var(--thread);background:#fff9ed;border:1px solid #e0cfb4;border-radius:6px;padding:3px}
+.cloud-screen .cloud-feedback-actions button{min-width:44px;padding:4px 10px;font-size:14px}
+.cloud-screen .cloud-primary{color:#fff;background:#365f88;border-color:#183f65}
+
+.cloud-scroll{position:relative}
+.cloud-board{display:grid;width:max-content;margin:auto;background:#fff;border:2px solid #8fa9bf;border-radius:8px;overflow:clip;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cloud-board-row{display:contents}
+.cloud-screen .cloud-clue{border:0;border-radius:0;padding:2px;min-height:0;min-width:0;background:var(--cloud-clue);font-variant-numeric:tabular-nums;font-weight:800;color:#26394a;font-size:15px;line-height:1.1}
+.cloud-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0}
+.cloud-screen .cloud-col{border-right:1px solid var(--cloud-line)}
+.cloud-screen .cloud-row{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:0 5px 0 2px;white-space:nowrap;position:sticky;left:0;z-index:1;border-bottom:1px solid var(--cloud-line)}
+.cloud-screen .cloud-clue.done{background:#e6f1e8;color:#556b7e}
+.cloud-screen .cloud-clue.selected{background:#cbddeb;color:#183f65;box-shadow:inset 0 -3px #365f88}
+.cloud-screen .cloud-row.selected{box-shadow:inset -3px 0 #365f88}
+.cloud-corner{display:flex;align-items:center;justify-content:center;background:var(--cloud-clue);color:#7990a2;font-size:12px;letter-spacing:-1px}
+.cloud-screen .cloud-cell{min-height:0;min-width:0;border-radius:0;padding:0;border:0;border-right:1px solid var(--cloud-line);border-bottom:1px solid var(--cloud-line);color:var(--thread);background:#fff;display:grid;place-items:center;font-size:20px;font-weight:400;touch-action:none;-webkit-touch-callout:none}
+.cloud-cell svg{width:88%;height:88%;pointer-events:none}
+.cloud-cell span{pointer-events:none;line-height:1}
+.cloud-screen .cloud-cell.guide-x{border-right:2px solid var(--cloud-guide)}
+.cloud-screen .cloud-cell.guide-y{border-bottom:2px solid var(--cloud-guide)}
+.cloud-screen .cloud-cell.line-active{background:#eaf3fb}
+.cloud-screen .cloud-cell.mark-2{color:#4f6476;background:#f1f4f6;font-weight:700}
+.cloud-screen .cloud-cell.is-wrong{background:#fde6e3;box-shadow:inset 0 0 0 2px #d0605a}
+.cloud-screen .cloud-hint-cell{outline:3px dashed #ac7020;outline-offset:-4px;background:#fff0cb}
+.cloud-board.is-finished{border:3px solid #bd956a;background:#fff9ed}
+.cloud-screen .cloud-board.is-finished .cloud-cell{background:#fff9ed;border-color:transparent}
+.cloud-board.is-finished .mark-2 span{visibility:hidden}
+.cloud-screen .cloud-board.is-finished .cloud-clue,.cloud-board.is-finished .cloud-corner{background:#f1e4ce}
+.cloud-board.is-finished .cloud-cell svg path{display:none}
+
+.cloud-clear{border:2px solid #caa77b;background:#fff9ee;border-radius:18px;padding:6px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}
+.cloud-clear .result-stars{margin:0;gap:4px}
+.cloud-clear .result-stars svg{width:34px;height:34px}
+.cloud-clear .result-stars svg:nth-child(1){animation-delay:.15s}.cloud-clear .result-stars svg:nth-child(2){animation-delay:.3s}.cloud-clear .result-stars svg:nth-child(3){animation-delay:.45s}
+.cloud-clear-actions{display:flex;gap:6px;width:100%;justify-content:center}
+.cloud-screen .cloud-clear-actions button{flex:1;min-height:48px;white-space:nowrap;padding-inline:6px}
+.cloud-art{display:block;width:100%;max-width:280px;margin:auto}
+
+.cloud-sheet-backdrop{position:fixed;inset:0;z-index:30;background:rgba(24,34,46,.45);display:flex;align-items:flex-end;justify-content:center}
+.cloud-sheet{background:#fff;color:#304558;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.cloud-menu{width:min(100%,640px);max-height:88dvh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.cloud-sheet-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-10px;background:inherit;padding:4px 0;z-index:1}
+.cloud-sheet-head h2{margin:0;font-size:19px}
+.cloud-screen .cloud-sheet-head button{width:44px;padding:0}
+.cloud-settings{border:1px solid #c8d6e2;border-radius:14px;margin:8px 0 12px;padding:4px 12px 8px;display:grid}
+.cloud-settings legend{font-size:13px;font-weight:800;padding:0 4px}
+.cloud-settings label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.cloud-settings input{width:22px;height:22px;accent-color:#365f88;flex:none}
+.cloud-gallery h2{font-size:17px;margin:6px 0}
+.cloud-gallery p{font-size:13px;line-height:1.6}
+.cloud-gallery>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.cloud-gallery figure{margin:0}
+.cloud-gallery figcaption{font-size:11px;text-align:center;line-height:1.35;word-break:keep-all}
+.cloud-gallery-empty{aspect-ratio:1;border:2px dashed #c3d0db;border-radius:10px;display:grid;place-items:center;align-content:center;color:#5d7183}
+.cloud-gallery-empty span{font-size:20px;font-weight:800}
+.cloud-gallery-empty small{font-size:11px}
+.cloud-rules{font-size:13px;margin-top:14px;line-height:1.7}
+.cloud-rules summary{cursor:pointer;padding:10px 4px;font-weight:800}
+.cloud-proof{position:fixed;z-index:25;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);border:2px dashed #ad7d37;border-bottom:0;border-radius:18px 18px 0 0;background:#fffaed;padding:12px 14px calc(12px + env(safe-area-inset-bottom));font-size:13px;max-height:60dvh;overflow:auto}
+.cloud-proof p{margin:0 0 8px}
+.cloud-candidates{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cloud-candidates>div{display:flex}
+.cloud-candidates span{border:1px solid #c3c8c7;width:22px;text-align:center;padding:2px 0}
+.cloud-candidates .target{background:#f6dca3;border:2px solid #ad7d37}
+
+/* ---------- One screen: board as large as possible, every play control in view ---------- */
+@media (min-height:481px){
+  .cloud-cover-undo{display:none!important}
+  .cloud-screen{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"head" "msg" "board" "mode" "tools";
+    gap:6px;padding:max(6px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  .cloud-header{grid-area:head}
+  .cloud-scroll{grid-area:board;min-height:0;min-width:0;display:flex;overflow:hidden}
+  .cloud-screen.is-zoomed .cloud-scroll{overflow:auto;overscroll-behavior:contain}
+  .cloud-screen.is-zoomed .cloud-board,.cloud-screen.is-zoomed .cloud-cell{touch-action:pan-x pan-y}
+  .cloud-feedback{grid-area:msg;margin:0 4px}
+  .cloud-toolbar{grid-area:mode;padding:0 4px}
+  .cloud-tools{grid-area:tools;padding:0 4px}
+  .cloud-clear{grid-area:mode;margin:0 4px}
+  .cloud-screen.is-won .cloud-toolbar{display:none}
+  .cloud-board{grid-template-columns:var(--row-clue) repeat(var(--cloud-cols),var(--cell));grid-template-rows:var(--col-clue) repeat(var(--cloud-rows),var(--cell))}
+  .cloud-screen .cloud-clue{font-size:var(--clue-font)}
+  .cloud-screen .cloud-cell{width:var(--cell);height:var(--cell);font-size:calc(var(--cell) * .55)}
+  .cloud-col{padding-bottom:4px}
+  .cloud-scroll>.cloud-board{margin:auto}
+}
+/* Wide portrait (unfolded Fold): tools share one row so the board gets the height. */
+@media (min-height:481px) and (min-width:560px){
+  .cloud-screen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "msg msg" "board board" "mode tools";
+    grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:max(12px,env(safe-area-inset-left));column-gap:10px}
+  .cloud-heading h1{font-size:21px}
+  .cloud-heading p{font-size:12px}
+  .cloud-clear{grid-column:1/-1}
+  .cloud-scroll>.cloud-board{margin:auto}
+  .cloud-screen .cloud-mode{min-height:56px;font-size:16px}
+  .cloud-screen .cloud-tools button{min-height:56px}
+}
+/* Landscape: controls beside the board. */
+@media (min-height:481px) and (min-width:600px) and (min-aspect-ratio:6/5){
+  .cloud-screen{grid-template-columns:minmax(0,1fr) clamp(240px,32vw,340px);
+    grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head head" "board msg" "board mode" "board tools"}
+  .cloud-feedback{align-self:center}
+  .cloud-scroll>.cloud-board{margin:auto}
+  .cloud-clear{grid-column:auto;grid-area:mode}
+  .cloud-clear-actions{flex-direction:column;flex:none;width:100%}
+}
+/* Flip cover (the shared cover sheet owns the single max-height:480px rule). */
+@media not all and (min-height:481px){
+  .cloud-zoom{display:none!important}
+  .cloud-screen .cloud-mode{flex-direction:column;gap:0;min-height:44px;font-size:10px;padding:2px}
+  .cloud-screen .cloud-mode .cloud-swatch{width:18px;height:18px;font-size:15px}
+  .cloud-tools{margin-bottom:8px}
+}
+
+/* ---------- Night theme for the parts src/theme.css does not know ---------- */
+html[data-theme='dark'] .cloud-screen{--cloud-line:#5b6676;--cloud-guide:#a9cdea;--cloud-clue:var(--panel)}
+html[data-theme='dark'] .cloud-heading p,html[data-theme='dark'] .cloud-corner{color:var(--ink-soft)}
+html[data-theme='dark'] .cloud-screen .cloud-clue{color:var(--ink)}
+html[data-theme='dark'] .cloud-screen .cloud-clue.done{background:#33463d;color:var(--ink-soft)}
+html[data-theme='dark'] .cloud-screen .cloud-cell.is-wrong{background:#5a3434;box-shadow:inset 0 0 0 2px #f08c84}
+html[data-theme='dark'] .cloud-screen .cloud-mode[aria-pressed=true]{background:#425d74;color:var(--ink);border-color:#a9cdea;box-shadow:0 3px 0 #2a3746}
+html[data-theme='dark'] .cloud-screen .cloud-mode-fill[aria-pressed=true] .cloud-swatch{background:#a9cdea}
+html[data-theme='dark'] .cloud-board{border-color:#788494}
+html[data-theme='dark'] :is(.cloud-sheet,.cloud-menu){background:var(--panel);color:var(--ink)}
+html[data-theme='dark'] .cloud-settings{border-color:var(--line)}
+html[data-theme='dark'] .cloud-gallery-empty{border-color:var(--line);color:var(--ink-soft)}
+html[data-theme='dark'] .cloud-proof{background:var(--panel)}
+html[data-theme='dark'] .cloud-preview{background:var(--card);border-color:var(--line)}
+html[data-theme='dark'] .cloud-clear{background:var(--panel);border-color:var(--line)}
