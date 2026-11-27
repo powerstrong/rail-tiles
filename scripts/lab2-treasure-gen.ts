@@ -12,19 +12,19 @@ const SPECS: GenSpec[] = [
   { w: 5, h: 5, crabs: 3, level: 1, maxOpenShare: 0.75, minOpen: 5 },
   { w: 5, h: 5, crabs: 3, level: 1, maxOpenShare: 0.6 },
   { w: 5, h: 5, crabs: 4, level: 1, maxOpenShare: 0.5 },
-  { w: 5, h: 5, crabs: 4, level: 2, minPair: 1, maxOpenShare: 0.5 },
-  // Chapter 2: 6x6 to 7x7.
+  { w: 5, h: 5, crabs: 4, level: 1, maxOpenShare: 0.45 },
+  // Chapter 2: 6x6 to 7x7. Still one number at a time until stage 9 brings in two numbers together.
   { w: 6, h: 6, crabs: 5, level: 1, maxOpenShare: 0.5 },
-  { w: 6, h: 6, crabs: 6, level: 2, minPair: 1, maxOpenShare: 0.45 },
-  { w: 6, h: 7, crabs: 7, level: 2, minPair: 2, maxOpenShare: 0.4 },
-  { w: 7, h: 7, crabs: 8, level: 2, minPair: 2, maxOpenShare: 0.35 },
-  { w: 7, h: 7, crabs: 9, level: 2, minPair: 2, maxOpenShare: 0.35 },
-  // Chapter 3: 7x8 to 8x8.
-  { w: 7, h: 8, crabs: 10, level: 2, minPair: 2, maxOpenShare: 0.35 },
-  { w: 8, h: 8, crabs: 10, level: 2, minPair: 3, maxOpenShare: 0.3 },
-  { w: 8, h: 8, crabs: 11, level: 2, minPair: 3, maxOpenShare: 0.3 },
-  { w: 8, h: 8, crabs: 12, level: 2, minPair: 4, maxOpenShare: 0.3 },
-  { w: 8, h: 8, crabs: 13, level: 2, minPair: 4, maxOpenShare: 0.3 },
+  { w: 6, h: 6, crabs: 6, level: 1, maxOpenShare: 0.45, minSteps: 10 },
+  { w: 6, h: 7, crabs: 7, level: 1, maxOpenShare: 0.4 },
+  { w: 7, h: 7, crabs: 7, level: 2, minPair: 1, maxPair: 1, maxOpenShare: 0.45 },
+  { w: 7, h: 7, crabs: 8, level: 2, minPair: 1, maxPair: 2, maxOpenShare: 0.4 },
+  // Chapter 3: 7x8 to 8x8, two to four two-number steps each.
+  { w: 7, h: 8, crabs: 9, level: 2, minPair: 2, maxPair: 2, maxOpenShare: 0.35 },
+  { w: 8, h: 8, crabs: 10, level: 2, minPair: 2, maxPair: 3, maxOpenShare: 0.3 },
+  { w: 8, h: 8, crabs: 11, level: 2, minPair: 2, maxPair: 3, maxOpenShare: 0.3 },
+  { w: 8, h: 8, crabs: 12, level: 2, minPair: 3, maxPair: 4, maxOpenShare: 0.3 },
+  { w: 8, h: 8, crabs: 13, level: 2, minPair: 3, maxPair: 4, maxOpenShare: 0.3 },
 ];
 
 const out: string[] = [];

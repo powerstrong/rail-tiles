@@ -105,9 +105,42 @@ export const won = (p: Puzzle, s: PlayState) => {
 /** Crabs not yet flagged or pinched (what the counter shows; can go below 0 with extra flags). */
 export const crabsLeft = (p: Puzzle, s: PlayState) => p.crabs.length - s.flags.filter(Boolean).length - s.pinched.filter(Boolean).length;
 
-/** ★★★ with no slips and no hints, ★★ with one, ★ otherwise. */
-export function starsFor(slips: number): LabStars {
-  return slips <= 0 ? 3 : slips === 1 ? 2 : 1;
+/**
+ * Slips (pinches + paid hints) a board forgives and still gives ★★★: bigger boards forgive more.
+ * 5x5 → 1, up to 7x7 → 2, bigger → 3.
+ */
+export const freeSlips = (cells: number) => (cells <= 25 ? 1 : cells <= 49 ? 2 : 3);
+
+/** ★★★ within the free slips, ★★ with up to two more, ★ otherwise. */
+export function starsFor(slips: number, cells = 25): LabStars {
+  const free = freeSlips(cells);
+  return slips <= free ? 3 : slips <= free + 2 ? 2 : 1;
+}
+
+/** Cleared: every safe square dug, and on a flag stage also every crab flagged (or pinched). */
+export const cleared = (p: Puzzle, s: PlayState, needFlags = false) =>
+  won(p, s) && (!needFlags || p.crabs.every((c) => s.flags[c] || s.pinched[c]));
+
+/**
+ * Tapping a dug number whose flags (and pinched crabs) around it already match it digs all its
+ * other buried squares at once. Returns null when the counts do not match or nothing is left to dig.
+ */
+export function chord(p: Puzzle, s: PlayState, i: number, nums = numbers(p)): { state: PlayState; opened: number[]; crab: number } | null {
+  if (!s.dug[i] || nums[i] <= 0) return null;
+  const ns = neighbours(p.w, p.h, i);
+  const marked = ns.filter((n) => s.flags[n] || s.pinched[n]).length;
+  const todo = ns.filter((n) => !s.dug[n] && !s.flags[n] && !s.pinched[n]);
+  if (marked !== nums[i] || !todo.length) return null;
+  let st = s;
+  const opened: number[] = [];
+  let crab = -1;
+  for (const n of todo) {
+    const r = dig(p, st, n, nums);
+    st = r.state;
+    if (r.result === 'crab') crab = n;
+    else opened.push(...r.opened);
+  }
+  return { state: st, opened, crab };
 }
 
 // ---------------------------------------------------------------- deduction
@@ -120,6 +153,8 @@ export interface Step {
   rule: Rule;
   /** The dug number square(s) the reasoning is about (for the hint glow). */
   because: number[];
+  /** Pair rule: the smaller number's buried squares, all shared with the bigger one. */
+  zone?: number[];
 }
 
 /**
@@ -127,6 +162,15 @@ export interface Step {
  * Returns null when nothing more can be proven at this level.
  */
 export function deduce(p: Puzzle, dug: readonly boolean[], known: readonly boolean[], level: Level, nums = numbers(p)): Step | null {
+  return deduceAll(p, dug, known, level, nums, true)[0] ?? null;
+}
+
+/**
+ * Every reasoning step available now, simplest rules first (zero/full, then pair, then count).
+ * With `first`, stops at the first one found.
+ */
+export function deduceAll(p: Puzzle, dug: readonly boolean[], known: readonly boolean[], level: Level, nums = numbers(p), first = false): Step[] {
+  const out: Step[] = [];
   type C = { cell: number; unk: number[]; need: number };
   const cons: C[] = [];
   for (let c = 0; c < dug.length; c++) {
@@ -136,26 +180,31 @@ export function deduce(p: Puzzle, dug: readonly boolean[], known: readonly boole
     if (!unk.length) continue;
     cons.push({ cell: c, unk, need: nums[c] - ns.filter((n) => known[n]).length });
   }
+  const add = (st: Step) => {
+    out.push(st);
+    return first;
+  };
   for (const k of cons) {
-    if (k.need === 0) return { safe: k.unk, crab: [], rule: 'zero', because: [k.cell] };
-    if (k.need === k.unk.length) return { safe: [], crab: k.unk, rule: 'full', because: [k.cell] };
+    if (k.need === 0 && add({ safe: k.unk, crab: [], rule: 'zero', because: [k.cell] })) return out;
+    if (k.need === k.unk.length && add({ safe: [], crab: k.unk, rule: 'full', because: [k.cell] })) return out;
   }
-  if (level < 2) return null;
+  if (level < 2 || out.length) return out;
   for (const a of cons)
     for (const b of cons) {
       if (a === b || a.unk.length >= b.unk.length) continue;
       if (!a.unk.every((x) => b.unk.includes(x))) continue;
       const rest = b.unk.filter((x) => !a.unk.includes(x));
       const need = b.need - a.need;
-      if (need === 0) return { safe: rest, crab: [], rule: 'pair', because: [a.cell, b.cell] };
-      if (need === rest.length) return { safe: [], crab: rest, rule: 'pair', because: [a.cell, b.cell] };
+      if (need === 0 && add({ safe: rest, crab: [], rule: 'pair', because: [a.cell, b.cell], zone: a.unk })) return out;
+      if (need === rest.length && add({ safe: [], crab: rest, rule: 'pair', because: [a.cell, b.cell], zone: a.unk })) return out;
     }
+  if (out.length) return out;
   const unknown = dug.map((d, i) => !d && !known[i]);
   const left = p.crabs.length - known.filter(Boolean).length;
   const cells = unknown.flatMap((u, i) => (u ? [i] : []));
-  if (cells.length && left === 0) return { safe: cells, crab: [], rule: 'count', because: [] };
-  if (cells.length && left === cells.length) return { safe: [], crab: cells, rule: 'count', because: [] };
-  return null;
+  if (cells.length && left === 0) out.push({ safe: cells, crab: [], rule: 'count', because: [] });
+  else if (cells.length && left === cells.length) out.push({ safe: [], crab: cells, rule: 'count', because: [] });
+  return out;
 }
 
 export interface SolveReport {
@@ -197,36 +246,92 @@ export function solve(p: Puzzle, level: Level): SolveReport {
 // ---------------------------------------------------------------- hint
 
 export type Hint =
-  | { kind: 'start'; cell: number }
-  | { kind: 'wrongFlag'; cell: number }
-  | { kind: 'safe'; cell: number; because: number[] }
-  | { kind: 'crab'; cell: number; because: number[] };
+  | { kind: 'start'; cell: number; say: string[] }
+  | { kind: 'wrongFlag'; cell: number; say: string[] }
+  | { kind: 'safe' | 'crab'; cell: number; because: number[]; rule: Rule; zone?: number[]; say: string[] };
+
+/** Crabs the player can see: correct flags and pinched crabs. */
+const visibleKnown = (s: PlayState, nums: number[]) => s.flags.map((f, i) => (f && nums[i] < 0) || s.pinched[i]);
 
 /**
- * One next step for the player: first fix a wrong flag, else a square that is surely safe
- * (preferred) or surely a crab that is not flagged yet. Uses the strongest reasoning.
+ * One next step for the player, using only what is on the board (dug numbers, correct flags,
+ * pinched crabs), so the reason can always be shown. Order: fix a wrong flag, then the simplest
+ * rule (one number), preferring a safe square, then a crab to flag; then two numbers together.
+ * `say` is the child-friendly reason: one line, or two beats for the two-number rule.
  */
-export function hint(p: Puzzle, s: PlayState): Hint | null {
-  if (!started(s)) return { kind: 'start', cell: p.start };
+export function hint(p: Puzzle, s: PlayState, needFlags = false): Hint | null {
+  if (!started(s)) return { kind: 'start', cell: p.start, say: ['❌ 표시부터 파 봐요!'] };
   const nums = numbers(p);
   const wrong = s.flags.findIndex((f, i) => f && nums[i] >= 0);
-  if (wrong >= 0) return { kind: 'wrongFlag', cell: wrong };
-  if (won(p, s)) return null;
-  const known = s.pinched.slice();
-  let crabStep: Hint | null = null;
-  for (let guard = 0; guard < p.w * p.h; guard++) {
-    const step = deduce(p, s.dug, known, 2, nums);
-    if (!step) break;
-    if (step.safe.length) return { kind: 'safe', cell: step.safe[0], because: step.because };
-    const unflagged = step.crab.find((c) => !s.flags[c]);
-    if (unflagged !== undefined && !crabStep) crabStep = { kind: 'crab', cell: unflagged, because: step.because };
-    for (const c of step.crab) known[c] = true;
+  if (wrong >= 0) return { kind: 'wrongFlag', cell: wrong, say: ['이 깃발은 틀렸어요. 🚩로 빼요'] };
+  if (cleared(p, s, needFlags)) return null;
+  const known = visibleKnown(s, nums);
+  const steps = deduceAll(p, s.dug, known, 2, nums);
+  const pick = steps.find((st) => st.safe.length) ?? steps.find((st) => st.crab.length);
+  if (!pick && won(p, s)) {
+    // Flag stage with every safe square dug: the rest are crabs.
+    const c = p.crabs.find((x) => !s.flags[x] && !s.pinched[x])!;
+    return { kind: 'crab', cell: c, because: [], rule: 'count', say: ['남은 모래는 다 꽃게예요! 🚩 꽂아요'] };
   }
-  if (crabStep) return crabStep;
-  // Should not happen on a checked stage; fall back to any safe square next to a dug one.
-  const crab = new Set(p.crabs);
-  const any = s.dug.findIndex((d, i) => !d && !crab.has(i));
-  return any >= 0 ? { kind: 'safe', cell: any, because: [] } : null;
+  if (!pick) {
+    // Should not happen on a checked stage; fall back to any buried safe square.
+    const any = s.dug.findIndex((d, i) => !d && nums[i] >= 0);
+    return any >= 0 ? { kind: 'safe', cell: any, because: [], rule: 'count', say: ['반짝이는 칸은 안전해요. 파 봐요!'] } : null;
+  }
+  const safe = pick.safe.length > 0;
+  const cell = safe ? pick.safe[0] : pick.crab.find((c) => !s.flags[c])!;
+  return { kind: safe ? 'safe' : 'crab', cell, because: pick.because, rule: pick.rule, zone: pick.zone, say: explain(p, s, known, nums, pick, safe) };
+}
+
+/** Korean topic particle after a digit read aloud (1 일은, 2 이는, 4 사는, 5 오는...). */
+export const eun = (n: number) => `${n}${[2, 4, 5].includes(n % 10) ? '는' : '은'}`;
+
+function explain(p: Puzzle, s: PlayState, known: boolean[], nums: number[], st: Step, safe: boolean): string[] {
+  const info = (c: number) => {
+    const ns = neighbours(p.w, p.h, c);
+    return { n: nums[c], found: ns.filter((x) => known[x]).length, sand: ns.filter((x) => !s.dug[x] && !known[x]).length };
+  };
+  if (st.rule === 'zero') {
+    const { n } = info(st.because[0]);
+    return [`이 ${eun(n)} 꽃게를 벌써 다 찾았어요. 반짝 칸은 안전!`];
+  }
+  if (st.rule === 'full') {
+    const { n, found, sand } = info(st.because[0]);
+    return found
+      ? [`이 ${eun(n)} 꽃게가 ${n - found}마리 더 있어요. 남은 모래도 ${sand}칸! 다 꽃게 🚩`]
+      : [`이 ${n} 둘레 모래가 딱 ${sand}칸! 다 꽃게예요 🚩`];
+  }
+  if (st.rule === 'pair') {
+    const [a, b] = st.because.map(info);
+    const needA = a.n - a.found;
+    const needB = b.n - b.found;
+    return [
+      `파란 ${a.n}의 꽃게${needA > 1 ? ` ${needA}마리` : ''}는 동그라미 칸 안에 있어요`,
+      safe ? `주황 ${b.n}도 그 꽃게로 끝! 남은 칸은 안전해요` : `주황 ${eun(b.n)} ${needB - needA}마리 더! 남은 칸은 꽃게 🚩`,
+    ];
+  }
+  return safe ? ['꽃게를 다 찾았어요. 남은 모래는 다 안전!'] : ['남은 꽃게 수 = 남은 모래 수! 다 꽃게 🚩'];
+}
+
+/**
+ * After a pinch: the number that could have warned about this crab from what was on the board
+ * just before (one number or two together), or [] when nothing proved it.
+ */
+export function warnedBy(p: Puzzle, before: PlayState, cell: number): number[] {
+  const nums = numbers(p);
+  const steps = deduceAll(p, before.dug, visibleKnown(before, nums), 2, nums);
+  return steps.find((st) => st.crab.includes(cell))?.because ?? [];
+}
+
+/** Next step needs two numbers together (no single-number step is left): used to teach it. */
+export function needsPair(p: Puzzle, s: PlayState): Step | null {
+  if (!started(s) || won(p, s)) return null;
+  const nums = numbers(p);
+  const known = visibleKnown(s, nums);
+  if (s.flags.some((f, i) => f && nums[i] >= 0)) return null;
+  if (deduceAll(p, s.dug, known, 1, nums, true).length) return null;
+  const pair = deduceAll(p, s.dug, known, 2, nums).find((st) => st.rule === 'pair');
+  return pair ?? null;
 }
 
 // ---------------------------------------------------------------- generator (used by the script)
@@ -249,12 +354,16 @@ export interface GenSpec {
   crabs: number;
   /** Reasoning allowed. */
   level: Level;
-  /** For level 2: at least this many pair/count steps must be needed (so it really uses them). */
+  /** For level 2: at least this many pair steps must be needed (so it really uses them). */
   minPair?: number;
+  /** For level 2: at most this many pair steps (keeps it gentle for a young child). */
+  maxPair?: number;
   /** First dig opens at most this share of the safe squares. */
   maxOpenShare?: number;
   /** First dig opens at least this many squares. */
   minOpen?: number;
+  /** At least this many reasoning steps after the X. */
+  minSteps?: number;
 }
 
 /** Random layouts until one is solvable from its X square without guessing and fits the spec. */
@@ -279,9 +388,12 @@ export function generate(spec: GenSpec, seed: number, tries = 20000): Puzzle | n
     if (rep.firstOpen < (spec.minOpen ?? 4)) continue;
     // Leave real digging to do after the X: at least 3 safe squares still buried.
     if (rep.firstOpen > safe - 3) continue;
+    if (rep.steps < (spec.minSteps ?? 0)) continue;
     if (spec.level === 2) {
       if (solve(p, 1).solved) continue;
-      if (rep.rules.pair + rep.rules.count < (spec.minPair ?? 1)) continue;
+      // The crabs-left counting rule is never needed; pair steps stay in [minPair, maxPair].
+      if (rep.rules.count > 0) continue;
+      if (rep.rules.pair < (spec.minPair ?? 1) || rep.rules.pair > (spec.maxPair ?? 99)) continue;
     }
     return p;
   }
