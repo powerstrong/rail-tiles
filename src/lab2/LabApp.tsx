@@ -321,13 +321,16 @@ function Ratings({ games, onBack }: { games: LabGame[]; onBack: () => void }) {
   const entries = loadFeedback();
   const text = feedbackText(entries, (id) => loadLabStars(id));
   const copy = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(text);
+      ok = true;
     } catch {
       area.current?.select();
-      document.execCommand?.('copy');
+      try { ok = document.execCommand?.('copy') ?? false; } catch { ok = false; }
     }
-    setCopied(true);
+    if (ok) setCopied(true);
+    else area.current?.select();
   };
   return (
     <main className="lab2 lab2-page lab2-ratings">

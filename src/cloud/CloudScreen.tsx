@@ -195,7 +195,8 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
       window.clearTimeout(s.timer);
       if (stroke.current !== s) return;
       stroke.current = null; setPreview(null);
-      if (ev.type === 'pointercancel' && !s.moved) return;
+      // A cancelled pointer is usually the browser taking over for a scroll (zoomed board): never paint from it.
+      if (ev.type === 'pointercancel') return;
       commit(strokeCells(s), s.value, s.erase, s.start);
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
