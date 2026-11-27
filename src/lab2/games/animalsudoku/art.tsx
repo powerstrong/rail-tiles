@@ -1,4 +1,4 @@
-/** Six animal friends drawn as small SVG faces (no image files). viewBox 0 0 100 100. */
+/** Ten animal friends drawn as small SVG faces (no image files). viewBox 0 0 100 100. */
 export interface AnimalArt {
   name: string;
   /** Main colour, also used for pencil dots and highlights. */
@@ -12,6 +12,10 @@ export const ANIMALS: readonly AnimalArt[] = [
   { name: '병아리', color: '#f7c928' },
   { name: '개구리', color: '#5fb84a' },
   { name: '펭귄', color: '#34456e' },
+  { name: '돼지', color: '#f7a8b8' },
+  { name: '판다', color: '#2b2b2b' },
+  { name: '코알라', color: '#9aa3ad' },
+  { name: '사자', color: '#e0912b' },
 ];
 
 const OUT = '#3b2a20';
@@ -129,7 +133,79 @@ function Penguin() {
   );
 }
 
-const DRAW = [Cat, Dog, Rabbit, Chick, Frog, Penguin];
+function Pig() {
+  return (
+    <>
+      <path d="M16 36 L20 10 L40 24 Z" fill="#f7a8b8" stroke="#d9748b" strokeWidth={2.5} strokeLinejoin="round" />
+      <path d="M84 36 L80 10 L60 24 Z" fill="#f7a8b8" stroke="#d9748b" strokeWidth={2.5} strokeLinejoin="round" />
+      <ellipse cx={50} cy={56} rx={38} ry={34} fill="#ffc4d0" stroke="#d9748b" strokeWidth={2.5} />
+      {eyes(46, 15)}
+      <ellipse cx={50} cy={64} rx={15} ry={11} fill="#f58ea6" stroke="#d9748b" strokeWidth={2.2} />
+      <ellipse cx={45} cy={64} rx={2.8} ry={4} fill="#a8475e" />
+      <ellipse cx={55} cy={64} rx={2.8} ry={4} fill="#a8475e" />
+      {smile(80, 5)}
+      {cheeks(62, 29, '#ff6f8f')}
+    </>
+  );
+}
+
+function Panda() {
+  return (
+    <>
+      <circle cx={22} cy={24} r={13} fill="#2b2b2b" />
+      <circle cx={78} cy={24} r={13} fill="#2b2b2b" />
+      <ellipse cx={50} cy={56} rx={38} ry={35} fill="#ffffff" stroke="#3a3a3a" strokeWidth={2.5} />
+      <ellipse cx={34} cy={52} rx={10} ry={13} fill="#2b2b2b" transform="rotate(25 34 52)" />
+      <ellipse cx={66} cy={52} rx={10} ry={13} fill="#2b2b2b" transform="rotate(-25 66 52)" />
+      <circle cx={35} cy={51} r={4.5} fill="#fff" />
+      <circle cx={65} cy={51} r={4.5} fill="#fff" />
+      <circle cx={36} cy={51} r={2.6} fill="#2b2b2b" />
+      <circle cx={66} cy={51} r={2.6} fill="#2b2b2b" />
+      <ellipse cx={50} cy={66} rx={6} ry={4.5} fill="#2b2b2b" />
+      {smile(72, 6)}
+      {cheeks(70, 27)}
+    </>
+  );
+}
+
+function Koala() {
+  return (
+    <>
+      <circle cx={18} cy={36} r={17} fill="#9aa3ad" stroke="#6f7883" strokeWidth={2.5} />
+      <circle cx={82} cy={36} r={17} fill="#9aa3ad" stroke="#6f7883" strokeWidth={2.5} />
+      <circle cx={18} cy={36} r={10} fill="#f1e6ea" />
+      <circle cx={82} cy={36} r={10} fill="#f1e6ea" />
+      <ellipse cx={50} cy={58} rx={34} ry={32} fill="#b4bcc5" stroke="#6f7883" strokeWidth={2.5} />
+      {eyes(50, 15, 5)}
+      <ellipse cx={50} cy={64} rx={9} ry={12} fill="#3b3f4a" />
+      <ellipse cx={47} cy={59} rx={2.5} ry={3.5} fill="#fff" opacity={0.6} />
+      {smile(80, 5)}
+      {cheeks(68, 24)}
+    </>
+  );
+}
+
+function Lion() {
+  const mane = Array.from({ length: 12 }, (_, k) => {
+    const t = (k / 12) * Math.PI * 2;
+    return <circle key={k} cx={50 + 36 * Math.cos(t)} cy={52 + 36 * Math.sin(t)} r={13} fill="#d9781f" />;
+  });
+  return (
+    <>
+      {mane}
+      <circle cx={50} cy={52} r={36} fill="#d9781f" />
+      <circle cx={30} cy={28} r={7} fill="#f7c86a" stroke="#b8771f" strokeWidth={2} />
+      <circle cx={70} cy={28} r={7} fill="#f7c86a" stroke="#b8771f" strokeWidth={2} />
+      <circle cx={50} cy={54} r={27} fill="#f7c86a" stroke="#b8771f" strokeWidth={2.2} />
+      {eyes(49, 11, 4.8)}
+      <path d="M44 58 h12 l-6 6 z" fill="#7a3f1a" />
+      <path d="M50 64 v4 M43 70 q7 5 14 0" stroke={OUT} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      {cheeks(63, 18, '#ff8a6a')}
+    </>
+  );
+}
+
+const DRAW = [Cat, Dog, Rabbit, Chick, Frog, Penguin, Pig, Panda, Koala, Lion];
 
 /** One animal face. `art` indexes ANIMALS. */
 export function AnimalFace({ art, className }: { art: number; className?: string }) {
