@@ -1,0 +1,148 @@
+/* 숲속 캠핑 (lab2 tents). Classes start with the game id. Colours mix with theme tokens so dark mode stays readable. */
+.tents-board {
+  --tents-meadow: color-mix(in srgb, #8fcf6f 55%, var(--card));
+  --tents-meadow2: color-mix(in srgb, #7cc25f 55%, var(--card));
+  --tents-x: color-mix(in srgb, #3e6b2f 75%, var(--ink));
+  --tents-grassed: color-mix(in srgb, #b9dca0 40%, var(--card));
+  --tents-ok: #2e9b4f;
+  --tents-bad: #e0473c;
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.7fr repeat(var(--cols), 1fr);
+  grid-template-rows: 0.7fr repeat(var(--rows), 1fr);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 4px;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* one cell is 1/(cols+0.7) of the fitted board width (lab2-board is the size container) */
+  font-size: min(30px, calc(min(100cqw, 100cqh * var(--aspect, 1)) / (var(--cols) + 0.7) * 0.46));
+}
+.tents-corner {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.62em;
+  color: var(--ink-soft);
+}
+.tents-corner b { font-size: 1.25em; color: var(--ink); }
+.tents-clue {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-weight: 900;
+  color: var(--ink);
+  transition: color 0.15s, background 0.15s;
+}
+.tents-clue.full { color: var(--tents-ok); text-decoration: underline dotted 2px; text-underline-offset: 3px; }
+.tents-clue.done { color: var(--tents-ok); background: color-mix(in srgb, var(--tents-ok) 12%, transparent); }
+.tents-clue.over { color: #fff; background: var(--tents-bad); }
+.tents-clue.hi { outline: 3px solid #f6c443; outline-offset: -3px; }
+
+.tents-grid {
+  grid-column: 2 / -1;
+  grid-row: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--tents-meadow);
+}
+.tents-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--tents-meadow);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, #2b5a22 30%, transparent);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  transition: background 0.12s;
+}
+.tents-cell.odd { background: var(--tents-meadow2); }
+.tents-cell.grass { background: var(--tents-grassed); }
+.tents-cell > svg { width: 86%; height: 86%; pointer-events: none; }
+.tents-cell.tree > svg { width: 92%; height: 92%; }
+
+/* the art */
+.tents-leaf { fill: #3fa65a; }
+.tents-leaf2 { fill: #2f8f46; }
+.tents-tree.sad .tents-leaf { fill: #8da06a; }
+.tents-tree.sad .tents-leaf2 { fill: #75885a; }
+.tents-tree.happy { animation: tents-sway 0.5s ease-out; }
+.tents-cloth { fill: #f08a3c; }
+.tents-cloth2 { fill: #d96d26; }
+.tents-door { fill: #7a3d14; transition: fill 0.3s; }
+.tents-x path { stroke: var(--tents-x); }
+.tents-flower circle:not([fill]) { fill: hsl(var(--hue) 80% 72%); }
+.tents-flower { animation: tents-bloom 0.5s ease-out both; width: 50% !important; height: 50% !important; }
+
+.tents-cell.pop > svg { animation: tents-pop 0.28s ease-out; }
+.tents-cell.bad { background: color-mix(in srgb, var(--tents-bad) 45%, var(--card)); }
+.tents-cell.bad .tents-cloth { fill: #f2655b; }
+.tents-cell.bad > svg { animation: tents-shake 0.35s ease-in-out; }
+.tents-cell.hint::after,
+.tents-cell.hint.wrong::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 8px;
+  border: 4px solid #f6c443;
+  animation: tents-blink 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+.tents-cell.hint.wrong::after { border-color: var(--tents-bad); }
+
+.tents-say.hint { color: #b7791f; }
+.tents-say.wrong { color: var(--tents-bad); }
+
+/* clear: tents light up one by one, fireflies twinkle */
+.tents-board.clear .tents-grid { animation: tents-glow 1.2s ease-out both; }
+.tents-board.clear .tents-cell.tent > svg { animation: tents-hop 0.5s ease-out both; animation-delay: var(--d, 0ms); }
+.tents-board.clear .tents-door { fill: #ffd34d; }
+.tents-sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 16px; }
+.tents-sky i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff6a8;
+  box-shadow: 0 0 10px 4px #ffe36ecc;
+  opacity: 0;
+  animation: tents-firefly 1.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes tents-pop { 0% { transform: scale(0.3) translateY(30%); } 70% { transform: scale(1.12); } 100% { transform: none; } }
+@keyframes tents-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-18%) scale(1.08); } }
+@keyframes tents-shake { 25% { transform: translateX(-8%); } 75% { transform: translateX(8%); } }
+@keyframes tents-sway { 50% { transform: rotate(-6deg); } }
+@keyframes tents-bloom { from { transform: scale(0); } }
+@keyframes tents-blink { 50% { opacity: 0.35; } }
+@keyframes tents-glow { 40% { filter: brightness(1.12) saturate(1.2); } }
+@keyframes tents-firefly { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tents-board *, .tents-board *::after { animation: none !important; }
+  .tents-sky i { opacity: 0.8; }
+}
