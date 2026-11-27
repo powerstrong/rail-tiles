@@ -233,6 +233,14 @@
 [data-lab-game='tents'] .lab2-tool { min-width: 54px; padding: 4px 6px; }
 [data-lab-game='tents'] .lab2-status { min-height: 26px; display: flex; justify-content: center; align-items: center; }
 
+/* Portrait phones: never wrap. The five tools share the row and shrink if the label font is wide
+   (Linux CI renders Korean wider than phones and pushed 힌트 to a second row on 344px). */
+@container lab2stage (max-width: 539px) and (max-aspect-ratio: 1 / 1) {
+  [data-lab-game='tents'] .lab2-controls { flex-wrap: nowrap; }
+  [data-lab-game='tents'] .lab2-tool { flex: 0 1 64px; min-width: 44px; padding: 4px 2px; }
+  [data-lab-game='tents'] .lab2-tool-label { letter-spacing: -0.03em; }
+}
+
 /* Short windows (Flip cover, landscape phone): five tools in two columns beside the board. */
 @container lab2stage (max-height: 380px) and (min-aspect-ratio: 1 / 1) {
   [data-lab-game='tents'] .lab2-controls {
