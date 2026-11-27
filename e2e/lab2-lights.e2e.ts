@@ -28,7 +28,7 @@ async function solveWithHints(page: Page) {
   for (let k = 0; k < 30; k++) {
     if ((await page.locator('.lights-cell.on').count()) === 0) return;
     await page.getByRole('button', { name: '힌트' }).click();
-    await page.locator('.lights-cell.hint').click();
+    await page.getByRole('button', { name: /, 힌트$/ }).click();
   }
   throw new Error('not solved');
 }
@@ -60,7 +60,8 @@ for (const [name, width, height] of [...PHONES, ['Flip cover', 360, 300] as [str
     const clear = page.getByRole('dialog', { name: '스테이지 완료' });
     for (const label of ['다시', '목록', '끝! 목록']) await expect(clear.getByRole('button', { name: label, exact: true })).toBeInViewport({ ratio: 1 });
     for (const label of ['재밌어요', '그냥 그래요', '별로예요']) await expect(clear.getByRole('button', { name: label })).toBeInViewport({ ratio: 1 });
-    await expect(clear.getByLabel('별 3개')).toBeVisible();
+    // Stage 15 used more than the one free hint: 2 stars.
+    await expect(clear.getByLabel('별 2개')).toBeVisible();
     o = await overflow(page);
     expect(o.y).toBeLessThanOrEqual(1);
   });
@@ -79,8 +80,10 @@ test('lights: intro on first visit, a tap flips the cross, undo and reset, extra
   // Stage 2 is a plus shape: the tip shows first; tapping a corner lights 2 more.
   await expect(page.locator('.lab2-status')).toContainText('위·아래·옆');
   await expect(page.locator('.lights-cell.on')).toHaveCount(5);
+  await expect(page.locator('.lab2-status')).toContainText('목표 1번');
   await page.getByRole('button', { name: '1줄 1번째 등불, 꺼짐' }).click();
-  await expect(page.locator('.lab2-status')).toContainText('1번 / 목표 1번');
+  // Off the shortest way: a gentle nudge, not a red number.
+  await expect(page.locator('.lab2-status')).toContainText('되돌려 볼까요');
   await page.getByRole('button', { name: '되돌리기' }).click();
   await expect(page.locator('.lights-cell.on')).toHaveCount(5);
   await page.getByRole('button', { name: '1줄 1번째 등불, 꺼짐' }).click();
@@ -104,8 +107,49 @@ test('lights: rocks are not buttons and dark mode keeps the night garden', async
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 690, height: 829 });
   await openStage(page, 14);
-  await expect(page.locator('.lights-rock')).toHaveCount(5);
-  await expect(page.locator('.lights-cell')).toHaveCount(20);
+  await expect(page.locator('.lights-rock')).toHaveCount(3);
+  await expect(page.locator('.lights-cell')).toHaveCount(22);
   const o = await overflow(page);
   expect(o.y).toBeLessThanOrEqual(1);
+});
+
+test('lights: hints teach (cross outline + reason), chapter 1 hints are free, later extra hints cap at 2 stars', async ({ page }) => {
+  await page.setViewportSize({ width: 384, height: 832 });
+  await openStage(page, 5);
+  await expect(page.locator('.lab2-status')).toContainText('목표 3번');
+  await solveWithHints(page);
+  await expect(page.getByRole('dialog', { name: '스테이지 완료' }).getByLabel('별 3개')).toBeVisible();
+
+  // Stage 6 teaches tapping a sleeping lantern: the hint points at one and outlines what it flips.
+  await openStage(page, 6);
+  await expect(page.locator('.lab2-status')).toContainText('잠든 등불');
+  await page.getByRole('button', { name: '힌트' }).click();
+  await expect(page.getByRole('button', { name: /꺼짐, 힌트$/ })).toBeVisible();
+  await expect(page.locator('.lights-cell.reach')).toHaveCount(4);
+  await expect(page.locator('.lab2-status')).toContainText('옆 등불이 바뀌어요');
+  await page.getByRole('button', { name: /, 힌트$/ }).click();
+  await expect(page.locator('.lab2-status')).toContainText('앞으로 1번');
+  // The second hint is past the free one.
+  await page.getByRole('button', { name: '힌트' }).click();
+  await expect(page.locator('.lab2-status')).toContainText('별은 2개까지');
+  await page.getByRole('button', { name: /, 힌트$/ }).click();
+  await expect(page.getByRole('dialog', { name: '스테이지 완료' }).getByLabel('별 2개')).toBeVisible();
+
+  // Chapter 3 hints follow the row-by-row method.
+  await openStage(page, 11);
+  await expect(page.locator('.lab2-status')).toContainText('바로 아래');
+  await page.getByRole('button', { name: '힌트' }).click();
+  await expect(page.getByRole('button', { name: '2줄 3번째 등불, 켜짐, 힌트' })).toBeVisible();
+  await expect(page.locator('.lab2-status')).toContainText('윗줄 켜진 등불의 바로 아래');
+});
+
+test('lights: a tiny garden still fills the play area', async ({ page }) => {
+  await page.setViewportSize({ width: 384, height: 832 });
+  await openStage(page, 1);
+  const garden = (await page.locator('.lights-garden').boundingBox())!;
+  const area = (await page.locator('.lab2-board').boundingBox())!;
+  expect(garden.height).toBeGreaterThanOrEqual(area.height - 2);
+  expect(garden.width).toBeGreaterThanOrEqual(area.width - 2);
+  const cell = (await page.locator('.lights-cell').first().boundingBox())!;
+  expect(cell.width).toBeGreaterThanOrEqual(90);
 });

@@ -1,15 +1,29 @@
 /* 반딧불 정원 끄기. The garden is always a night scene, so it reads the same in light and dark mode. */
+/* The garden fills the whole play area (sky above and grass below a narrow board), and the
+   lantern grid inside it is as large as fits, so no phone shows a small board in empty space. */
+.lab2-board-fit:has(> .lights-garden) { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
 .lights-garden {
   position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
   border-radius: 20px;
   padding: 2.2cqmin;
-  background: linear-gradient(180deg, #1d2a5a 0%, #183a44 60%, #1b4a3a 100%);
+  background:
+    radial-gradient(circle at 12% 9%, #fff9 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 6%, #fffa 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 14%, #fff6 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 18%, #fff7 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 4%, #fff7 0 1px, transparent 2px),
+    radial-gradient(ellipse 120% 14% at 50% 104%, #2f6b45 0 60%, transparent 61%),
+    linear-gradient(180deg, #1d2a5a 0%, #183a44 60%, #1b4a3a 100%);
   box-shadow: var(--shadow), inset 0 -10px 20px #0004;
   overflow: hidden;
 }
 .lights-grid {
-  width: 100%;
-  height: 100%;
+  --ga: calc(var(--w) / (var(--h) * 1.1));
+  width: min(100cqw, calc(100cqh * var(--ga)));
+  aspect-ratio: var(--ga);
   display: grid;
   grid-template-columns: repeat(var(--w), minmax(0, 1fr));
   grid-template-rows: repeat(var(--h), minmax(0, 1fr));
@@ -71,12 +85,33 @@
   0%, 100% { transform: translate(0, 0); opacity: 1; }
   50% { transform: translate(-180%, 140%); opacity: 0.5; }
 }
+.lights-cell.reach { box-shadow: inset 0 0 0 3px #9fd2ffcc; }
+.lights-cell.reach::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 2px dashed #cfe8ff;
+  border-radius: 22%;
+  pointer-events: none;
+}
 .lights-cell.hint {
   box-shadow: 0 0 0 3px #fff, 0 0 18px 4px #9fd2ff;
   animation: lights-hint 0.9s ease-in-out infinite alternate;
 }
 @keyframes lights-hint { to { box-shadow: 0 0 0 5px #9fd2ff, 0 0 26px 8px #9fd2ff; } }
-.lights-over { color: #d9534f; }
+.lights-goal { color: var(--ink); }
+.lights-nudge { color: var(--ink); }
+.lights-hint-icon { display: inline-flex; align-items: flex-start; }
+.lights-hint-icon b {
+  margin-left: 1px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: #f2b632;
+  color: #3a2300;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 13px;
+}
 .lights-part { white-space: nowrap; }
 
 /* Clear: the garden dims, the moon rises, the fireflies fly home. */

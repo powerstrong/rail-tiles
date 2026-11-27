@@ -139,16 +139,77 @@ export const parOf = (rows: readonly string[]) => {
   return bestSolution(board, on)?.length ?? -1;
 };
 
-/** One gentle next step: a lantern from the shortest way out of the current state. */
-export function hint(s: LightsState): number {
+/**
+ * The 줄줄이 끄기 (light chasing) method: going down row by row, tap the lantern right under each
+ * lit lantern. Returns the taps in order when that clears the board, or null (a lit lantern
+ * above a rock, or lanterns left in the bottom row).
+ */
+export function chaseSolution(s: { board: Board; on: readonly boolean[] }): number[] | null {
+  const { board } = s;
+  let cur = { board, on: s.on.slice(), taps: 0 };
+  const out: number[] = [];
+  for (let y = 0; y < board.h - 1; y++)
+    for (let x = 0; x < board.w; x++) {
+      const i = y * board.w + x;
+      if (!board.cells[i] || !cur.on[i]) continue;
+      const below = i + board.w;
+      if (!board.cells[below]) return null;
+      cur = tap(cur, below);
+      out.push(below);
+    }
+  return solved(cur) ? out : null;
+}
+
+/**
+ * One gentle next step from the shortest way out of the current state. With `chase`, it follows
+ * the row-by-row method whenever that is still a shortest way, so the hint teaches the method.
+ * Otherwise it picks the tap of the shortest way that leaves the fewest lanterns lit, so the hint
+ * prefers glowing lanterns over sleeping ones.
+ */
+export function hint(s: LightsState, chase = false): number {
   const best = bestSolution(s.board, s.on);
-  return best && best.length ? best[0] : -1;
+  if (!best || !best.length) return -1;
+  if (chase) {
+    const c = chaseSolution(s);
+    if (c && c.length === best.length) return c[0];
+  }
+  let pick = best[0];
+  let fewest = Infinity;
+  for (const i of best) {
+    const lit = litCount(tap(s, i));
+    if (lit < fewest) [pick, fewest] = [i, lit];
+  }
+  return pick;
 }
 
 /** Fewest taps still needed from here. */
-export const tapsLeft = (s: LightsState) => bestSolution(s.board, s.on)?.length ?? 0;
+export const tapsLeft = (s: { board: Board; on: readonly boolean[] }) => bestSolution(s.board, s.on)?.length ?? 0;
 
-/** ★★★ at par, ★★ within one wrong tap and its fix (par + 2), ★ otherwise. */
-export function starsFor(taps: number, par: number): LabStars {
-  return taps <= par ? 3 : taps <= par + 2 ? 2 : 1;
+/**
+ * Can a child clear this board by the plain rule "tap the lantern that turns off the most",
+ * whichever of the tied best taps she picks, in exactly `par` taps? (Chapter 1 boards must.)
+ */
+export function greedyAlwaysSolves(s: LightsState, par: number): boolean {
+  if (solved(s)) return s.taps <= par;
+  if (s.taps >= par) return false;
+  const ids = s.board.cells.flatMap((c, i) => (c ? [i] : []));
+  const after = ids.map((i) => litCount(tap(s, i)));
+  const low = Math.min(...after);
+  if (low >= litCount(s)) return false;
+  return ids.every((i, k) => after[k] !== low || greedyAlwaysSolves(tap(s, i), par));
+}
+
+/** Is there an order of `taps` along which the lit count never goes up? */
+export function calmOrder(s: LightsState, taps: number[]): boolean {
+  if (!taps.length) return true;
+  return taps.some((i, k) => litCount(tap(s, i)) <= litCount(s) && calmOrder(tap(s, i), taps.filter((_, j) => j !== k)));
+}
+
+/**
+ * ★★★ at par, ★★ within one wrong tap and its fix (par + 2), ★ otherwise.
+ * `extraHints` (hints beyond the free ones) cap the result at ★★.
+ */
+export function starsFor(taps: number, par: number, extraHints = 0): LabStars {
+  const stars: LabStars = taps <= par ? 3 : taps <= par + 2 ? 2 : 1;
+  return extraHints > 0 && stars === 3 ? 2 : stars;
 }

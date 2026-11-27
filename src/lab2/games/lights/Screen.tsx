@@ -3,7 +3,7 @@ import { play } from '../../../ui/sound';
 import { LabLayout, LabTool } from '../../kit';
 import type { LabScreenProps } from '../../types';
 import type { LightsStage } from './index';
-import { hint, litCount, reach, solved, start, starsFor, tap } from './model';
+import { hint, litCount, reach, solved, start, starsFor, tap, tapsLeft } from './model';
 import './lights.css';
 
 /** One cute paper lantern: awake and glowing when on, sleeping when off. */
@@ -39,19 +39,24 @@ const FIREFLIES = Array.from({ length: 12 }, (_, k) => k);
 export default function LightsScreen({ stage, onCleared }: LabScreenProps<LightsStage>) {
   const [history, setHistory] = useState(() => [start(stage.rows)]);
   const [glow, setGlow] = useState(-1);
+  /** Hints pressed this run (undo and reset do not give them back). */
+  const [hints, setHints] = useState(0);
   /** Per lantern: the move that last flipped it, so its flip animation restarts. */
   const [stamp, setStamp] = useState<number[]>(() => Array(stage.rows.length * stage.rows[0].length).fill(0));
   const s = history[history.length - 1];
   const { w, h } = s.board;
   const done = solved(s);
   const reported = useRef(false);
+  /** Chapter 1 hints are free; later one hint per stage still allows 3 stars. */
+  const freeHints = stage.kind === 'gentle' ? Infinity : 1;
+  const extraHints = Math.max(0, hints - freeHints);
 
   useEffect(() => {
     if (!done || reported.current) return;
     reported.current = true;
     play('thanks');
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = window.setTimeout(() => onCleared(starsFor(s.taps, stage.par)), calm ? 350 : 1100);
+    const t = window.setTimeout(() => onCleared(starsFor(s.taps, stage.par, extraHints)), calm ? 350 : 1100);
     return () => window.clearTimeout(t);
   }, [done]);
 
@@ -78,21 +83,38 @@ export default function LightsScreen({ stage, onCleared }: LabScreenProps<Lights
     setHistory((hs) => [hs[0]]);
   };
   const showHint = () => {
-    const i = hint(s);
+    if (glow >= 0) return; // already showing: pressing again costs nothing
+    const i = hint(s, stage.kind === 'chase');
     if (i < 0) return;
     play('swish');
+    setHints((n) => n + 1);
     setGlow(i);
   };
 
   const lit = litCount(s);
-  const over = s.taps > stage.par;
+  const left = done ? 0 : tapsLeft(s);
+  const onTrack = s.taps + left <= stage.par;
+  const flips = glow >= 0 ? new Set(reach(s.board, glow)) : null;
+  const hintText =
+    glow < 0 ? '' : stage.kind === 'chase' ? '윗줄 켜진 등불의 바로 아래예요' : s.on[glow] ? '빛나는 이 등불을 눌러 봐요' : '잠든 등불을 누르면 옆 등불이 바뀌어요';
   const status = done ? (
     '🌙 모두 잠들었어요!'
-  ) : s.taps === 0 && stage.tip ? (
-    <>💡 {stage.tip}</>
+  ) : glow >= 0 ? (
+    <>
+      <span className="lights-part">💡 {hintText}</span>
+      {extraHints > 0 && <> · <span className="lights-part">별은 2개까지</span></>}
+    </>
+  ) : s.taps === 0 ? (
+    <>
+      <span className="lights-part">{stage.tip ? `💡 ${stage.tip}` : `🏮 ${lit}개 켜짐`}</span> · <span className="lights-part lights-goal">목표 {stage.par}번</span>
+    </>
+  ) : onTrack ? (
+    <>
+      <span className="lights-part">🏮 {lit}개 켜짐</span> · <span className="lights-part lights-goal">앞으로 {left}번</span>
+    </>
   ) : (
     <>
-      <span className="lights-part">🏮 {lit}개 켜짐</span> · <span className="lights-part"><span className={over ? 'lights-over' : undefined}>{s.taps}번</span> / 목표 {stage.par}번</span>
+      <span className="lights-part">🏮 {lit}개 켜짐</span> · <span className="lights-part lights-nudge">↩ 되돌려 볼까요?</span>
     </>
   );
 
@@ -107,8 +129,8 @@ export default function LightsScreen({ stage, onCleared }: LabScreenProps<Lights
               cell ? (
                 <button
                   key={i}
-                  className={`lights-cell${s.on[i] ? ' on' : ''}${glow === i ? ' hint' : ''}`}
-                  aria-label={`${Math.floor(i / w) + 1}줄 ${(i % w) + 1}번째 등불, ${s.on[i] ? '켜짐' : '꺼짐'}`}
+                  className={`lights-cell${s.on[i] ? ' on' : ''}${glow === i ? ' hint' : flips?.has(i) ? ' reach' : ''}`}
+                  aria-label={`${Math.floor(i / w) + 1}줄 ${(i % w) + 1}번째 등불, ${s.on[i] ? '켜짐' : '꺼짐'}${glow === i ? ', 힌트' : ''}`}
                   aria-pressed={s.on[i]}
                   onClick={() => press(i)}
                 >
@@ -138,9 +160,14 @@ export default function LightsScreen({ stage, onCleared }: LabScreenProps<Lights
       }
       controls={
         <>
-          <LabTool icon="↶" label="되돌리기" disabled={history.length < 2 || done} onClick={undo} />
-          <LabTool icon="⟲" label="처음부터" disabled={history.length < 2 || done} onClick={reset} />
-          <LabTool icon="💡" label="힌트" disabled={done} onClick={showHint} />
+          <LabTool icon="↩" label="되돌리기" disabled={history.length < 2 || done} onClick={undo} />
+          <LabTool icon="🔄" label="처음부터" disabled={history.length < 2 || done} onClick={reset} />
+          <LabTool
+            icon={<span className="lights-hint-icon">💡{hints >= freeHints && <b>★2</b>}</span>}
+            label="힌트"
+            disabled={done}
+            onClick={showHint}
+          />
         </>
       }
     />
