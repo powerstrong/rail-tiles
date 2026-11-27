@@ -1,0 +1,101 @@
+/* 꼬마 주차장. The lot is a picture (asphalt + curb), so it keeps its colours in dark mode too. */
+.parking-lot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: color-mix(in srgb, #b9c1cf 70%, var(--bg));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, #a3acbb 70%, var(--bg)), var(--shadow);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.parking-asphalt {
+  position: absolute;
+  border-radius: 8px;
+  background-color: #596171;
+  background-image:
+    linear-gradient(to right, #ffffff22 2px, transparent 2px),
+    linear-gradient(to bottom, #ffffff22 2px, transparent 2px);
+  background-position: -1px -1px;
+  box-shadow: inset 0 0 0 2px #4a5160;
+}
+.parking-lane { position: absolute; background: repeating-linear-gradient(to right, #ffd54a55 0 10%, transparent 10% 20%); background-size: 100% 4px; background-repeat: repeat-x; background-position: 0 50%; pointer-events: none; }
+.parking-exit {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  background: #45b36b;
+  border-radius: 6px 0 0 6px;
+  color: #fff;
+  font-size: clamp(9px, 3cqw, 18px);
+  font-weight: 900;
+  animation: parking-blink 1.4s ease-in-out infinite;
+}
+@keyframes parking-blink { 50% { background: #6fd58e; } }
+
+.parking-car, .parking-cone, .parking-ghost {
+  position: absolute;
+  padding: calc(var(--cw) * 0.06);
+}
+.parking-cone { padding: calc(var(--cw) * 0.12); }
+.parking-car {
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  transition: left 0.16s ease-out, top 0.16s ease-out;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 2;
+}
+.parking-car svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px #0005); }
+.parking-car:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 14px; }
+.parking-car.drag { transition: none; z-index: 3; cursor: grabbing; }
+.parking-car.drag svg { filter: drop-shadow(0 6px 6px #0006); transform: scale(1.04); }
+.parking-car.hinted svg { animation: parking-glow 0.9s ease-in-out infinite; }
+@keyframes parking-glow { 50% { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #ffe680); } }
+.parking-car.out { transition: left 0.75s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.parking-car.h.wig0, .parking-car.h.wig1 { animation: parking-wig-h 0.3s ease-in-out; }
+.parking-car.v.wig0, .parking-car.v.wig1 { animation: parking-wig-v 0.3s ease-in-out; }
+.parking-car.wig1 { animation-name: parking-wig-h2; }
+.parking-car.v.wig1 { animation-name: parking-wig-v2; }
+@keyframes parking-wig-h { 25% { transform: translateX(-4%); } 75% { transform: translateX(4%); } }
+@keyframes parking-wig-h2 { 25% { transform: translateX(-4%); } 75% { transform: translateX(4%); } }
+@keyframes parking-wig-v { 25% { transform: translateY(-4%); } 75% { transform: translateY(4%); } }
+@keyframes parking-wig-v2 { 25% { transform: translateY(-4%); } 75% { transform: translateY(4%); } }
+
+.parking-cone svg { display: block; width: 100%; height: 100%; }
+.parking-ghost {
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 14px;
+  border: 3px dashed #fff;
+  background: color-mix(in srgb, var(--car) 35%, transparent);
+  background-clip: content-box;
+  animation: parking-ghost 0.9s ease-in-out infinite;
+}
+@keyframes parking-ghost { 50% { opacity: 0.45; } }
+
+.parking-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.parking-confetti i {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 3%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: hsl(calc(var(--i) * 30deg) 85% 60%);
+  animation: parking-pop 0.9s ease-out forwards;
+  --a: calc(var(--i) * 30deg);
+}
+@keyframes parking-pop {
+  0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-260%) translateY(-12cqh) scale(1); opacity: 0; }
+}
+.parking-lot.done .parking-asphalt { box-shadow: inset 0 0 0 3px #ffd54a; transition: box-shadow 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parking-car, .parking-car.out { transition: none; }
+  .parking-exit, .parking-car.hinted svg, .parking-ghost, .parking-car.wig0, .parking-car.wig1 { animation: none; }
+  .parking-confetti { display: none; }
+}
