@@ -13,34 +13,63 @@
   --bridges-wood: #a56a3c;
   --bridges-wood-hi: #e0a874;
   --bridges-num: #3b2a1a;
+  --bridges-dot: #3b2a1acc;
+  --bridges-rock: #8d8f96;
+  --bridges-rock-hi: #c9ccd2;
   display: block;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   overflow: visible;
+  transition: transform 0.25s ease-out;
 }
+
+/* chapter looks (sea colours; islands keep the same readable sand and numbers) */
+.bridges-theme-village { --bridges-sea: #c5ecf0; --bridges-sea-edge: #7fcfd8; --bridges-grass: #e0785a; }
+.bridges-theme-rock { --bridges-sea: #c9e4f2; --bridges-sea-edge: #8bb8d0; --bridges-grass: #8fb06a; }
+.bridges-theme-sunset { --bridges-sea: #fde2c8; --bridges-sea-edge: #f0b07c; --bridges-wave: #fff7eecc; --bridges-grass: #6fb86a; }
+.bridges-theme-deep { --bridges-sea: #a9d8f2; --bridges-sea-edge: #5fa9d6; --bridges-grass: #55b08a; }
+.bridges-theme-night { --bridges-sea: #b9c3ef; --bridges-sea-edge: #7f8fd6; --bridges-wave: #ffffffaa; --bridges-grass: #6fae7a; }
+
 html[data-theme='dark'] .bridges-svg {
   --bridges-sea: #1f4b62;
   --bridges-sea-edge: #2f6d8c;
   --bridges-wave: #9fd7f055;
   --bridges-wood: #c98e5c;
   --bridges-wood-hi: #f0c08f;
+  --bridges-rock: #6f737c;
+  --bridges-rock-hi: #a3a8b2;
 }
+html[data-theme='dark'] .bridges-theme-village { --bridges-sea: #1d5158; --bridges-sea-edge: #2c7680; }
+html[data-theme='dark'] .bridges-theme-rock { --bridges-sea: #24465a; --bridges-sea-edge: #3a6680; }
+html[data-theme='dark'] .bridges-theme-sunset { --bridges-sea: #5a3a2c; --bridges-sea-edge: #8a5a40; --bridges-wave: #f0c09a55; }
+html[data-theme='dark'] .bridges-theme-deep { --bridges-sea: #163e5e; --bridges-sea-edge: #24608c; }
+html[data-theme='dark'] .bridges-theme-night { --bridges-sea: #252c55; --bridges-sea-edge: #3c4785; --bridges-wave: #b8c2ff44; }
+
 .bridges-sea { fill: var(--bridges-sea); stroke: var(--bridges-sea-edge); stroke-width: 0.04; }
-.bridges-wave { fill: none; stroke: var(--bridges-wave); stroke-width: 0.045; stroke-linecap: round; }
+.bridges-wave { fill: none; stroke: var(--bridges-wave); stroke-width: 0.045; stroke-linecap: round; pointer-events: none; }
+.bridges-decor { font-size: 0.42px; opacity: 0.55; pointer-events: none; }
+
+/* rocks: a lines-stopper you cannot build across */
+.bridges-rock { pointer-events: none; }
+.bridges-rock-body { fill: var(--bridges-rock); stroke: color-mix(in srgb, var(--bridges-rock) 70%, #000); stroke-width: 0.04; stroke-linejoin: round; }
+.bridges-rock-hi { fill: none; stroke: var(--bridges-rock-hi); stroke-width: 0.05; stroke-linecap: round; }
 
 /* bridges: a dark rail under light planks */
-.bridges-rail { stroke: var(--bridges-wood); stroke-width: 0.17; stroke-linecap: round; }
-.bridges-plank { stroke: var(--bridges-wood-hi); stroke-width: 0.11; stroke-dasharray: 0.07 0.06; }
+.bridges-rail { stroke: var(--bridges-wood); stroke-width: 0.19; stroke-linecap: round; }
+.bridges-plank { stroke: var(--bridges-wood-hi); stroke-width: 0.12; stroke-dasharray: 0.07 0.06; }
 .bridges-bridge { animation: bridges-in 0.18s ease-out; transform-box: fill-box; transform-origin: center; }
 @keyframes bridges-in { from { opacity: 0; transform: scale(0.6); } }
-.bridges-bridge.blocked .bridges-rail, .bridges-bridge.wrong .bridges-rail { stroke: var(--bridges-over-edge); animation: bridges-blink 0.5s ease-in-out 3; }
+.bridges-bridge.blocked .bridges-rail, .bridges-bridge.wrong .bridges-rail { stroke: var(--bridges-over-edge); }
+.bridges-bridge.blocked { animation: bridges-blink 0.5s ease-in-out 3; }
+.bridges-bridge.wrong { animation: bridges-blink 0.9s ease-in-out infinite; }
 .bridges-bridge.wrong .bridges-plank { stroke: var(--bridges-over); }
-@keyframes bridges-blink { 50% { opacity: 0.25; } }
+@keyframes bridges-blink { 50% { opacity: 0.3; } }
+.bridges-ghost { pointer-events: none; }
 .bridges-ghost .bridges-rail { stroke: var(--lab2-color); stroke-width: 0.2; opacity: 0.9; }
 .bridges-ghost .bridges-plank { stroke: #fff; stroke-dasharray: 0.12 0.08; opacity: 0.9; }
-.bridges-ghost.remove .bridges-rail { stroke: var(--bridges-over-edge); stroke-dasharray: 0.1 0.1; }
+.bridges-ghost.full .bridges-rail { stroke: var(--bridges-over-edge); stroke-dasharray: 0.1 0.1; }
 .bridges-ghost.hint { animation: bridges-blink 0.9s ease-in-out infinite; }
 .bridges-nowhere { fill: none; stroke: var(--bridges-over-edge); stroke-width: 0.05; stroke-dasharray: 0.08 0.08; }
 
@@ -51,22 +80,41 @@ html[data-theme='dark'] .bridges-svg {
 .bridges-sand { fill: var(--bridges-sand); stroke: var(--bridges-sand-edge); stroke-width: 0.05; transition: fill 0.2s, stroke 0.2s; }
 .bridges-grass { fill: var(--bridges-grass); opacity: 0.85; }
 .bridges-num { font-size: 0.46px; font-weight: 900; fill: var(--bridges-num); pointer-events: none; }
-.bridges-island.full .bridges-sand { fill: var(--bridges-full); stroke: var(--bridges-full-edge); }
+.bridges-left { fill: var(--bridges-dot); pointer-events: none; }
+.bridges-island.q .bridges-sand { fill: #fff3d6; stroke-dasharray: 0.08 0.06; }
+.bridges-island.full .bridges-sand { fill: var(--bridges-full); stroke: var(--bridges-full-edge); stroke-dasharray: none; }
 .bridges-island.full .bridges-pop { animation: bridges-pop 0.3s ease-out; }
 .bridges-island.over .bridges-sand { fill: var(--bridges-over); stroke: var(--bridges-over-edge); }
 .bridges-island.over .bridges-pop { animation: bridges-shake 0.3s; }
 .bridges-island.sel .bridges-ring, .bridges-island.glow .bridges-ring, .bridges-island:focus-visible .bridges-ring { stroke: var(--lab2-color); fill: color-mix(in srgb, var(--lab2-color) 25%, transparent); }
 .bridges-island.sel .bridges-pop { transform: scale(1.1); }
+/* split: the cut-off group blinks with an orange ring */
+.bridges-island.apart .bridges-ring { stroke: #f08a24; stroke-width: 0.08; fill: #f08a2433; }
+.bridges-island.apart .bridges-pop { animation: bridges-apart 1s ease-in-out infinite; }
+@keyframes bridges-apart { 50% { transform: scale(1.08); } }
 @keyframes bridges-pop { 40% { transform: scale(1.18); } }
 @keyframes bridges-shake { 25% { transform: translateX(-0.06px); } 75% { transform: translateX(0.06px); } }
 
-/* clear: bridges turn gold, islands hop one after another, sparkles */
+/* clear: bridges turn gold, islands hop one after another, sparkles, a little train visits every island */
 .bridges-svg.won .bridges-rail { stroke: #e7a521; transition: stroke 0.4s; }
 .bridges-svg.won .bridges-plank { stroke: #ffe58a; }
 .bridges-svg.won .bridges-island .bridges-pop { animation: bridges-hop 0.5s ease-out calc(var(--i) * 0.05s) 2 both; }
 @keyframes bridges-hop { 40% { transform: translateY(-0.18px) scale(1.12); } }
 .bridges-spark { font-size: 0.4px; fill: #f2b01e; pointer-events: none; animation: bridges-spark 0.9s ease-out calc(var(--i) * 0.05s) both; }
 @keyframes bridges-spark { from { opacity: 0; transform: translateY(0.2px); } 50% { opacity: 1; } to { opacity: 0.9; transform: translateY(-0.05px); } }
+.bridges-train { font-size: 0.5px; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .bridges-svg *, .bridges-svg.won * { animation: none !important; }
+  .bridges-svg { transition: none; }
+}
+
+/* Status above the board (phones, Flip cover): always one line, so a hint or tip never moves
+   the board. Beside the board (unfolded Fold, landscape) it may wrap in its own column. */
+@container lab2stage (max-width: 539px) or (max-aspect-ratio: 6 / 5) or (max-height: 380px) {
+  .lab2-play[data-lab-game='bridges'] .lab2-status {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: min(15px, 4.3cqw);
+  }
 }

@@ -3,13 +3,26 @@ import { play } from '../../../ui/sound';
 import './bridges.css';
 import { LabLayout, LabTool } from '../../kit';
 import type { LabScreenProps } from '../../types';
-import type { BridgesStage } from './stages';
-import { type Counts, type Hint, type Puzzle, cycle, degree, edgeBetween, empty, hintFor, logicSolve, parse, solved, starsFor } from './model';
+import type { BridgesStage, BridgesTheme } from './stages';
+import {
+  type Counts, type Hint, type Puzzle, addBridge, degree, edgeBetween, empty, hintFor, hintKey, hintLive, hintText,
+  isFull, isOver, left, logicSolve, parse, removeBridge, solved, splitGroups, starsFor, tour,
+} from './model';
 
 const R = 0.4; // island radius in cells
 
 type Drag = { from: number; id: number; x0: number; y0: number; edge: number; moved: boolean };
 type Tap = { edge: number; id: number };
+
+/** A few small sea friends per chapter (drawn on sea no bridge can pass over). */
+const DECOR: Record<BridgesTheme, string[]> = {
+  lagoon: ['🐟', '🐚'],
+  village: ['⛵', '🦆'],
+  rock: ['🦀', '🐚'],
+  sunset: ['⛵', '🐬'],
+  deep: ['🐳', '🐠'],
+  night: ['⭐', '🌙'],
+};
 
 /** Distance from point to segment, in cells. */
 function segDist(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
@@ -19,15 +32,18 @@ function segDist(px: number, py: number, ax: number, ay: number, bx: number, by:
   return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
 }
 
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export default function BridgesScreen({ stage, onCleared }: LabScreenProps<BridgesStage>) {
   const p: Puzzle = useMemo(() => parse(stage.rows), [stage.rows]);
   const answer = useMemo(() => logicSolve(p) ?? empty(p), [p]);
   const [history, setHistory] = useState<Counts[]>(() => [empty(p)]);
   const [sel, setSel] = useState(-1);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const [flash, setFlash] = useState<{ edge: number; kind: 'block' } | null>(null);
+  const [flash, setFlash] = useState(-1);
   const [hint, setHint] = useState<Hint | null>(null);
   const [hints, setHints] = useState(0);
+  const seenHints = useRef(new Set<string>());
   const [msg, setMsg] = useState('');
   const [won, setWon] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -36,6 +52,10 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
   const counts = history[history.length - 1];
   const done = useMemo(() => solved(p, counts), [p, counts]);
   const actions = history.length - 1;
+  const split = useMemo(() => (done ? null : splitGroups(p, counts)), [p, counts, done]);
+  // a hint stays until the board does what it asked
+  const liveHint = hint && hintLive(hint, counts) ? hint : null;
+
   // Turn a tall puzzle sideways when the board space is wide (unfolded Fold, landscape, Flip
   // cover) so the cells come out bigger. The puzzle itself never changes, only how it is drawn.
   const [turned, setTurned] = useState(false);
@@ -63,38 +83,82 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     setWon(true);
     setSel(-1);
     setHint(null);
+    setMsg('');
     play('arrive');
-    const t = window.setTimeout(() => onCleared(starsFor(p, actions, hints)), 900);
+    const t = window.setTimeout(() => onCleared(starsFor(hints)), 900);
     return () => clearTimeout(t);
   }, [done]);
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Once the clear card is up, shrink the finished board so the whole gold picture stays
+  // visible above the card (it is pinned to the bottom of the screen).
+  const [fitScale, setFitScale] = useState(1);
+  useEffect(() => {
+    if (!won) return;
+    let tries = 0;
+    const id = window.setInterval(() => {
+      const card = document.querySelector('.lab2-clear');
+      const fitBox = svgRef.current?.parentElement;
+      if (++tries > 40) clearInterval(id);
+      if (!card || !fitBox) return;
+      const c = card.getBoundingClientRect();
+      const b = fitBox.getBoundingClientRect();
+      // only when they share columns (the side layout may leave the board clear of the card)
+      if (c.left >= b.right || c.right <= b.left) return clearInterval(id);
+      const room = c.top - 8 - b.top;
+      // a tiny screen (Flip cover) is mostly card anyway: keep the board as it is there
+      if (room < b.height && room / b.height >= 0.45) setFitScale(room / b.height);
+      if (tries > 6) clearInterval(id); // the card has finished sliding in
+    }, 80);
+    return () => clearInterval(id);
+  }, [won]);
 
   const say = (text: string) => {
     setMsg(text);
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       setMsg('');
-      setFlash(null);
-    }, 1800);
+      setFlash(-1);
+    }, 2000);
   };
 
-  const act = (e: number) => {
+  const commit = (next: Counts) => {
+    if (msg) setMsg('');
+    setHistory((h) => [...h, next]);
+  };
+
+  /** Drag or island-to-island tap: one more bridge. */
+  const build = (e: number) => {
     if (done) return;
-    const next = cycle(p, counts, e);
-    if (!next) {
+    const r = addBridge(p, counts, e);
+    if ('blocked' in r) {
       play('deny');
-      setFlash({ edge: p.crosses[e].find((x) => counts[x] > 0) ?? -1, kind: 'block' });
+      setFlash(r.blocked);
       say('다리끼리 엇갈릴 수 없어요');
       return;
     }
+    if ('max' in r) {
+      play('deny');
+      setFlash(e);
+      say('다리는 두 개까지예요');
+      return;
+    }
+    const next = r.counts;
     const ed = p.edges[e];
-    const filled = [ed.a, ed.b].some((i) => degree(p, next, i) === p.islands[i].n && degree(p, counts, i) !== p.islands[i].n);
-    const over = [ed.a, ed.b].some((i) => degree(p, next, i) > p.islands[i].n);
-    play(next[e] === 0 ? 'erase' : over ? 'bump' : filled ? 'pop' : 'place');
-    if (over) say('숫자보다 다리가 많아요');
-    else if (msg) setMsg('');
-    setHint(null);
-    setHistory((h) => [...h, next]);
+    const over = [ed.a, ed.b].some((i) => isOver(p, next, i));
+    const filled = [ed.a, ed.b].some((i) => isFull(p, next, i) && !isFull(p, counts, i));
+    play(over ? 'bump' : filled ? 'pop' : 'place');
+    commit(next);
+    if (over) say('너무 많아요! 다리를 눌러 빼요');
+  };
+
+  /** Tap on a built bridge: one bridge less. */
+  const unbuild = (e: number) => {
+    if (done) return;
+    const next = removeBridge(counts, e);
+    if (!next) return;
+    play('erase');
+    commit(next);
   };
 
   const pt = (ev: { clientX: number; clientY: number }) => {
@@ -105,13 +169,15 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
   };
   const islandAt = (x: number, y: number) =>
     p.islands.find((i) => Math.hypot(x - (i.c + 0.5), y - (i.r + 0.5)) < 0.5)?.id ?? -1;
-  const edgeAt = (x: number, y: number) => {
+  /** A built bridge under the finger (open sea never builds anything). */
+  const bridgeAt = (x: number, y: number) => {
     let best = -1;
     let bestD = 0.42;
     for (const e of p.edges) {
+      if (counts[e.id] === 0) continue;
       const A = p.islands[e.a];
       const B = p.islands[e.b];
-      const d = segDist(x, y, A.c + 0.5, A.r + 0.5, B.c + 0.5, B.r + 0.5) - (counts[e.id] > 0 ? 0.08 : 0);
+      const d = segDist(x, y, A.c + 0.5, A.r + 0.5, B.c + 0.5, B.r + 0.5);
       if (d < bestD) {
         bestD = d;
         best = e.id;
@@ -137,7 +203,7 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
       const e = edgeBetween(p, sel, i);
       if (e >= 0) {
         setSel(-1);
-        act(e);
+        build(e);
         return;
       }
     }
@@ -159,7 +225,7 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
       setDrag({ from: i, id: ev.pointerId, x0: x, y0: y, edge: -1, moved: false });
       return;
     }
-    tapRef.current = { edge: edgeAt(x, y), id: ev.pointerId };
+    tapRef.current = { edge: bridgeAt(x, y), id: ev.pointerId };
   };
   const onMove = (ev: RPointerEvent<SVGSVGElement>) => {
     if (!drag || ev.pointerId !== drag.id) return;
@@ -180,7 +246,7 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
       if (!d.moved) tapIsland(d.from);
       else if (d.edge >= 0) {
         setSel(-1);
-        act(d.edge);
+        build(d.edge);
       }
       return;
     }
@@ -188,19 +254,20 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     tapRef.current = null;
     if (t && t.id === ev.pointerId) {
       setSel(-1);
-      if (t.edge >= 0) act(t.edge);
+      if (t.edge >= 0) unbuild(t.edge);
     }
   };
 
   const undo = () => {
-    setHint(null);
     setSel(-1);
+    setMsg('');
     play('erase');
     setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h));
   };
   const reset = () => {
     setHint(null);
     setSel(-1);
+    setMsg('');
     play('erase');
     setHistory([empty(p)]);
   };
@@ -209,25 +276,41 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     if (h.kind === 'none') return;
     play('swish');
     setSel(-1);
-    setHints((n) => n + 1);
-    setHint(h);
-    setMsg(h.kind === 'wrong' ? '이 다리는 빼 봐요 (다리를 눌러요)' : h.to === 2 ? '여기에 다리를 하나 더!' : '여기에 다리를 놓아 봐요');
+    setMsg('');
     clearTimeout(timer.current);
+    // the same advice again is free: only a new hint counts
+    const key = hintKey(h);
+    if (!seenHints.current.has(key)) {
+      seenHints.current.add(key);
+      setHints((n) => n + 1);
+    }
+    setHint({ ...h });
   };
 
-  const full = p.islands.filter((i) => degree(p, counts, i.id) === i.n).length;
+  const full = p.islands.filter((i) => isFull(p, counts, i.id)).length;
   const status = won
     ? '섬이 모두 이어졌어요!'
-    : msg || (actions === 0 && stage.tip) || `다 찬 섬 ${full} / ${p.islands.length}`;
+    : msg ||
+      (liveHint && `💡 ${hintText(liveHint, counts[liveHint.kind === 'none' ? 0 : liveHint.edge])}`) ||
+      (split && '섬이 나뉘었어요! 하나로 이어요') ||
+      (actions < 2 && stage.tip) ||
+      `다 찬 섬 ${full} / ${p.islands.length}`;
 
   // drawing coordinates (swapped when the board is turned)
   const cx = (i: number) => (turned ? p.islands[i].r : p.islands[i].c) + 0.5;
   const cy = (i: number) => (turned ? p.islands[i].c : p.islands[i].r) + 0.5;
-  const hintEdge = hint && hint.kind !== 'none' ? hint.edge : -1;
+  const cellXY = (k: number) => {
+    const r = Math.floor(k / p.w);
+    const c = k % p.w;
+    return turned ? [r, c] : [c, r];
+  };
+  const hintEdge = liveHint && liveHint.kind !== 'none' ? liveHint.edge : -1;
   const previewEdge = drag?.edge ?? -1;
   const hiIslands = new Set<number>();
-  if (hint?.kind === 'add') [p.edges[hint.edge].a, p.edges[hint.edge].b].forEach((i) => hiIslands.add(i));
+  if (liveHint?.kind === 'add') [p.edges[liveHint.edge].a, p.edges[liveHint.edge].b].forEach((i) => hiIslands.add(i));
   if (previewEdge >= 0) [p.edges[previewEdge].a, p.edges[previewEdge].b].forEach((i) => hiIslands.add(i));
+  // when split, the smaller groups blink so she sees which islands are cut off
+  const apart = new Set(split ? split.slice(1).flat() : []);
 
   const bridge = (e: number, n: number, cls: string) => {
     const ed = { ...p.edges[e], horiz: p.edges[e].horiz !== turned };
@@ -235,9 +318,9 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     const ay = cy(ed.a) + (ed.horiz ? 0 : R * 0.8);
     const bx = cx(ed.b) - (ed.horiz ? R * 0.8 : 0);
     const by = cy(ed.b) - (ed.horiz ? 0 : R * 0.8);
-    const offs = n === 2 ? [-0.11, 0.11] : [0];
+    const offs = n === 2 ? [-0.13, 0.13] : [0];
     return (
-      <g key={`${cls}${e}`} className={cls} style={{ ['--i' as string]: e }}>
+      <g key={`${cls}${e}`} className={cls} data-edge={e} data-count={n}>
         {offs.map((o) => {
           const ox = ed.horiz ? 0 : o;
           const oy = ed.horiz ? o : 0;
@@ -252,12 +335,28 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     );
   };
 
-  // a few deterministic wave marks on empty sea cells
-  const waves = useMemo(() => {
-    const out: [number, number][] = [];
-    for (let r = 0; r < p.h; r++) for (let c = 0; c < p.w; c++) if (p.at[r * p.w + c] < 0 && (r * 7 + c * 3) % 5 === 1) out.push(turned ? [c, r] : [r, c]);
-    return out;
-  }, [p, turned]);
+  // deterministic wave marks and a couple of sea friends on sea no bridge can cross
+  const sea = useMemo(() => {
+    const lane = new Set(p.edges.flatMap((e) => e.cells));
+    const waves: number[] = [];
+    const free: number[] = [];
+    for (let r = 0; r < p.h; r++)
+      for (let c = 0; c < p.w; c++) {
+        const k = r * p.w + c;
+        if (p.at[k] !== -1) continue;
+        if (!lane.has(k)) free.push(k);
+        else if ((r * 7 + c * 3) % 5 === 1) waves.push(k);
+      }
+    const decor = free.filter((_, i) => i % 3 === 1).slice(0, 2);
+    return { waves: [...waves, ...free.filter((k) => !decor.includes(k) && k % 4 === 1)], decor };
+  }, [p]);
+
+  const trainPath = useMemo(() => {
+    if (!won || reducedMotion()) return '';
+    const t = tour(p, counts);
+    return t.map((i, k) => `${k ? 'L' : 'M'}${cx(i)} ${cy(i)}`).join(' ');
+  }, [won, turned]);
+  const trainDur = Math.min(8, Math.max(2, (trainPath.split('L').length - 1) * 0.32));
 
   return (
     <LabLayout
@@ -266,7 +365,8 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
       board={
         <svg
           ref={svgRef}
-          className={`bridges-svg${won ? ' won' : ''}`}
+          className={`bridges-svg bridges-theme-${stage.theme}${won ? ' won' : ''}${split ? ' split' : ''}`}
+          style={fitScale < 1 ? { transform: `scale(${fitScale})`, transformOrigin: '50% 0' } : undefined}
           viewBox={`0 0 ${DW} ${DH}`}
           role="group"
           aria-label="섬 다리 놓기 판"
@@ -279,25 +379,48 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
           }}
         >
           <rect className="bridges-sea" x={0.02} y={0.02} width={DW - 0.04} height={DH - 0.04} rx={0.35} />
-          {waves.map(([r, c]) => (
-            <path key={`w${r}-${c}`} className="bridges-wave" d={`M${c + 0.28} ${r + 0.55} q0.11 -0.12 0.22 0 t0.22 0`} />
-          ))}
-          {p.edges.map((e) => (counts[e.id] > 0 ? bridge(e.id, counts[e.id], `bridges-bridge${flash?.edge === e.id ? ' blocked' : ''}${hint?.kind === 'wrong' && hintEdge === e.id ? ' wrong' : ''}`) : null))}
-          {hint?.kind === 'add' && bridge(hint.edge, hint.to, 'bridges-ghost hint')}
-          {previewEdge >= 0 && bridge(previewEdge, counts[previewEdge] === 2 ? 0 : counts[previewEdge] + 1, `bridges-ghost${counts[previewEdge] === 2 ? ' remove' : ''}`)}
+          {sea.waves.map((k) => {
+            const [x, y] = cellXY(k);
+            return <path key={`w${k}`} className="bridges-wave" d={`M${x + 0.28} ${y + 0.55} q0.11 -0.12 0.22 0 t0.22 0`} />;
+          })}
+          {sea.decor.map((k, i) => {
+            const [x, y] = cellXY(k);
+            return (
+              <text key={`d${k}`} className="bridges-decor" x={x + 0.5} y={y + 0.56} textAnchor="middle" dominantBaseline="middle">
+                {DECOR[stage.theme][i % 2]}
+              </text>
+            );
+          })}
+          {p.rocks.map((k) => {
+            const [x, y] = cellXY(k);
+            return (
+              <g key={`r${k}`} className="bridges-rock" transform={`translate(${x + 0.5} ${y + 0.5})`} data-rock={k}>
+                <path className="bridges-rock-body" d="M-0.34 0.22 L-0.28 -0.12 L-0.08 -0.3 L0.16 -0.26 L0.33 -0.04 L0.34 0.22 Z" />
+                <path className="bridges-rock-hi" d="M-0.2 -0.08 L-0.06 -0.2 L0.1 -0.17" />
+              </g>
+            );
+          })}
+          {p.edges.map((e) =>
+            counts[e.id] > 0
+              ? bridge(e.id, counts[e.id], `bridges-bridge${flash === e.id ? ' blocked' : ''}${liveHint?.kind === 'wrong' && hintEdge === e.id ? ' wrong' : ''}`)
+              : null,
+          )}
+          {liveHint?.kind === 'add' && bridge(liveHint.edge, liveHint.to, 'bridges-ghost hint')}
+          {previewEdge >= 0 && bridge(previewEdge, counts[previewEdge] === 2 ? 2 : counts[previewEdge] + 1, `bridges-ghost${counts[previewEdge] === 2 ? ' full' : ''}`)}
           {drag && drag.moved && previewEdge < 0 && <circle className="bridges-nowhere" cx={cx(drag.from)} cy={cy(drag.from)} r={R + 0.06} />}
           {p.islands.map((isl) => {
             const d = degree(p, counts, isl.id);
-            const state = d === isl.n ? ' full' : d > isl.n ? ' over' : '';
+            const state = isOver(p, counts, isl.id) ? ' over' : isFull(p, counts, isl.id) ? ' full' : '';
+            const need = left(p, counts, isl.id);
             return (
               <g
                 key={isl.id}
-                className={`bridges-island${state}${sel === isl.id ? ' sel' : ''}${hiIslands.has(isl.id) ? ' glow' : ''}`}
+                className={`bridges-island${state}${isl.q ? ' q' : ''}${sel === isl.id ? ' sel' : ''}${hiIslands.has(isl.id) ? ' glow' : ''}${apart.has(isl.id) ? ' apart' : ''}`}
                 style={{ ['--i' as string]: isl.id }}
                 transform={`translate(${cx(isl.id)} ${cy(isl.id)})`}
                 role="button"
                 tabIndex={0}
-                aria-label={`섬 ${isl.n}, ${isl.r + 1}줄 ${isl.c + 1}칸, 다리 ${d}개`}
+                aria-label={`섬 ${isl.q ? '물음표' : isl.n}, ${isl.r + 1}줄 ${isl.c + 1}칸, 다리 ${d}개`}
                 aria-pressed={sel === isl.id}
                 data-island={isl.id}
                 onKeyDown={(ev) => {
@@ -311,9 +434,17 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
                   <circle className="bridges-ring" r={R + 0.07} />
                   <circle className="bridges-sand" r={R} />
                   <path className="bridges-grass" d={`M${-R * 0.62} ${-R * 0.42} q${R * 0.62} ${-R * 0.75} ${R * 1.24} 0 q${-R * 0.62} ${R * 0.3} ${-R * 1.24} 0z`} />
-                  <text className="bridges-num" y={0.04} textAnchor="middle" dominantBaseline="middle">
-                    {isl.n}
+                  <text className="bridges-num" y={need > 0 ? -0.01 : 0.04} textAnchor="middle" dominantBaseline="middle">
+                    {isl.q ? '?' : isl.n}
                   </text>
+                  {need > 0 && !won && (
+                    <g className="bridges-left" aria-hidden>
+                      {Array.from({ length: need }, (_, k) => {
+                        const a = Math.PI * (0.5 + (k - (need - 1) / 2) * Math.min(0.2, 0.85 / Math.max(1, need - 1)));
+                        return <circle key={k} cx={Math.cos(a) * 0.29} cy={Math.sin(a) * 0.29} r={0.042} />;
+                      })}
+                    </g>
+                  )}
                 </g>
               </g>
             );
@@ -323,6 +454,12 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
               ✦
             </text>
           ))}
+          {trainPath && (
+            <g className="bridges-train" aria-hidden>
+              <text textAnchor="middle" dominantBaseline="central">🚃</text>
+              <animateMotion path={trainPath} dur={`${trainDur}s`} fill="freeze" begin="0.3s" />
+            </g>
+          )}
         </svg>
       }
       controls={
