@@ -1,0 +1,100 @@
+/* 물감 병 정리 (lab game `paint`). Classes start with the game id. */
+.paint-board { position: relative; display: grid; place-items: center; overflow: visible; }
+.paint-shelf { position: relative; display: flex; flex-direction: column; align-items: center; }
+.paint-row { display: flex; justify-content: center; }
+.paint-bottle {
+  width: var(--cw);
+  height: var(--ch);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-top: calc(var(--ch) * 0.07);
+  color: var(--ink-soft);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  position: relative;
+}
+.paint-bottle.flying { z-index: 3; }
+.paint-art { flex: 1; min-height: 0; width: 82%; display: flex; align-items: flex-end; justify-content: center; transition: transform 0.16s ease-out; }
+.paint-svg { height: 100%; max-width: 100%; overflow: visible; }
+.paint-num { flex: none; min-width: 20px; padding: 0 6px; border-radius: 10px; font-size: clamp(11px, calc(var(--cw) * 0.18), 15px); font-weight: 900; line-height: 1.4; background: var(--card); }
+.paint-board.compact .paint-num { min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 1.3; }
+.paint-board.compact .paint-bottle { gap: 0; }
+.paint-glass { fill: color-mix(in srgb, var(--card) 75%, transparent); }
+.paint-outline { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linejoin: round; opacity: 0.75; }
+.paint-rim { fill: var(--card); stroke: var(--ink-soft); stroke-width: 2.5; opacity: 0.9; }
+.paint-shine { stroke: #fff; stroke-opacity: 0.55; stroke-width: 4; stroke-linecap: round; }
+.paint-cork { fill: #c48a52; stroke: #8a5a30; stroke-width: 2; }
+
+/* picked up: lifted and glowing */
+.paint-bottle.up .paint-art { transform: translateY(-9%) rotate(-4deg); }
+.paint-bottle.up .paint-outline { stroke: var(--lab2-color); opacity: 1; stroke-width: 4.5; }
+.paint-bottle.up .paint-num { background: var(--lab2-color); color: #fff; }
+/* bottles you can pour into while one is picked up */
+.paint-bottle.can .paint-rim { stroke: var(--lab2-color); stroke-width: 3.5; }
+/* hint: the bottle to pick bounces, the one to pour into glows */
+.paint-bottle.hint-from .paint-art { animation: paint-bounce 0.7s ease-in-out infinite; }
+.paint-bottle.hint-from .paint-num, .paint-bottle.hint-to .paint-num { background: #f6c443; color: #3a2a00; }
+.paint-bottle.hint-to .paint-outline { stroke: #f2b300; opacity: 1; stroke-width: 5; stroke-dasharray: 8 6; animation: paint-dash 0.8s linear infinite; }
+.paint-warn { color: #d9534f; }
+
+.paint-art.shake { animation: paint-shake 0.35s; }
+.paint-art.pouring { animation: paint-pour 0.46s ease-in-out both; }
+/* the stream from the tipped bottle into the target */
+.paint-stream {
+  position: absolute; z-index: 2; width: var(--w); margin-left: calc(var(--w) / -2); border-radius: 0 0 99px 99px;
+  background: var(--c); transform-origin: 50% 0; pointer-events: none; animation: paint-stream 0.46s linear both;
+}
+/* a finished bottle: drops burst out in its colour */
+.paint-burst { position: absolute; left: 50%; top: 38%; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.paint-burst i {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c); border: 2px solid #fff; animation: paint-burst 0.6s ease-out both;
+}
+.paint-burst i:nth-child(even) { width: 9px; height: 9px; left: -4.5px; top: -4.5px; background: #fff3a8; border-color: var(--c); }
+/* stuck: the undo button calls for a tap */
+.lab2-tool.paint-pulse { outline: 3px solid var(--lab2-color); outline-offset: 2px; animation: paint-pulse 0.9s ease-in-out infinite; }
+/* the hint costs a star: shown on the button */
+.paint-cap { margin-left: 2px; font-size: 10px; font-weight: 900; vertical-align: top; color: #c98a00; }
+.paint-fresh { transform-box: fill-box; transform-origin: 50% 100%; animation: paint-fill 0.32s ease-out both; }
+.paint-bottle.full .paint-happy { transform-box: fill-box; transform-origin: 50% 50%; animation: paint-pop 0.45s ease-out; }
+
+/* clear: bottles hop in a wave, paint drops fly */
+.paint-board.won .paint-art { animation: paint-hop 0.6s ease-in-out calc(var(--i) * 70ms) 2; }
+.paint-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.paint-confetti i { position: absolute; left: calc(6% + var(--k) * 6.5%); top: -12px; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; animation: paint-rain 1.4s ease-in calc(var(--k) * 45ms) both; }
+
+@keyframes paint-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8%); } }
+@keyframes paint-dash { to { stroke-dashoffset: -14; } }
+@keyframes paint-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8%); } 75% { transform: translateX(8%); } }
+@keyframes paint-pour {
+  0% { transform: none; }
+  34%, 74% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+  100% { transform: none; }
+}
+@keyframes paint-stream {
+  0%, 34% { transform: scaleY(0); opacity: 1; }
+  46% { transform: scaleY(1); opacity: 1; }
+  70% { transform: scaleY(1); opacity: 1; }
+  82%, 100% { transform: scaleY(1) translateY(60%); opacity: 0; }
+}
+@keyframes paint-burst {
+  0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--cw) * -0.7)) scale(1); opacity: 0; }
+}
+@keyframes paint-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes paint-fill { from { transform: scaleY(0); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes paint-pop { 0% { transform: scale(0.3); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes paint-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) rotate(3deg); } }
+@keyframes paint-rain { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(110cqh) rotate(540deg); opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .paint-art, .paint-fresh, .paint-happy, .paint-confetti i, .paint-bottle.hint-to .paint-outline, .lab2-tool.paint-pulse { animation: none !important; transition: none; }
+  .paint-stream, .paint-burst { display: none; }
+}
