@@ -32,7 +32,7 @@ async function finish(page: Page, n: number) {
 }
 async function inView(page: Page, selector: string) {
   const vp = page.viewportSize()!;
-  for (const el of await page.locator(selector).all()) {
+  for (const el of await page.locator(selector).filter({ visible: true }).all()) {
     const b = (await el.boundingBox())!;
     expect(b.x, selector).toBeGreaterThanOrEqual(-1); expect(b.y, selector).toBeGreaterThanOrEqual(-1);
     expect(b.x + b.width, selector).toBeLessThanOrEqual(vp.width + 1); expect(b.y + b.height, selector).toBeLessThanOrEqual(vp.height + 1);
@@ -51,7 +51,7 @@ for (const [phone, [width, height]] of Object.entries(PHONES)) {
         await open(page, n);
         await onePage(page);
         await inView(page, '.cloud-header button, .cloud-toolbar button, .cloud-tools button, .cloud-cell, .cloud-clue, .cloud-feedback');
-        for (const button of await page.locator('.cloud-header button, .cloud-toolbar button, .cloud-tools button').all()) {
+        for (const button of await page.locator('.cloud-header button, .cloud-toolbar button, .cloud-tools button').filter({ visible: true }).all()) {
           const b = (await button.boundingBox())!;
           expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44);
         }
