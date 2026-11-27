@@ -4,6 +4,9 @@
   --tents-meadow2: color-mix(in srgb, #7cc25f 55%, var(--card));
   --tents-x: color-mix(in srgb, #3e6b2f 75%, var(--ink));
   --tents-grassed: color-mix(in srgb, #b9dca0 40%, var(--card));
+  --tents-tuft: color-mix(in srgb, #4f8f3a 55%, var(--tents-grassed));
+  --tents-clue: var(--ink);
+  --tents-bg: var(--card);
   --tents-ok: #2e9b4f;
   --tents-bad: #e0473c;
   position: relative;
@@ -11,29 +14,33 @@
   grid-template-columns: 0.7fr repeat(var(--cols), 1fr);
   grid-template-rows: 0.7fr repeat(var(--rows), 1fr);
   border-radius: 16px;
-  background: var(--card);
+  background: var(--tents-bg);
   box-shadow: var(--shadow);
-  padding: 4px;
+  padding: 3px;
   box-sizing: border-box;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   /* one cell is 1/(cols+0.7) of the fitted board width (lab2-board is the size container) */
-  font-size: min(30px, calc(min(100cqw, 100cqh * var(--aspect, 1)) / (var(--cols) + 0.7) * 0.46));
+  font-size: min(30px, calc(min(100cqw, 100cqh * var(--aspect, 1)) / (var(--cols) + 0.7) * 0.5));
 }
-.tents-corner {
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  font-size: 0.62em;
-  color: var(--ink-soft);
+/* chapter looks */
+.tents-board.theme-stream { --tents-meadow: color-mix(in srgb, #9bd67a 55%, var(--card)); --tents-meadow2: color-mix(in srgb, #86c96b 55%, var(--card)); }
+.tents-board.theme-mushroom { --tents-meadow: color-mix(in srgb, #b7d57a 55%, var(--card)); --tents-meadow2: color-mix(in srgb, #a5c96a 55%, var(--card)); }
+.tents-board.theme-night {
+  --tents-bg: #1d2742;
+  --tents-meadow: #2f5a48;
+  --tents-meadow2: #2a5141;
+  --tents-grassed: #243f37;
+  --tents-tuft: #4c7d5f;
+  --tents-x: #a9cfb4;
+  --tents-clue: #f4efcf;
+  --tents-ok: #7fe09a;
 }
-.tents-corner b { font-size: 1.25em; color: var(--ink); }
+.tents-board.theme-big { --tents-meadow: color-mix(in srgb, #8fcf6f 50%, #f3e3b5); --tents-meadow2: color-mix(in srgb, #7cc25f 50%, #f3e3b5); }
+
 .tents-clue {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
@@ -44,13 +51,19 @@
   background: none;
   font: inherit;
   font-weight: 900;
-  color: var(--ink);
+  color: var(--tents-clue);
   transition: color 0.15s, background 0.15s;
 }
+/* a bigger hit area reaching out of the board edge (numbers are thin on narrow screens) */
+.tents-clue::after { content: ''; position: absolute; }
+.tents-clue.top::after { inset: -10px 0 0 0; }
+.tents-clue.left::after { inset: 0 0 0 -12px; }
 .tents-clue.full { color: var(--tents-ok); text-decoration: underline dotted 2px; text-underline-offset: 3px; }
-.tents-clue.done { color: var(--tents-ok); background: color-mix(in srgb, var(--tents-ok) 12%, transparent); }
+.tents-clue.done { color: var(--tents-ok); background: color-mix(in srgb, var(--tents-ok) 14%, transparent); }
 .tents-clue.over { color: #fff; background: var(--tents-bad); }
 .tents-clue.hi { outline: 3px solid #f6c443; outline-offset: -3px; }
+.tents-clue.nope { animation: tents-shake 0.35s ease-in-out; }
+.tents-clue.guide { animation: tents-pulse 1s ease-in-out infinite; background: color-mix(in srgb, #f6c443 45%, transparent); }
 
 .tents-grid {
   grid-column: 2 / -1;
@@ -78,9 +91,13 @@
   transition: background 0.12s;
 }
 .tents-cell.odd { background: var(--tents-meadow2); }
-.tents-cell.grass { background: var(--tents-grassed); }
+.tents-cell.grass,
+.tents-cell.meadow { background: var(--tents-grassed); }
 .tents-cell > svg { width: 86%; height: 86%; pointer-events: none; }
 .tents-cell.tree > svg { width: 92%; height: 92%; }
+.tents-cell.water { background: color-mix(in srgb, #5bb3e6 70%, var(--card)); }
+.tents-board.theme-night .tents-cell.water { background: #2b4f7a; }
+.tents-cell.mush > svg { width: 72%; height: 72%; }
 
 /* the art */
 .tents-leaf { fill: #3fa65a; }
@@ -90,17 +107,39 @@
 .tents-tree.happy { animation: tents-sway 0.5s ease-out; }
 .tents-cloth { fill: #f08a3c; }
 .tents-cloth2 { fill: #d96d26; }
+.tents-flag { fill: #ffd34d; }
+.tents-tent.friend .tents-cloth { fill: #6aa7e8; }
+.tents-tent.friend .tents-cloth2 { fill: #4b8bd3; }
+.tents-tent.friend .tents-flag { fill: #ff7aa8; }
 .tents-door { fill: #7a3d14; transition: fill 0.3s; }
 .tents-x path { stroke: var(--tents-x); }
+.tents-cell.auto .tents-x { opacity: 0.45; width: 62%; height: 62%; }
+.tents-tuft path { stroke: var(--tents-tuft); }
+.tents-cell.meadow > svg { width: 60%; height: 60%; }
+.tents-water path { stroke: #e8f6ff; opacity: 0.9; }
 .tents-flower circle:not([fill]) { fill: hsl(var(--hue) 80% 72%); }
 .tents-flower { animation: tents-bloom 0.5s ease-out both; width: 50% !important; height: 50% !important; }
+
+/* a rope from each happy tent to its own tree */
+.tents-cell.rope::before {
+  content: '';
+  position: absolute;
+  background: #a0703f;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.tents-cell.rope-up::before { left: calc(50% - 1.5px); top: -6%; width: 3px; height: 16%; }
+.tents-cell.rope-down::before { left: calc(50% - 1.5px); bottom: -6%; width: 3px; height: 16%; }
+.tents-cell.rope-left::before { top: calc(70% - 1.5px); left: -6%; height: 3px; width: 16%; }
+.tents-cell.rope-right::before { top: calc(70% - 1.5px); right: -6%; height: 3px; width: 16%; }
 
 .tents-cell.pop > svg { animation: tents-pop 0.28s ease-out; }
 .tents-cell.bad { background: color-mix(in srgb, var(--tents-bad) 45%, var(--card)); }
 .tents-cell.bad .tents-cloth { fill: #f2655b; }
 .tents-cell.bad > svg { animation: tents-shake 0.35s ease-in-out; }
 .tents-cell.hint::after,
-.tents-cell.hint.wrong::after {
+.tents-cell.guide::after,
+.tents-cell.hint-tree::after {
   content: '';
   position: absolute;
   inset: 2px;
@@ -110,11 +149,35 @@
   pointer-events: none;
 }
 .tents-cell.hint.wrong::after { border-color: var(--tents-bad); }
+.tents-cell.hint-tree::after { border-style: dashed; border-width: 3px; }
+.tents-cell.cand::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  border: 3px dotted #f6c443;
+  pointer-events: none;
+}
 
+/* status line: tents left, then the message */
+.tents-status { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.tents-left {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+}
+.tents-left b { font-size: 17px; font-weight: 900; }
+.tents-say { min-width: 0; }
 .tents-say.hint { color: #b7791f; }
 .tents-say.wrong { color: var(--tents-bad); }
 
-/* clear: tents light up one by one, fireflies twinkle */
+/* clear: tents light up one by one, fireflies twinkle, an animal friend hops in */
 .tents-board.clear .tents-grid { animation: tents-glow 1.2s ease-out both; }
 .tents-board.clear .tents-cell.tent > svg { animation: tents-hop 0.5s ease-out both; animation-delay: var(--d, 0ms); }
 .tents-board.clear .tents-door { fill: #ffd34d; }
@@ -132,6 +195,17 @@
   animation: tents-firefly 1.6s ease-in-out infinite;
   animation-delay: var(--d);
 }
+.tents-animal {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  font-size: 2.6em;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 4px #0005);
+  animation: tents-visit 0.9s ease-out both;
+  animation-delay: var(--d, 0ms);
+}
 
 @keyframes tents-pop { 0% { transform: scale(0.3) translateY(30%); } 70% { transform: scale(1.12); } 100% { transform: none; } }
 @keyframes tents-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-18%) scale(1.08); } }
@@ -139,10 +213,52 @@
 @keyframes tents-sway { 50% { transform: rotate(-6deg); } }
 @keyframes tents-bloom { from { transform: scale(0); } }
 @keyframes tents-blink { 50% { opacity: 0.35; } }
+@keyframes tents-pulse { 50% { transform: scale(1.18); } }
 @keyframes tents-glow { 40% { filter: brightness(1.12) saturate(1.2); } }
 @keyframes tents-firefly { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-14px); } }
+@keyframes tents-visit {
+  0% { opacity: 0; transform: translate(-160%, 20%) scale(0.6); }
+  50% { opacity: 1; transform: translate(-80%, -90%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .tents-board *, .tents-board *::after { animation: none !important; }
   .tents-sky i { opacity: 0.8; }
+}
+
+/* ---- controls: two tools (⛺ / ✕) and three moves, all in one row on a 344px cover screen */
+.tents-tools { display: contents; }
+[data-lab-game='tents'] .lab2-controls { gap: 6px; }
+[data-lab-game='tents'] .lab2-tool { min-width: 54px; padding: 4px 6px; }
+[data-lab-game='tents'] .lab2-status { min-height: 26px; display: flex; justify-content: center; align-items: center; }
+
+/* Short windows (Flip cover, landscape phone): five tools in two columns beside the board. */
+@container lab2stage (max-height: 380px) and (min-aspect-ratio: 1 / 1) {
+  [data-lab-game='tents'] .lab2-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 48px);
+    align-content: center;
+    gap: 4px;
+  }
+  [data-lab-game='tents'] .lab2-tool { min-width: 0; padding: 2px; }
+  .tents-left { font-size: 12px; padding: 0 6px; }
+  .tents-left b { font-size: 13px; }
+}
+
+/* Unfolded Fold / landscape: tools down the side column, the two drawing tools side by side. */
+@container lab2stage (min-width: 540px) and (min-aspect-ratio: 6 / 5) {
+  .tents-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tents-tools .lab2-tool { flex-direction: column; justify-content: center; padding: 6px 4px; gap: 1px; }
+  .tents-tools .lab2-tool-label { font-size: 13px; }
+  [data-lab-game='tents'] .lab2-status { justify-content: flex-start; align-items: flex-end; }
+  .tents-status { flex-direction: column; align-items: flex-start; }
+}
+
+/* Tall portrait phones: the board is as wide as the screen already, so spend spare height on bigger tools. */
+@container lab2stage (min-height: 600px) and (max-aspect-ratio: 3 / 4) {
+  [data-lab-game='tents'] .lab2-tool { min-height: 62px; }
+  [data-lab-game='tents'] .lab2-tool-icon { font-size: 24px; }
+  [data-lab-game='tents'] .lab2-tool-label { font-size: 13px; }
+  [data-lab-game='tents'] .lab2-status { font-size: 16px; }
 }
