@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import proofs from './proofs.generated.json';
-import { CLOUD_STAGES } from './stages';
+import { CLOUD_CHAPTERS, CLOUD_STAGES, revealName } from './stages';
+import legacy from './patterns.json';
+import { THREAD_COLORS } from './pictures';
+import { threadColor } from './Artwork';
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from './settings';
 import { cluesOf, countSolutions, isComplete, lines, logicalHint, patterns, solveByLines } from './model';
 import { loadProgress, recordClear, saveProgress } from '../storage';
 import { starsFor } from '../engine/stars';
@@ -60,7 +64,7 @@ for (const stage of CLOUD_STAGES) describe(`cloud ${stage.number}: ${stage.title
 });
 it('opens immediately and keeps legacy stamps, stars, sequential unlock and continue', () => {
   const w = worldById('cloud')!;
-  expect(w.unlockAfter).toBeUndefined(); expect(w.stages).toHaveLength(30);
+  expect(w.unlockAfter).toBeUndefined(); expect(w.stages).toHaveLength(100);
   const values = new Map<string, string>();
   const storage = { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => { values.set(k, v); } };
   values.set('rail-tiles-lab-v1', JSON.stringify({ schemaVersion: 1, completed: { 'lab-v1-cloud-11': true } }));
@@ -76,4 +80,54 @@ it('opens immediately and keeps legacy stamps, stars, sequential unlock and cont
   expect(starsFor(36, 36, true)).toBe(2);
   expect(starsFor(36, 36, false)).toBe(3);
   expect(starsFor(39, 36, false)).toBe(1);
+});
+
+describe('cloud picture chapters', () => {
+  it('keeps the first 30 lessons, ids and order exactly', () => {
+    expect(CLOUD_STAGES.slice(0, 30).map(s => [s.id, s.title, s.goal.join('')])).toEqual(legacy.map(s => [s.id, s.title, s.goal.join('')]));
+    expect(CLOUD_STAGES.map(s => s.number)).toEqual(CLOUD_STAGES.map((_, i) => i + 1));
+    expect(new Set(CLOUD_STAGES.map(s => s.id)).size).toBe(100);
+  });
+  it('groups ten chapters of ten that grow from 7 to 10 cells, never wider than 10', () => {
+    expect(CLOUD_CHAPTERS.map(c => [c.start, c.count])).toEqual(Array.from({ length: 10 }, (_, i) => [i * 10, 10]));
+    for (const s of CLOUD_STAGES.slice(30)) { expect(s.cols).toBeLessThanOrEqual(10); expect(s.rows).toBeLessThanOrEqual(10); }
+    const biggest = (c: number) => Math.max(...CLOUD_STAGES.slice(c * 10, c * 10 + 10).map(s => Math.max(s.rows, s.cols)));
+    expect([3, 4, 5, 6, 7, 8, 9].map(biggest)).toEqual([9, 10, 10, 9, 10, 10, 10]);
+    expect(CLOUD_STAGES.slice(70).filter(s => s.rows * s.cols >= 90).length).toBeGreaterThanOrEqual(15);
+  });
+  it('orders each picture chapter gently, with the hardest picture as its boss', () => {
+    for (let c = 3; c < 10; c++) {
+      const d = CLOUD_STAGES.slice(c * 10, c * 10 + 10).map(s => s.difficulty!);
+      expect(d).toEqual([...d].sort((a, b) => a - b));
+    }
+  });
+  it('hides each picture name behind a riddle until it is revealed, with its own colours', () => {
+    for (const s of CLOUD_STAGES.slice(30)) {
+      expect(s.answer).toBeTruthy(); expect(s.title).not.toContain(s.answer!);
+      expect(revealName(s)).toBe(s.answer);
+      expect(s.colors).toHaveLength(s.rows * s.cols);
+      s.goal.forEach((v, i) => {
+        expect(s.colors![i] === '.').toBe(v === 0);
+        if (v) expect(threadColor(s, i)).toBe(THREAD_COLORS[s.colors![i]]);
+      });
+    }
+    expect(revealName(CLOUD_STAGES[0])).toBe(CLOUD_STAGES[0].title);
+    expect(threadColor(CLOUD_STAGES[0], 0)).toBe('#537ead');
+  });
+});
+describe('cloud helper settings', () => {
+  it('default to off and survive blocked or broken storage', () => {
+    const store = new Map<string, string>();
+    const original = globalThis.localStorage;
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } } });
+    expect(loadSettings()).toEqual(DEFAULT_SETTINGS);
+    saveSettings({ check: true, autoCross: true, dot: false });
+    expect(loadSettings()).toEqual({ check: true, autoCross: true, dot: false });
+    store.set('rail-tiles:cloud-settings', '{broken');
+    expect(loadSettings()).toEqual(DEFAULT_SETTINGS);
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => { throw Error('blocked'); }, setItem: () => { throw Error('blocked'); } } });
+    expect(loadSettings()).toEqual(DEFAULT_SETTINGS);
+    expect(() => saveSettings(DEFAULT_SETTINGS)).not.toThrow();
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: original });
+  });
 });

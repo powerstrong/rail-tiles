@@ -4,6 +4,11 @@ export interface Clues { rows: number[][]; cols: number[][] }
 export interface CloudStage {
   id: string; number: number; title: string; label: string; rows: number; cols: number;
   goal: number[]; clues: Clues; lesson: string; par: number;
+  /** Hidden pictures (31+): the name revealed on clearing; `title` is then a riddle. */
+  answer?: string;
+  /** One colour letter per cell (see THREAD_COLORS), '.' for empty. */
+  colors?: string;
+  difficulty?: number;
 }
 export function runs(line: number[]): number[] {
   const result: number[] = [];
@@ -15,14 +20,30 @@ export const cluesOf = (goal: number[], rows: number, cols: number): Clues => ({
   rows: Array.from({ length: rows }, (_, y) => runs(goal.slice(y * cols, (y + 1) * cols))),
   cols: Array.from({ length: cols }, (_, x) => runs(Array.from({ length: rows }, (_, y) => goal[y * cols + x]))),
 });
-/** Enumerate placements from the clue alone. No stored artwork is consulted. */
+/** Enumerate placements from the clue alone. No stored artwork is consulted.
+ * Blocks are placed left to right, pruning against the marks, so a 10-cell line
+ * never walks all 1024 masks. Output order is not part of the contract. */
 export function patterns(size: number, clue: number[], marks: number[] = Array(size).fill(0)): number[][] {
-  const out: number[][] = [];
-  for (let mask = 0; mask < 2 ** size; mask++) {
-    const line = Array.from({ length: size }, (_, i) => (mask >> i) & 1);
-    if (runs(line).join(',') !== clue.join(',')) continue;
-    if (line.every((v, i) => !marks[i] || v === (marks[i] === 1 ? 1 : 0))) out.push(line);
-  }
+  const out: number[][] = [], line = Array(size).fill(0);
+  const tail = clue.map((_, b) => clue.slice(b + 1).reduce((n, c) => n + c + 1, 0));
+  const place = (b: number, start: number) => {
+    if (b === clue.length) {
+      for (let i = start; i < size; i++) if (marks[i] === 1) return;
+      out.push(line.slice()); return;
+    }
+    const len = clue[b];
+    for (let s = start; s + len + tail[b] <= size; s++) {
+      if (s > start && marks[s - 1] === 1) break;
+      if (s + len < size && marks[s + len] === 1) continue;
+      let open = true;
+      for (let k = s; k < s + len; k++) if (marks[k] === 2) { open = false; break; }
+      if (!open) continue;
+      for (let k = s; k < s + len; k++) line[k] = 1;
+      place(b + 1, s + len + 1);
+      for (let k = s; k < s + len; k++) line[k] = 0;
+    }
+  };
+  place(0, 0);
   return out;
 }
 export interface Line {
@@ -80,4 +101,22 @@ export function countSolutions(clues: Clues): number {
     }
   }
   visit([]); return count;
+}
+/** Line-only fixed point (what repeated hints reach), for the stage generator.
+ * Returns the marks and how many sweeps it took; any 0 left means line logic stalls. */
+export function propagate(clues: Clues): { state: number[]; sweeps: number; ok: boolean } {
+  const rows = clues.rows.length, cols = clues.cols.length, state = Array(rows * cols).fill(0);
+  let sweeps = 0, changed = true;
+  while (changed) {
+    changed = false; sweeps++;
+    for (const line of lines(clues, state)) {
+      if (!line.candidates.length) return { state, sweeps, ok: false };
+      line.cells.forEach((cell, k) => {
+        if (state[cell]) return;
+        const v = line.candidates[0][k];
+        if (line.candidates.every(p => p[k] === v)) { state[cell] = v ? 1 : 2; changed = true; }
+      });
+    }
+  }
+  return { state, sweeps, ok: state.every(v => v) };
 }

@@ -23,7 +23,7 @@ async function finish(page: Page, number: number, touch = false) {
 }
 test('cloud opens from the fresh map, teaches one stitch, saves a coloured work and opens the next stage', async ({ page }) => {
   await page.goto('/'); await page.getByRole('button', { name: '시작하기', exact: true }).click();
-  await page.getByRole('button', { name: /^구름 자수 공방, 별 0\/90/ }).click();
+  await page.getByRole('button', { name: /^구름 자수 공방, 별 0\/300/ }).click();
   await page.getByRole('button', { name: '놀러 가기', exact: true }).click();
   await page.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await expect(page.locator('.stage-card').nth(1)).toBeDisabled();
@@ -37,6 +37,7 @@ test('cloud opens from the fresh map, teaches one stitch, saves a coloured work 
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('rail-tiles:progress')!).stars['lab-v1-cloud-1'])).toBe(3);
   await page.getByRole('button', { name: /작품 모음/ }).click();
   await expect(page.locator('.cloud-gallery figure')).toHaveCount(1);
+  await page.getByRole('button', { name: '메뉴 닫기', exact: true }).click();
   await page.getByRole('button', { name: '다음 스테이지 →', exact: true }).click();
   await expect(page.locator('.cloud-heading h1')).toHaveText('둘이 꼭 붙어서');
 });
@@ -60,7 +61,7 @@ test('cloud all thirty proofs finish through board controls and persist stars an
 test('cloud touch lessons explain 2·1, contradictions, undo, erasing, hint star cap and restart', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage(); await open(page, 3);
-  await expect(page.locator('.cloud-lesson')).toContainText('2·1');
+  await expect(page.locator('.cloud-feedback')).toContainText('2·1');
   await page.locator('[data-cell="2"]').tap();
   await expect(page.locator('.cloud-feedback')).toContainText('맞지 않아요');
   await page.getByRole('button', { name: '직전 표시 되돌리기', exact: true }).tap();
@@ -69,18 +70,20 @@ test('cloud touch lessons explain 2·1, contradictions, undo, erasing, hint star
   await expect(page.locator('.cloud-feedback')).toContainText('1행 단서 2·1');
   await expect(page.locator('.cloud-feedback')).toContainText('방법이 하나뿐');
   await expect(page.locator('.cloud-hint-cell')).toHaveCount(1);
+  await page.getByRole('button', { name: '왜?', exact: true }).tap();
   await expect(page.getByRole('region', { name: '한 줄 힌트의 근거' })).toBeVisible();
+  await page.getByRole('button', { name: '닫기', exact: true }).tap();
   await finish(page, 3, true);
   await expect(page.locator('.cloud-clear .star-row')).toHaveAttribute('aria-label', '별 2개');
   await page.getByRole('button', { name: '↶ 되돌리기', exact: true }).tap();
   await expect(page.getByRole('region', { name: '스테이지 완료', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: '↻ 처음부터', exact: true }).tap();
-  await expect(page.locator('.cloud-score')).not.toContainText('힌트 사용');
+  await expect(page.locator('.cloud-score')).not.toContainText('💡');
   await finish(page, 3, true);
   await expect(page.locator('.cloud-clear .star-row')).toHaveAttribute('aria-label', '별 3개');
   await context.close();
 });
-test('cloud last board keeps phone cells at least 44px and supports zoom, line emphasis, keyboard and touch completion', async ({ browser }) => {
+test('cloud last lesson keeps phone cells at least 44px and supports line emphasis, keyboard and touch completion', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage(); await open(page, 30);
   const box = await page.locator('[data-cell="0"]').boundingBox();
@@ -90,12 +93,9 @@ test('cloud last board keeps phone cells at least 44px and supports zoom, line e
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: '+ 칸 크게 보기', exact: true }).tap();
-  await expect.poll(async () => (await page.locator('[data-cell="0"]').boundingBox())!.width).toBe(56);
-  expect(await page.locator('.cloud-scroll').evaluate(e => e.scrollWidth > e.clientWidth)).toBe(true);
   await page.getByRole('button', { name: '1행 단서 2·2', exact: true }).tap();
   await expect(page.locator('.cloud-board-row').first().locator('.line-active')).toHaveCount(6);
-  await page.getByRole('button', { name: '− 한눈에 보기', exact: true }).tap();
+  await expect(page.locator('.cloud-board .line-active')).toHaveCount(6);
   await page.locator('[data-cell="0"]').focus(); await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-cell="1"]')).toBeFocused(); await page.keyboard.press('Enter');
   await page.keyboard.press('Control+z'); await expect(page.locator('[data-cell="1"]')).toHaveAttribute('data-mark', '0');
