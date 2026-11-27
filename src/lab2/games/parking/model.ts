@@ -6,7 +6,7 @@ import type { LabStars } from '../../types';
  * A lot is written as rows of characters:
  *   '.' empty, 'R' the red car (always horizontal, leaves through the exit on the right
  *   side of its row), 'x' a traffic cone (never moves), any other letter = one car.
- * A car is 2 cells long, a truck 3. Cars slide only along their length. One move =
+ * A car is 2 cells long, a truck 3, a bus 4. Cars slide only along their length. One move =
  * sliding one car any distance. The red car is out when its front reaches the right edge.
  */
 
@@ -63,7 +63,7 @@ export function parseLot(rows: readonly string[]): { lot: Lot; start: Pos } {
     const horiz = ys.every((y) => y === ys[0]);
     const vert = xs.every((x) => x === xs[0]);
     const len = list.length;
-    if (len < 2 || len > 3) throw new Error(`car ${id} has length ${len}`);
+    if (len < 2 || len > 4) throw new Error(`car ${id} has length ${len}`);
     if (horiz === vert) throw new Error(`car ${id} is not a straight line`);
     const along = horiz ? xs : ys;
     if (along[len - 1] - along[0] !== len - 1) throw new Error(`car ${id} has a gap`);
@@ -234,3 +234,11 @@ export function hardestIn(lot: Lot, states: Pos[]): { pos: Pos; dist: number } {
   }
   return best;
 }
+
+/** Nothing stands between the red car and the exit (it can drive out in one slide). */
+export function roadClear(lot: Lot, pos: Pos): boolean {
+  return range(lot, pos, 0)[1] === lot.w - lot.cars[0].len;
+}
+
+/** Stars for a finished try: a hint on the way caps them at 2. */
+export const finalStars = (moves: number, par: number, hinted: boolean): LabStars => (hinted ? (Math.min(2, starsFor(moves, par)) as LabStars) : starsFor(moves, par));

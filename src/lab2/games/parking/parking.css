@@ -99,3 +99,53 @@
   .parking-exit, .parking-car.hinted svg, .parking-ghost, .parking-car.wig0, .parking-car.wig1 { animation: none; }
   .parking-confetti { display: none; }
 }
+
+/* Wrapper: the optional scoreboard band (tall phones) over the lot. */
+.parking-wrap { display: flex; flex-direction: column; container-type: inline-size; }
+.parking-wrap > .parking-lot { width: 100%; flex: none; }
+.parking-board {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: min(4cqw, 18px);
+  justify-content: center;
+  gap: 6cqw;
+  color: var(--ink);
+}
+.parking-big { display: flex; align-items: baseline; gap: 2cqw; font-weight: 900; }
+.parking-big b { font-size: clamp(28px, 12cqw, 64px); line-height: 1; font-variant-numeric: tabular-nums; }
+.parking-big small { font-size: clamp(14px, 4.5cqw, 24px); color: var(--ink-soft); }
+.parking-big.over b { color: #e8762b; }
+.parking-board .parking-stars { font-size: clamp(26px, 10cqw, 54px); }
+
+.parking-stars { display: inline-flex; gap: 1px; letter-spacing: 0; vertical-align: -1px; }
+.parking-stars i { font-style: normal; color: color-mix(in srgb, var(--ink-soft) 30%, transparent); transition: color 0.3s; }
+.parking-stars i.on { color: #f5b82e; text-shadow: 0 1px 0 #c98a0a; }
+.parking-count b { font-variant-numeric: tabular-nums; }
+.parking-count.over b { color: #e8762b; }
+.parking-msg small { font-size: 0.85em; color: var(--ink-soft); }
+
+/* The red car glows a little when its road is open. */
+.parking-lot.clear .parking-car.hero svg { filter: drop-shadow(0 0 6px #ffe680) drop-shadow(0 2px 2px #0005); }
+.parking-lot.clear .parking-exit { animation-duration: 0.6s; }
+
+/* First stage: a finger shows the slide until the first touch. */
+.parking-demo { position: absolute; z-index: 5; pointer-events: none; }
+.parking-demo span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: clamp(26px, 9cqw, 48px);
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px #0006);
+  animation: parking-demo 2.2s ease-in-out infinite;
+}
+@keyframes parking-demo {
+  0%, 15% { left: 0; opacity: 0; }
+  25% { left: 0; opacity: 1; }
+  75% { left: 100%; opacity: 1; }
+  90%, 100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parking-demo span { animation: none; left: 50%; }
+}
