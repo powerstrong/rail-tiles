@@ -1,0 +1,126 @@
+/* 동물 친구 스도쿠. Classes start with asd- (animalsudoku). Theme tokens keep dark mode readable. */
+.asd-root {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5cqw;
+}
+.asd-grid {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--bx), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--by), minmax(0, 1fr));
+  gap: 1.6cqw;
+  padding: 1.6cqw;
+  border-radius: 4cqw;
+  background: color-mix(in srgb, var(--lab2-color) 55%, var(--ink));
+  box-shadow: var(--shadow);
+}
+.asd-box {
+  display: grid;
+  grid-template-columns: repeat(var(--bc), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--br), minmax(0, 1fr));
+  gap: 0.8cqw;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.6cqw;
+  border-radius: 2.6cqw;
+  background: color-mix(in srgb, #ffd7b0 70%, var(--card));
+}
+.asd-box.alt { background: color-mix(in srgb, #bfe6d8 70%, var(--card)); }
+.asd-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 6%;
+  border: 0;
+  border-radius: 2cqw;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  transition: transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.asd-cell:active { transform: scale(0.94); }
+.asd-cell.given { background: color-mix(in srgb, var(--card) 70%, var(--line)); }
+.asd-cell.given .asd-face { opacity: 0.95; }
+.asd-cell.same { box-shadow: inset 0 0 0 0.8cqw color-mix(in srgb, var(--lab2-color) 70%, #fff); }
+.asd-cell.unit { background: color-mix(in srgb, #fff3a6 70%, var(--card)); }
+.asd-cell.bad { background: #ffb3b3; }
+.asd-cell.bad .asd-face { animation: asd-shake 0.35s; }
+.asd-cell.hint, .asd-cell.hint-wrong { outline: 1.1cqw solid #ffb300; outline-offset: -1.1cqw; animation: asd-blink 0.9s ease-in-out infinite alternate; }
+.asd-cell.hint-wrong { outline-color: #e5484d; }
+.asd-face { width: 100%; height: 100%; display: block; }
+.asd-face.pop { animation: asd-pop 0.25s ease-out; }
+.asd-face.ghost { opacity: 0.38; }
+.asd-marks { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4%; }
+.asd-marks.n6 { grid-template-columns: repeat(3, 1fr); }
+.asd-marks > span { display: grid; place-items: center; min-width: 0; min-height: 0; }
+.asd-marks svg { width: 100%; height: 100%; }
+
+.asd-palette {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 1.6cqw;
+}
+.asd-pick {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 1.2cqw;
+  border: 0.8cqw solid transparent;
+  border-radius: 3cqw;
+  background: var(--card);
+  box-shadow: 0 0.8cqw 0 var(--line);
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.asd-pick svg { height: 100%; width: 100%; max-width: 20cqw; }
+.asd-pick.on { border-color: var(--lab2-color); background: color-mix(in srgb, var(--lab2-color) 22%, var(--card)); transform: translateY(-0.6cqw); }
+.asd-pick.full svg { opacity: 0.45; }
+.asd-check {
+  position: absolute;
+  right: 4%;
+  top: 4%;
+  font-size: max(12px, 3.4cqw);
+  font-weight: 900;
+  color: #fff;
+  background: #2fa463;
+  border-radius: 999px;
+  width: 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+}
+.n4 .asd-check { font-size: max(12px, 4cqw); }
+
+/* clear: every friend hops in a wave */
+.asd-root.won .asd-face { animation: asd-hop 0.6s ease-in-out var(--d) 2; }
+.asd-root.won .asd-grid { animation: asd-glow 1.2s ease-out; }
+
+@keyframes asd-pop { from { transform: scale(0.4); } 70% { transform: scale(1.15); } }
+@keyframes asd-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12%) rotate(-8deg); } 75% { transform: translateX(12%) rotate(8deg); } }
+@keyframes asd-blink { to { outline-color: transparent; } }
+@keyframes asd-hop { 40% { transform: translateY(-18%) scale(1.1); } }
+@keyframes asd-glow { 40% { box-shadow: 0 0 0 2cqw #ffd93d88; } }
+@media (prefers-reduced-motion: reduce) {
+  .asd-root.won .asd-face, .asd-face.pop, .asd-cell.bad .asd-face, .asd-cell.hint, .asd-cell.hint-wrong, .asd-root.won .asd-grid { animation: none; }
+}
+html[data-theme='dark'] .asd-cell.bad { background: #8a3434; }
+html[data-theme='dark'] .asd-box { background: color-mix(in srgb, #ffb877 22%, var(--card)); }
+html[data-theme='dark'] .asd-box.alt { background: color-mix(in srgb, #6fd3b0 20%, var(--card)); }
+html[data-theme='dark'] .asd-cell.unit { background: color-mix(in srgb, #ffe066 28%, var(--card)); }
+
+/* Short screens (Flip cover): palette as a column beside the grid. */
+.asd-root.side { flex-direction: row; gap: 2cqh; container-type: size; }
+.asd-root.side .asd-grid { width: auto; height: 100%; }
+.asd-root.side .asd-palette { display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 1.6cqh; }
+.asd-root.side.n6 .asd-palette { grid-template-columns: 1fr 1fr; }
+.asd-root.side .asd-pick { min-height: 0; padding: 4px; border-width: 3px; border-radius: 10px; box-shadow: 0 2px 0 var(--line); }
+.asd-root.side .asd-pick.on { transform: none; }
+.asd-root.side .asd-pick svg { max-width: none; }
