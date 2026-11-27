@@ -136,6 +136,36 @@
 .lab2-stage-btn span { font-size: 12px; font-weight: 800; text-align: center; }
 .lab2-stage-btn.next { outline: 3px solid var(--lab2-color); outline-offset: -3px; }
 .lab2-stage-btn .star-row svg { width: 16px; height: 16px; }
+/* Phones: four stages per row, so a 30-stage game is about two screens. */
+@media (max-width: 420px) {
+  .lab2-stages { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
+  .lab2-stage-btn { min-height: 76px; padding: 6px 2px; }
+  .lab2-stage-btn b { font-size: 20px; }
+  .lab2-stage-btn span { font-size: 11px; }
+}
+/* The next stage is one tap away at the bottom, however long the list. */
+.lab2-next {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin: 8px -16px -12px;
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--bg) 35%);
+  pointer-events: none;
+}
+.lab2-next .primary {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 10px 22px;
+  font-size: 17px;
+}
+.lab2-next-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 800; }
 
 /* ---- play: exactly one screen, no page scroll */
 .lab2-play {

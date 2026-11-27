@@ -1,4 +1,5 @@
 import { test as base, expect, type Page } from '@playwright/test';
+import { stages as starStages } from '../src/lab2/games/stars/stages';
 
 /** The 실험실 shell: entrance, list, intro, clear card, feedback, ratings. */
 const test = base.extend<{ runtimeErrors: void }>({
@@ -92,4 +93,24 @@ test('play the example: intro, clear card, stars, feedback, next, ratings', asyn
   expect(text).toContain('게임 전체: 😐 그냥 그래요');
   // Official progress is untouched.
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('rail-tiles:progress') ?? '{"stars":{}}').stars)).toEqual({});
+});
+
+test('a long lab stage list opens at the next stage and starts it from a sticky button', async ({ page }) => {
+  for (const [w, h] of [[384, 742], [344, 792], [690, 739], [829, 600]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    await page.evaluate((ids) => {
+      localStorage.setItem('rail-tiles:lab2:seen', JSON.stringify(['stars']));
+      localStorage.setItem('rail-tiles:lab2:progress:stars', JSON.stringify({ stars: Object.fromEntries(ids.map((id) => [id, 2])) }));
+    }, starStages.slice(0, 25).map((s) => s.id));
+    await page.getByRole('button', { name: '시작하기', exact: true }).click();
+    await page.getByRole('button', { name: /^실험실/ }).click();
+    await page.getByRole('button', { name: /^한붓 별자리/ }).click();
+    await expect(page.getByRole('button', { name: /^26\. / })).toBeInViewport({ ratio: 1 });
+    const go = page.getByRole('button', { name: /^다음 판 바로 하기: 26\. / });
+    await expect(go).toBeInViewport({ ratio: 1 });
+    expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await go.click();
+    await expect(page.locator('.lab2-pill')).toHaveText('26/30');
+  }
 });

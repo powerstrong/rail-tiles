@@ -1,4 +1,4 @@
-import { Component, type CSSProperties, type ReactNode, Suspense, useEffect, useReducer, useRef, useState } from 'react';
+import { Component, type CSSProperties, type ReactNode, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { play } from '../ui/sound';
 import { StarRow } from '../ui/StageSelect';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -102,8 +102,17 @@ function StageList({ game, onBack, onPick }: { game: LabGame; onBack: () => void
   const [help, setHelp] = useState(() => !!game.intro && !hasSeenIntro(game.id));
   const chapters = [...new Set(game.stages.map((s) => s.chapter))];
   const firstOpen = game.stages.findIndex((s) => !stars[s.id]);
+  const list = useRef<HTMLElement>(null);
+  // Coming back from a stage deep in the game: show the next stage instead of the top of the list.
+  useLayoutEffect(() => {
+    const card = firstOpen < 0 ? null : list.current?.querySelector<HTMLElement>(`[data-stage-index="${firstOpen}"]`);
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    if (box.bottom > window.innerHeight - 96) window.scrollTo({ top: window.scrollY + box.top - window.innerHeight / 2 + box.height / 2, behavior: 'instant' });
+    // Only on arrival.
+  }, []);
   return (
-    <main className="lab2 lab2-page" style={accent(game)}>
+    <main className="lab2 lab2-page lab2-list" style={accent(game)} ref={list}>
       <header className="lab2-head">
         <Back onClick={onBack} label="실험실로" />
         <h1>
@@ -121,7 +130,7 @@ function StageList({ game, onBack, onPick }: { game: LabGame; onBack: () => void
           <div className="lab2-stages">
             {game.stages.map((s, i) =>
               s.chapter !== c ? null : (
-                <button key={s.id} className={`lab2-stage-btn${stars[s.id] ? ' done' : ''}${i === firstOpen ? ' next' : ''}`} onClick={() => onPick(i)} aria-label={`${i + 1}. ${s.title}${stars[s.id] ? `, 별 ${stars[s.id]}개` : ''}`}>
+                <button key={s.id} data-stage-index={i} className={`lab2-stage-btn${stars[s.id] ? ' done' : ''}${i === firstOpen ? ' next' : ''}`} onClick={() => onPick(i)} aria-label={`${i + 1}. ${s.title}${stars[s.id] ? `, 별 ${stars[s.id]}개` : ''}`}>
                   <b>{i + 1}</b>
                   <span>{s.title}</span>
                   <StarRow count={stars[s.id] ?? 0} />
@@ -131,6 +140,13 @@ function StageList({ game, onBack, onPick }: { game: LabGame; onBack: () => void
           </div>
         </section>
       ))}
+      {firstOpen >= 0 && (
+        <div className="lab2-next">
+          <button className="primary" onClick={() => onPick(firstOpen)} aria-label={`다음 판 바로 하기: ${firstOpen + 1}. ${game.stages[firstOpen].title}`}>
+            <span aria-hidden>▶</span> {firstOpen + 1} <span className="lab2-next-title">{game.stages[firstOpen].title}</span>
+          </button>
+        </div>
+      )}
       {help && game.intro && (
         <Sheet
           title={`${game.emoji} ${game.title}`}

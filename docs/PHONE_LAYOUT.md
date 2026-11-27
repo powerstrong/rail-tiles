@@ -63,6 +63,12 @@ The list lives in `e2e/phoneViewports.ts`.
   the map on wide screens, and the stage list's sticky "▶ 다음 판" button.
 - **`StageSelect`** opens scrolled to the next stage to play and keeps a sticky button that
   starts it, so a long world never needs a scroll to carry on.
+- **실험실 (`src/lab2`)** has its own one-screen play layout (`LabLayout` in `src/lab2/kit.tsx`:
+  status, board fitted by container size, tools; tools move beside the board on wide or short
+  screens) and a floating clear card. Its stage list does the same as `StageSelect`: it opens at
+  the next stage and has a sticky "▶ 다음 판" button. Screenshots of every lab game and the cloud
+  nonogram on every viewport: `PW_PORT=<port> SHOTS=<dir> npx playwright test -c
+  e2e/tools/shots.config.ts labShots` (add `DARK=1` for the dark theme).
 
 ## Checklist for a new world or lab game
 
