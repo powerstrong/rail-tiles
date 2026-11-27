@@ -1,0 +1,131 @@
+/* 보물섬 탐험 (lab2 game "treasure"). Sand board on a ring of sea; classes start with treasure-. */
+.treasure-status { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; max-width: 100%; }
+.treasure-chip {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 2px 0 var(--line);
+}
+.treasure-chip.soft { color: var(--ink-soft); font-size: 13px; }
+.treasure-chip.flag { background: #e8473b; color: #fff; box-shadow: 0 2px 0 #a82a20; font-size: 13px; }
+.treasure-line { min-width: 0; font-size: 14px; }
+
+.treasure-wrap { position: relative; border-radius: 18px; }
+.treasure-grid {
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--w), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--h), minmax(0, 1fr));
+  gap: clamp(2px, 0.8cqw, 4px);
+  padding: clamp(4px, 1.4cqw, 8px);
+  border-radius: 18px;
+  background: #d9ae62;
+  box-shadow: 0 0 0 5px #63c7d8, 0 0 0 9px #a7e3ec, var(--shadow, 0 4px 12px #0002);
+  transition: box-shadow 0.2s;
+}
+.treasure-wrap.flagging .treasure-grid { box-shadow: 0 0 0 5px #e8473b, 0 0 0 9px #f6b3ad, var(--shadow, 0 4px 12px #0002); }
+
+.treasure-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  display: grid;
+  place-items: center;
+  font: 900 calc(100cqw / var(--w) * 0.5) / 1 system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.treasure-cell > svg { width: 82%; height: 82%; pointer-events: none; }
+.treasure-cell.sand {
+  background:
+    radial-gradient(circle at 28% 30%, #fff3c6 0 6%, transparent 7%),
+    radial-gradient(circle at 70% 62%, #e7bd6e 0 6%, transparent 7%),
+    radial-gradient(circle at 40% 76%, #fff0bd 0 5%, transparent 6%),
+    linear-gradient(160deg, #fbe2a1, #eec377);
+  box-shadow: inset 0 -4px 0 #c99a4c, 0 1px 0 #fff6;
+  transition: transform 0.08s;
+}
+.treasure-cell.sand:active { transform: scale(0.92); }
+.treasure-cell.dug { background: #fff5dc; box-shadow: inset 0 2px 3px #c99a4c88; }
+.treasure-cell.dug b { pointer-events: none; text-shadow: 0 1px 0 #fff; }
+.treasure-cell.n1 { color: #2f6fd6; }
+.treasure-cell.n2 { color: #2e9a4b; }
+.treasure-cell.n3 { color: #e0483b; }
+.treasure-cell.n4 { color: #8a4fd0; }
+.treasure-cell.n5 { color: #c26a12; }
+.treasure-cell.n6 { color: #1f9aa0; }
+.treasure-cell.n7, .treasure-cell.n8 { color: #444; }
+.treasure-cell .treasure-shell { width: 55%; height: 55%; opacity: 0.8; }
+.treasure-cell.crab { background: #ffd8cd; box-shadow: inset 0 0 0 3px #ef5a3c66; }
+.treasure-cell.pinched { background: #ffc0b2; }
+
+/* Hint and number focus. */
+.treasure-cell.glow { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--lab2-color), 0 0 12px 3px var(--lab2-color); animation: treasure-glow 0.9s ease-in-out infinite alternate; z-index: 1; }
+@keyframes treasure-glow {
+  from { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--lab2-color), 0 0 14px 4px var(--lab2-color); }
+  to { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--lab2-color), 0 0 4px 1px var(--lab2-color); }
+}
+.treasure-cell.because { outline: 3px dashed var(--lab2-color); outline-offset: -3px; }
+.treasure-cell.focus { outline: 3px solid #2f6fd6; outline-offset: -3px; }
+.treasure-cell.ring { outline: 3px solid #2f6fd6aa; outline-offset: -3px; }
+.treasure-cell.ring.sand { filter: brightness(1.08); }
+
+/* Digging: opened squares pop in a wave from the dug square. */
+.treasure-cell.pop { animation: treasure-pop 0.32s ease-out backwards; animation-delay: var(--d, 0ms); }
+@keyframes treasure-pop {
+  0% { transform: scale(0.5); background: #eec377; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.treasure-cell.shake { animation: treasure-shake 0.45s ease-in-out; }
+@keyframes treasure-shake {
+  20% { transform: translateX(-12%) rotate(-6deg); }
+  40% { transform: translateX(12%) rotate(6deg); }
+  60% { transform: translateX(-8%) rotate(-4deg); }
+  80% { transform: translateX(6%); }
+}
+.treasure-x { animation: treasure-bob 1.2s ease-in-out infinite; }
+@keyframes treasure-bob { 50% { transform: scale(0.82); } }
+.treasure-cell.pinched .treasure-crab { animation: treasure-snap 0.6s ease-in-out 2; }
+@keyframes treasure-snap { 50% { transform: scale(1.18) rotate(-8deg); } }
+
+/* Clear: every crab dances, the board shines, the chest opens over it. */
+.treasure-wrap.won .treasure-grid { animation: treasure-shine 1.2s ease-out; }
+@keyframes treasure-shine { 30% { filter: brightness(1.15) saturate(1.2); } }
+.treasure-wrap.won .treasure-crab { animation: treasure-dance 0.7s ease-in-out infinite alternate; animation-delay: var(--d, 0ms); }
+@keyframes treasure-dance { from { transform: rotate(-10deg) translateY(4%); } to { transform: rotate(10deg) translateY(-6%); } }
+.treasure-prize { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.treasure-chest { width: 52%; max-width: 260px; filter: drop-shadow(0 6px 10px #0005); animation: treasure-rise 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s backwards; }
+@keyframes treasure-rise { from { transform: translateY(40%) scale(0.2); opacity: 0; } }
+.treasure-chest-lid { transform-origin: 60px 50px; animation: treasure-lid 0.6s ease-out 0.9s backwards; }
+@keyframes treasure-lid { from { transform: scaleY(0.3) translateY(60px); } }
+.treasure-chest-glow { transform-origin: 60px 40px; animation: treasure-pulse 1.4s ease-in-out infinite alternate; }
+@keyframes treasure-pulse { from { transform: scale(0.85); opacity: 0.6; } to { transform: scale(1.15); opacity: 1; } }
+.treasure-spark { transform-box: fill-box; transform-origin: center; animation: treasure-twinkle 0.8s ease-in-out infinite alternate; }
+.treasure-spark.s2 { animation-delay: 0.4s; }
+@keyframes treasure-twinkle { from { transform: scale(0.4) rotate(0deg); } to { transform: scale(1.2) rotate(40deg); } }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .treasure-grid { background: #a9834a; }
+}
+:root[data-theme='dark'] .treasure-grid { background: #a9834a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .treasure-cell.pop, .treasure-cell.shake, .treasure-x, .treasure-crab, .treasure-chest, .treasure-chest-lid, .treasure-chest-glow, .treasure-spark, .treasure-wrap.won .treasure-grid { animation: none !important; }
+}
+
+/* Flip cover and other short windows: tighter status. */
+@media (max-height: 480px) {
+  .treasure-chip { font-size: 13px; padding: 0 7px; }
+  .treasure-line { font-size: 12px; }
+}
