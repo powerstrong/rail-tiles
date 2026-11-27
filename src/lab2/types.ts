@@ -26,8 +26,10 @@ export interface LabScreenProps<S extends LabStage = LabStage> {
   /**
    * Call exactly once when the stage is solved. The lab records the best stars,
    * plays the star sounds and shows the clear card (next / retry / back + feedback faces).
+   * Call it the moment the stage is solved: the stars are saved at once, and `cardDelayMs`
+   * holds back only the clear card, so a celebration can play and leaving early loses nothing.
    */
-  onCleared: (stars: LabStars) => void;
+  onCleared: (stars: LabStars, cardDelayMs?: number) => void;
   /** To the next stage (or back to the stage list after the last one). */
   onNext: () => void;
   /** Back to this game's stage list. */

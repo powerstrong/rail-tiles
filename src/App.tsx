@@ -68,20 +68,23 @@ export function App() {
   const unlocked = unlockedItems(stars);
   const known = useRef(unlocked.length);
   const [fresh, setFresh] = useState<LookItem[]>([]);
+  // A new look earned mid-puzzle waits until the player leaves the board, so it never covers the
+  // puzzle's header or the clear card.
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     if (unlocked.length > known.current) setFresh(unlocked.slice(known.current));
     known.current = Math.max(known.current, unlocked.length);
   }, [unlocked]);
   useEffect(() => {
-    if (!fresh.length) return;
+    if (!fresh.length || playing) return;
     const t = setTimeout(() => setFresh([]), 6000);
     return () => clearTimeout(t);
-  }, [fresh]);
+  }, [fresh, playing]);
 
   return (
     <LookContext.Provider value={look}>
-      <Screens progress={progress} setProgress={setProgress} look={look} />
-      {fresh.length > 0 && (
+      <Screens progress={progress} setProgress={setProgress} look={look} onPlaying={setPlaying} />
+      {fresh.length > 0 && !playing && (
         <div className="unlock-banner" role="status" onClick={() => setFresh([])}>
           <span className="unlock-gift">🎁</span>
           <span>
@@ -95,8 +98,10 @@ export function App() {
   );
 }
 
-function Screens({ progress, setProgress, look }: { progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; look: TrainLook }) {
+function Screens({ progress, setProgress, look, onPlaying }: { progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; look: TrainLook; onPlaying: (playing: boolean) => void }) {
   const [screen, setScreen] = useState<Screen>({ name: 'title' });
+  const playing = screen.name === 'game' || screen.name === 'daily' || screen.name === 'lab';
+  useEffect(() => { onPlaying(playing); }, [playing, onPlaying]);
   /** The place picked on the route map: where the train waits when the map opens. */
   // A world that no longer exists (or nothing played yet): start at the first station.
   const [focus, setFocus] = useState<string>(() => (progress.last && worldById(progress.last.world) ? (worldById(progress.last.world)!.routeOf ?? progress.last.world) : 'train'));

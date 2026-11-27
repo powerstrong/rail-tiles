@@ -102,7 +102,8 @@
   .cloud-scroll{grid-area:board;min-height:0;min-width:0;display:flex;overflow:hidden}
   .cloud-screen.is-zoomed .cloud-scroll{overflow:auto;overscroll-behavior:contain}
   .cloud-screen.is-zoomed .cloud-board,.cloud-screen.is-zoomed .cloud-cell{touch-action:pan-x pan-y}
-  .cloud-feedback{grid-area:msg;margin:0 4px}
+  /* Room for three lines, so a hint's longer text never pushes the board down. */
+  .cloud-feedback{grid-area:msg;margin:0 4px;min-height:calc(4.35em + 8px)}
   .cloud-toolbar{grid-area:mode;padding:0 4px}
   .cloud-tools{grid-area:tools;padding:0 4px}
   .cloud-clear{grid-area:mode;margin:0 4px}

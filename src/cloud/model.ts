@@ -56,7 +56,8 @@ export function lines(clues: Clues, state: number[]): Line[] {
     return { axis, index, cells, clue, candidates: patterns(cells.length, clue, cells.map(i => state[i])) };
   }));
 }
-export const lineName = (line: Pick<Line, 'axis' | 'index'>) => `${line.index + 1}${line.axis === 'row' ? '행' : '열'}`;
+/** Child-friendly line names: "가로 3번째 줄" / "세로 2번째 줄". */
+export const lineName = (line: Pick<Line, 'axis' | 'index'>) => `${line.axis === 'row' ? '가로' : '세로'} ${line.index + 1}번째 줄`;
 export interface Deduction { line: Line; cell: number; value: Mark; reason: string }
 export function logicalHint(clues: Clues, state: number[]): Deduction | null {
   const all = lines(clues, state);
@@ -68,12 +69,20 @@ export function logicalHint(clues: Clues, state: number[]): Deduction | null {
       const clue = line.clue.join('·') || '0';
       const why = line.clue.length === 0 ? '0은 모두 비우라는 뜻이에요.'
         : line.candidates.length === 1 ? '숫자 묶음과 사이의 빈칸을 놓는 방법이 하나뿐이에요.'
-        : `가능한 ${line.candidates.length}가지 배치가 이 칸에서 모두 겹쳐요.`;
-      return { line, cell, value: v ? 1 : 2, reason: `${lineName(line)} 단서 ${clue}: ${why} 그래서 ${k + 1}번째 칸은 ${v ? '수놓아요' : '×로 비워요'}.` };
+        : `숫자를 놓는 ${line.candidates.length}가지 방법이 이 칸에서 모두 겹쳐요.`;
+      return { line, cell, value: v ? 1 : 2, reason: `${lineName(line)} 숫자 ${clue}: ${why} 그래서 ${k + 1}번째 칸은 ${v ? '수놓아요' : '×로 비워요'}.` };
     }
   }
   return null;
 }
+/** The picture is done when the filled cells match every clue; unknown cells count as blank,
+ * so the player never has to × the leftovers. Stages have one solution, so this is the goal. */
+export function isSolved(clues: Clues, state: number[]): boolean {
+  const cols = clues.cols.length, filled = state.map(v => v === 1 ? 1 : 0);
+  return clues.rows.every((clue, y) => runs(filled.slice(y * cols, (y + 1) * cols)).join() === clue.join())
+    && clues.cols.every((clue, x) => runs(clues.rows.map((_, y) => filled[y * cols + x])).join() === clue.join());
+}
+/** Every cell decided (thread or ×) and consistent: what the line-logic proofs reach. */
 export function isComplete(clues: Clues, state: number[]): boolean {
   return state.every(v => v !== 0) && lines(clues, state).every(l => l.candidates.length === 1);
 }

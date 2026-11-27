@@ -159,15 +159,15 @@ export default function StarsScreen({ stage, onCleared }: LabScreenProps<StarsSt
   const fewSlips = useRef(0);
   fewSlips.current = slips;
   useEffect(() => {
-    if (!done || cleared.current) return;
-    cleared.current = true;
-    play('swish');
-    buzz(30);
-    // Let the finished picture shine before the clear card covers the bottom of the screen.
-    const t = window.setTimeout(() => {
-      onCleared(starsFor(fewSlips.current));
-      setCardUp(true);
-    }, SHOW_MS);
+    if (!done) return;
+    if (!cleared.current) {
+      cleared.current = true;
+      play('swish');
+      buzz(30);
+      // Saved now; the picture shines for a moment before the clear card comes up.
+      onCleared(starsFor(fewSlips.current), SHOW_MS);
+    }
+    const t = window.setTimeout(() => setCardUp(true), SHOW_MS);
     return () => window.clearTimeout(t);
   }, [done]);
 

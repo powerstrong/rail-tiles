@@ -154,9 +154,8 @@ async function finish(page: Page, course: Course, index: number) {
     case 'balance': for (const group of data('../src/balance/stages.generated.json')[index].solution) await page.locator(`.balance-candy[data-group="${group}"]`).first().click(); break;
     case 'coral': for (const color of data('../src/coral/stages.generated.json')[index].solution) await page.locator(`.coral-color[data-color="${color}"]`).click(); break;
     case 'cloud': {
-      let tool = 1;
-      for (const step of data('../src/cloud/proofs.generated.json').stages[index].solution) {
-        if (step.value !== tool) { await page.getByRole('button', { name: step.value === 1 ? '✚ 수놓기' : '× 빈칸', exact: true }).click(); tool = step.value; }
+      // Only the picture's cells: the leftovers need no ×.
+      for (const step of data('../src/cloud/proofs.generated.json').stages[index].solution.filter((s: { value: number }) => s.value === 1)) {
         await page.locator(`.cloud-cell[data-cell="${step.cell}"]`).click();
       }
       break;

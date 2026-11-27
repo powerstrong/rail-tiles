@@ -54,6 +54,8 @@
 .coral-tools button { font-size: 12px; padding: 5px 1px; }
 .coral-tools button:disabled { color: #65837a; background: #e2ede5; }
 .coral-clear { margin-top: 18px; background: #fffbed; border: 2px solid #e7cf87; border-radius: 18px; padding: 20px 12px; text-align: center; }
+/* Cleared: the colour buttons are spent, so the result card takes their place (fits a 742px browser tab). */
+.coral-play.is-won .coral-palette, .coral-play.is-won .coral-palette-label { display: none; }
 .coral-clear .result-stars svg { width: 38px; height: 38px; }
 .coral-clear h2 { font-size: 21px; margin: 10px 0; }
 .coral-clear p { font-size: 13px; line-height: 1.6; }

@@ -1,7 +1,7 @@
 import { type CSSProperties, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { play } from '../../../ui/sound';
 import './tents.css';
-import { LabLayout } from '../../kit';
+import { LabLayout, LabTool } from '../../kit';
 import type { LabScreenProps } from '../../types';
 import type { TentsStage } from './index';
 import {
@@ -184,46 +184,8 @@ function Flower({ hue }: { hue: number }) {
   );
 }
 
-/**
- * Same look as the lab's LabTool, but a finger tap fires on pointerup. After a fast swipe on the
- * board, Chrome on Android can treat the next tap as "stop the fling" and send no click at all,
- * so the first 되돌리기 tap used to do nothing.
- */
-function Tool({ icon, label, onClick, disabled, pressed }: { icon: string; label: string; onClick: () => void; disabled?: boolean; pressed?: boolean }) {
-  const down = useRef(-1);
-  const fired = useRef(-Infinity);
-  return (
-    <button
-      className="lab2-tool"
-      disabled={disabled}
-      aria-pressed={pressed}
-      aria-label={label}
-      onPointerDown={(e) => {
-        down.current = e.pointerType === 'mouse' ? -1 : e.pointerId;
-      }}
-      onPointerUp={(e) => {
-        if (down.current !== e.pointerId) return;
-        down.current = -1;
-        const r = e.currentTarget.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-        fired.current = performance.now();
-        onClick();
-      }}
-      onPointerCancel={() => {
-        down.current = -1;
-      }}
-      onClick={() => {
-        if (performance.now() - fired.current < 800) return; // already done on pointerup
-        onClick();
-      }}
-    >
-      <span className="lab2-tool-icon" aria-hidden>
-        {icon}
-      </span>
-      <span className="lab2-tool-label">{label}</span>
-    </button>
-  );
-}
+/** The lab's tool button (it fires a finger tap on pointerup; see LabTool). */
+const Tool = LabTool;
 
 const CELL_NAME: Record<Mark, string> = { 0: '빈칸', 1: '풀밭 ✕', 2: '텐트' };
 
@@ -274,8 +236,7 @@ export default function TentsScreen({ stage, onCleared }: LabScreenProps<TentsSt
     if (!done || reported.current) return;
     reported.current = true;
     play('arrive');
-    const t = window.setTimeout(() => onCleared(starsFor(hints)), Math.max(1300, trees * 90 + 1000));
-    return () => window.clearTimeout(t);
+    onCleared(starsFor(hints), Math.max(1300, trees * 90 + 1000));
   }, [done]);
 
   const drag = useRef<Drag | null>(null);

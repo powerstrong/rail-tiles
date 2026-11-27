@@ -77,6 +77,21 @@
 .lab2-card-count { flex: none; font-weight: 900; color: var(--ink-soft); font-size: 14px; }
 .lab2-devtag { margin-left: 6px; font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--line); color: var(--ink-soft); }
 .lab2-ratings-btn { width: 100%; min-height: 48px; }
+/* Phones: two cards per row so all the games fit on about one screen. */
+@media (max-width: 520px) {
+  .lab2-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lab2-card { padding: 8px 6px; gap: 4px; }
+  .lab2-card-open { flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 2px; text-align: center; }
+  .lab2-card .lab2-emoji { width: 44px; height: 44px; font-size: 26px; }
+  .lab2-card-text strong { font-size: 15px; }
+  .lab2-card-text > span { display: none; }
+  .lab2-card-count { font-size: 12px; }
+  .lab2-card .lab2-feedback.compact { justify-content: center; gap: 4px; padding-top: 4px; }
+  .lab2-card .lab2-feedback-q { display: none; }
+  .lab2-card .lab2-faces { justify-content: center; gap: 2px; }
+  .lab2-card .lab2-face { min-width: 44px; padding: 2px; font-size: 20px; }
+  .lab2-card .lab2-memo-btn { padding: 0 6px; }
+}
 
 /* ---- feedback faces */
 .lab2-feedback { display: flex; flex-direction: column; gap: 4px; }
@@ -136,9 +151,9 @@
 .lab2-stage-btn span { font-size: 12px; font-weight: 800; text-align: center; }
 .lab2-stage-btn.next { outline: 3px solid var(--lab2-color); outline-offset: -3px; }
 .lab2-stage-btn .star-row svg { width: 16px; height: 16px; }
-/* Phones: four stages per row, so a 30-stage game is about two screens. */
+/* Phones: one chapter (five stages) per row, so no lone button ends a chapter. */
 @media (max-width: 420px) {
-  .lab2-stages { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
+  .lab2-stages { gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .lab2-stage-btn { min-height: 76px; padding: 6px 2px; }
   .lab2-stage-btn b { font-size: 20px; }
   .lab2-stage-btn span { font-size: 11px; }
@@ -240,15 +255,15 @@
   .lab2-tool { min-width: 0; }
 }
 
-/* ---- clear card: pinned to the bottom, never scrolled to */
+/* ---- clear card: at the bottom of the play screen, in the flow, so the board shrinks above it
+   and the finished board (or the car driving out) stays in view; never scrolled to. */
 .lab2-clear {
-  position: fixed;
+  position: relative;
   z-index: 20;
-  left: 50%;
-  bottom: max(8px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  width: min(520px, calc(100% - 16px));
-  max-height: calc(100dvh - 16px);
+  flex: none;
+  margin: 8px auto 0;
+  width: min(520px, 100%);
+  max-height: 55dvh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -260,7 +275,7 @@
   border-top: 6px solid var(--lab2-color);
   animation: lab2-up 0.25s ease-out;
 }
-@keyframes lab2-up { from { transform: translate(-50%, 30px); opacity: 0; } }
+@keyframes lab2-up { from { transform: translateY(30px); opacity: 0; } }
 .lab2-clear-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .lab2-clear-top strong { font-size: 20px; font-weight: 900; }
 .lab2-clear-stars.result-stars { margin: 0; }
@@ -273,7 +288,7 @@
 }
 .lab2-clear-actions { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; }
 .lab2-clear-actions button { min-height: 48px; padding: 8px 6px; font-size: 16px; }
-.lab2-clear .lab2-feedback { align-items: center; }
+.lab2-clear .lab2-feedback { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
 
 /* ---- sheets (rules), ratings */
 .lab2-sheet-back { position: fixed; inset: 0; z-index: 30; display: grid; place-items: end center; background: #0005; padding: 8px; }

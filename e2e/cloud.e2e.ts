@@ -11,12 +11,9 @@ async function open(page: Page, number: number) {
   await page.reload(); await page.getByRole('button', { name: /이어하기/ }).click();
   await expect(page.locator('.cloud-heading h1')).toHaveText(patterns[number - 1].title);
 }
+/** Paints the picture's cells in proof order; the leftovers need no ×, the picture clears on its own. */
 async function finish(page: Page, number: number, touch = false) {
-  let tool = 1;
-  for (const step of proofs.stages[number - 1].solution) {
-    if (step.value !== tool) {
-      await page.getByRole('button', { name: step.value === 1 ? '✚ 수놓기' : '× 빈칸', exact: true }).click(); tool = step.value;
-    }
+  for (const step of proofs.stages[number - 1].solution.filter(s => s.value === 1)) {
     const cell = page.locator(`[data-cell="${step.cell}"]`);
     if (touch) await cell.tap(); else await cell.click();
   }
@@ -67,7 +64,7 @@ test('cloud touch lessons explain 2·1, contradictions, undo, erasing, hint star
   await page.getByRole('button', { name: '직전 표시 되돌리기', exact: true }).tap();
   await expect(page.locator('[data-cell="2"]')).toHaveAttribute('data-mark', '0');
   await page.getByRole('button', { name: '한 줄 힌트', exact: true }).tap();
-  await expect(page.locator('.cloud-feedback')).toContainText('1행 단서 2·1');
+  await expect(page.locator('.cloud-feedback')).toContainText('가로 1번째 줄 숫자 2·1');
   await expect(page.locator('.cloud-feedback')).toContainText('방법이 하나뿐');
   await expect(page.locator('.cloud-hint-cell')).toHaveCount(1);
   await page.getByRole('button', { name: '왜?', exact: true }).tap();
@@ -79,6 +76,11 @@ test('cloud touch lessons explain 2·1, contradictions, undo, erasing, hint star
   await expect(page.getByRole('region', { name: '스테이지 완료', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: '↻ 처음부터', exact: true }).tap();
   await expect(page.locator('.cloud-score')).not.toContainText('💡');
+  // A mis-tap on 처음부터 is one 되돌리기 away from the board it wiped.
+  await expect(page.locator('.cloud-cell.mark-1')).toHaveCount(0);
+  await page.getByRole('button', { name: '↶ 되돌리기', exact: true }).first().tap();
+  await expect(page.locator('.cloud-cell.mark-1')).not.toHaveCount(0);
+  await page.getByRole('button', { name: '↻ 처음부터', exact: true }).tap();
   await finish(page, 3, true);
   await expect(page.locator('.cloud-clear .star-row')).toHaveAttribute('aria-label', '별 3개');
   await context.close();

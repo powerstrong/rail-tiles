@@ -5,9 +5,12 @@ import { cluesOf, type CloudStage } from './model';
 import type { Chapter } from '../stages/stages';
 
 type Raw = Omit<CloudStage, 'label' | 'clues' | 'par'>;
+/** Only painting counts toward par (× marks are free), so par is the picture's cells plus a
+ * little room for fixing mistakes that grows with the board: 2 on small boards, 5 on 10×10. */
+export const parFor = (goal: number[]) => goal.filter(Boolean).length + Math.max(2, Math.round(goal.length / 20));
 const build = (s: Raw): CloudStage => ({ ...s,
   label: `STAGE ${Math.floor((s.number - 1) / 10) + 1}-${(s.number - 1) % 10 + 1}`,
-  clues: cluesOf(s.goal, s.rows, s.cols), par: s.rows * s.cols,
+  clues: cluesOf(s.goal, s.rows, s.cols), par: parFor(s.goal),
 });
 /** The first 30 are the original lessons (ids and progress unchanged); 31+ are hidden pictures. */
 export const CLOUD_STAGES: CloudStage[] = [...(data as Raw[]), ...(pictures as Raw[])].map(build);

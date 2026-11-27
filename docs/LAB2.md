@@ -32,7 +32,7 @@ export type LabStars = 1 | 2 | 3;
 export interface LabStage { id: string; title: string; chapter: string }
 export interface LabScreenProps<S extends LabStage = LabStage> {
   stage: S;
-  onCleared: (stars: LabStars) => void; // 풀렸을 때 한 번
+  onCleared: (stars: LabStars, cardDelayMs?: number) => void; // 풀린 순간 한 번 (별은 바로 저장, 카드만 늦게)
   onNext: () => void;
   onBack: () => void;
   hasNext: boolean;
@@ -53,7 +53,7 @@ export interface LabGame<S extends LabStage = LabStage> {
 1. `src/lab2/games/_example/` 를 `src/lab2/games/<id>/` 로 복사합니다. `<id>` 는 영문 소문자·숫자·`-` (예: `nonogram`).
 2. `index.ts` 의 `id`, 제목, 한 줄 소개, 색, 이모지, `order`, 스테이지, `intro` 를 바꿉니다.
 3. `Screen.tsx` 에서 `LabLayout` 으로 화면을 만듭니다: `status`(한 줄), `board`, `controls`(`LabTool` 들), `aspect`(판의 가로/세로).
-   풀리면 `onCleared(별)` 을 **한 번** 부릅니다. 완료 카드(다시 / 목록 / 다음, 얼굴 평가)·별 소리·기록은 실험실이 합니다.
+   풀리는 순간 `onCleared(별, 카드지연ms)` 을 **한 번** 부릅니다 (setTimeout 으로 늦추지 말 것: 축하 중에 ← 를 누르면 별이 사라집니다. 축하 연출 시간은 두 번째 인자로). 완료 카드(다시 / 목록 / 다음, 얼굴 평가)·별 소리·기록은 실험실이 합니다.
 4. 공유 파일(`App.tsx`, `worlds.tsx`, `registry.ts`, `lab2.css` 등)은 고치지 않습니다. 폴더만 추가하면 목록에 나옵니다.
 5. 소리는 `src/ui/sound.ts` 의 `play()`, 색은 테마 토큰(`--bg`, `--card`, `--ink`, `--ink-soft`, `--line`, `--lab2-color`)을 써서 어두운 화면에서도 읽히게 합니다.
 

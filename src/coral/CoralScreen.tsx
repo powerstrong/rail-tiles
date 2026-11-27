@@ -72,7 +72,7 @@ export function CoralScreen({ stage, hasNext, bestStars, onBack, onNext, onClear
     } catch { done(null); }
   };
   const choose = (color: number) => { if (reef.move(state, color)) play('splash'); dispatch({ type: 'move', color }); };
-  return <main className="coral-play play-fit">
+  return <main className={`coral-play play-fit${won ? ' is-won' : ''}`}>
     <header className="coral-top"><button onClick={onBack} aria-label="스테이지 고르기">←</button><span><CoralEmblem />무지개 산호초</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMute(!muted); }}>{muted ? '♪ 꺼짐' : '♪ 켜짐'}</button></header>
     <div className="coral-heading"><p>{chapter.number}장 · {chapter.title} <span>{stage.number} / 30</span></p><h1 tabIndex={-1} ref={heading}>{stage.title}</h1>{bestStars > 0 && <span className="coral-best">최고 <StarRow count={bestStars} /></span>}</div>
     <div className="coral-goal"><p>{chapter.number === 1 ? '깃발에서 같은 색 이웃을 쭉 이어요.' : chapter.number === 2 ? '가운데 깃발에서 사방으로 이어요.' : '바위는 두고, 산호를 모두 이어요.'}</p><button onClick={() => setHelp(!help)} aria-expanded={help}>규칙 {help ? '−' : '+'}</button></div>

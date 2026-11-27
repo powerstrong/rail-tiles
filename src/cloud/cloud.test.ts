@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import proofs from './proofs.generated.json';
-import { CLOUD_CHAPTERS, CLOUD_STAGES, revealName } from './stages';
+import { CLOUD_CHAPTERS, CLOUD_STAGES, parFor, revealName } from './stages';
 import legacy from './patterns.json';
 import { THREAD_COLORS } from './pictures';
 import { threadColor } from './Artwork';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from './settings';
-import { cluesOf, countSolutions, isComplete, lines, logicalHint, patterns, solveByLines } from './model';
+import { cluesOf, countSolutions, isComplete, isSolved, lineName, lines, logicalHint, patterns, solveByLines } from './model';
 import { loadProgress, recordClear, saveProgress } from '../storage';
 import { starsFor } from '../engine/stars';
 import { worldById } from '../worlds';
@@ -34,6 +34,19 @@ describe('cloud line logic', () => {
     expect(isComplete(clues, [1, 2])).toBe(true);
     expect(isComplete(clues, [1, 1])).toBe(false);
   });
+  it('counts a picture as solved once the painted cells match, without × on the rest', () => {
+    const clues = cluesOf([1, 0, 0, 1], 2, 2);
+    expect(isSolved(clues, [1, 0, 0, 1])).toBe(true);
+    expect(isSolved(clues, [1, 2, 0, 1])).toBe(true);
+    expect(isSolved(clues, [1, 1, 0, 1])).toBe(false);
+    expect(isSolved(clues, [1, 0, 0, 0])).toBe(false);
+  });
+  it('names lines for children and gives par room that grows with the board', () => {
+    expect(lineName({ axis: 'row', index: 2 })).toBe('가로 3번째 줄');
+    expect(lineName({ axis: 'col', index: 0 })).toBe('세로 1번째 줄');
+    expect(parFor([1, 0, 1, 0])).toBe(4);
+    expect(parFor(Array(100).fill(1).map((_, i) => i % 2))).toBe(55);
+  });
 });
 for (const stage of CLOUD_STAGES) describe(`cloud ${stage.number}: ${stage.title}`, () => {
   it('has exactly one solution, independently enumerated by rows and columns', () => {
@@ -42,7 +55,7 @@ for (const stage of CLOUD_STAGES) describe(`cloud ${stage.number}: ${stage.title
   it('replays the generated solution with a valid one-line proof for every mark', () => {
     const state = Array(stage.rows * stage.cols).fill(0);
     const proof = proofs.stages.find(p => p.id === stage.id)!;
-    expect(proof.solution).toHaveLength(stage.par);
+    expect(proof.solution).toHaveLength(stage.rows * stage.cols);
     for (const step of proof.solution) {
       const line = lines(stage.clues, state).find(l => l.axis === step.axis && l.index === step.line)!;
       const k = line.cells.indexOf(step.cell);
@@ -56,8 +69,8 @@ for (const stage of CLOUD_STAGES) describe(`cloud ${stage.number}: ${stage.title
   });
   it('also finishes by repeatedly following the actual hint selector, with no artwork access', () => {
     const trace = solveByLines(stage.clues)!;
-    expect(trace).toHaveLength(stage.par);
-    const state = Array(stage.par).fill(0);
+    expect(trace).toHaveLength(stage.rows * stage.cols);
+    const state = Array(stage.rows * stage.cols).fill(0);
     for (const step of trace) { state[step.cell] = step.value; expect(step.reason.length).toBeGreaterThan(20); }
     expect(isComplete(stage.clues, state)).toBe(true);
   });

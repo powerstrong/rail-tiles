@@ -1,14 +1,14 @@
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import type { GameProps } from '../worlds';
 import { loadProgress } from '../storage';
 import { starsFor } from '../engine/stars';
 import { isMuted, play, setMuted } from '../ui/sound';
 import { Artwork, threadColor } from './Artwork';
 import { CLOUD_CHAPTERS, CLOUD_STAGES, revealName } from './stages';
-import { isComplete, lines, lineName, logicalHint, runs, type CloudStage, type Deduction, type Mark } from './model';
-import { loadSettings, saveSettings, type CloudSettings } from './settings';
+import { isSolved, lines, lineName, logicalHint, runs, type CloudStage, type Deduction, type Mark } from './model';
+import { clearDraft, loadDraft, loadSettings, saveDraft, saveSettings, type CloudSettings } from './settings';
 import './cloud.css';
 
 interface Snapshot { marks: Mark[]; moves: number }
@@ -39,7 +39,7 @@ function useBoardFit(stage: CloudStage) {
       let cell = 56, font = 14, rowW = 56, colH = 56;
       for (let i = 0; i < 4; i++) {
         font = clamp(cell * .44, 11, 19);
-        rowW = Math.ceil(rowDigits * font * .62 + rowGaps * 4 + 11);
+        rowW = Math.ceil(rowDigits * font * .62 + rowGaps * 4 + 8);
         colH = Math.ceil(colCount * font * 1.12 + 10);
         cell = Math.floor(Math.min((width - rowW) / stage.cols, (height - colH) / stage.rows, 88));
       }
@@ -55,10 +55,12 @@ function useBoardFit(stage: CloudStage) {
 
 export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestStars }: GameProps<CloudStage>) {
   const blank = (): Snapshot => ({ marks: Array<Mark>(stage.rows * stage.cols).fill(0), moves: 0 });
-  const [history, setHistory] = useState<Snapshot[]>(() => [blank()]);
+  // A half-done board survives a reload or Android closing the app.
+  const [draft] = useState(() => loadDraft(stage.id, stage.rows * stage.cols));
+  const [history, setHistory] = useState<Snapshot[]>(() => [draft ? { marks: draft.marks as Mark[], moves: draft.moves } : blank()]);
   const [preview, setPreview] = useState<Mark[] | null>(null);
   const [tool, setTool] = useState<1 | 2>(1);
-  const [hinted, setHinted] = useState(false);
+  const [hinted, setHinted] = useState(draft?.hinted ?? false);
   const [hint, setHint] = useState<Deduction | null>(null);
   const [proof, setProof] = useState(false);
   const [note, setNote] = useState('');
@@ -74,12 +76,15 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
   const board = useBoardFit(stage);
   const { marks: state, moves } = history[history.length - 1];
   const shown = preview ?? state;
-  const won = isComplete(stage.clues, state);
-  const conflict = lines(stage.clues, state).find(l => !l.candidates.length);
+  const won = useMemo(() => isSolved(stage.clues, state), [stage, state]);
+  const conflict = useMemo(() => won ? undefined : lines(stage.clues, state).find(l => !l.candidates.length), [stage, state, won]);
   const satisfied = (clue: number[], cells: number[]) => runs(cells.map(i => shown[i] === 1 ? 1 : 0)).join() === clue.join();
   const stars = starsFor(moves, stage.par, hinted);
-  const saved = loadProgress();
-  const collected = CLOUD_STAGES.filter(s => saved.stars[s.id] || (s.id === stage.id && (won || bestStars > 0)));
+  const collected = useMemo(() => {
+    if (!menu) return [];
+    const saved = loadProgress();
+    return CLOUD_STAGES.filter(s => saved.stars[s.id] || (s.id === stage.id && (won || bestStars > 0)));
+  }, [menu, stage.id, won, bestStars]);
   const chapter = CLOUD_CHAPTERS.find(c => stage.number > c.start && stage.number <= c.start + c.count) ?? CLOUD_CHAPTERS[0];
   const secret = !!stage.answer && !won;
   const wrong = (c: number) => settings.check && shown[c] !== 0 && (shown[c] === 1) !== (stage.goal[c] === 1);
@@ -92,6 +97,10 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
     if (won && !recorded.current) { recorded.current = true; play('arrive'); onCleared(stage.id, stars); }
     if (!won) recorded.current = false;
   }, [won, stage.id, stars, onCleared]);
+  useEffect(() => {
+    if (won || state.every(v => v === 0)) clearDraft(stage.id);
+    else saveDraft({ stageId: stage.id, marks: state, moves, hinted });
+  }, [won, state, moves, hinted, stage.id]);
   useEffect(() => { if (!tight) setZoom(false); }, [tight]);
   function clearHint() { setHint(null); setNote(''); setProof(false); }
   function undo() { setHistory(h => h.length > 1 ? h.slice(0, -1) : h); clearHint(); }
@@ -135,14 +144,14 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
     }
     return next;
   }
-  /** One stroke = one undo step. Each cell the player changed counts once toward par; auto × is free. */
+  /** One stroke = one undo step. Each cell painted or un-painted counts once toward par; × marks are free. */
   function commit(cells: number[], value: Mark, erase: boolean, start: number) {
     const base = state;
     const drawn = applyStroke(base, cells, value, erase, start);
-    const changed = drawn.filter((v, i) => v !== base[i]).length;
-    if (!changed) return;
+    if (drawn.every((v, i) => v === base[i])) return;
+    const painted = drawn.filter((v, i) => (v === 1) !== (base[i] === 1)).length;
     const next = autoCross(drawn);
-    setHistory(h => [...h, { marks: next, moves: h[h.length - 1].moves + changed }]);
+    setHistory(h => [...h, { marks: next, moves: h[h.length - 1].moves + painted }]);
     play(!erase && value === 1 ? 'place' : 'erase'); clearHint();
   }
   /** Keyboard and hint taps: toggle one cell like a tap. */
@@ -154,6 +163,8 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
   }
   function onCellDown(e: ReactPointerEvent<HTMLButtonElement>, c: number) {
     if (e.button > 0 || won) return;
+    // A second finger while a stroke is going: ignore it rather than dropping the first stroke.
+    if (stroke.current && stroke.current.pointer !== e.pointerId) { e.preventDefault(); return; }
     // Keep focus where it is: a winning tap must not pull focus from the result's first button.
     e.preventDefault();
     if (stroke.current) window.clearTimeout(stroke.current.timer);
@@ -199,7 +210,11 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
     if (deduction) { setHinted(true); setFocus(deduction.line); setNote(''); }
     else setNote(conflict ? `${lineName(conflict)}의 표시와 숫자가 맞지 않아요. 이 줄의 표시를 지우거나 되돌려 보세요.` : '지금 표시로는 한 줄만 보고 정할 칸이 없어요. 최근 표시를 되돌려 살펴봐요.');
   }
-  function reset() { setHistory([blank()]); showBoard(); setHinted(false); clearHint(); }
+  /** Starting over is one undo step, so a mis-tap on 처음부터 never loses a big board. */
+  function reset() {
+    showBoard(); setHinted(false); clearHint();
+    if (!(state.every(v => v === 0) && moves === 0)) setHistory(h => [...h, blank()]);
+  }
   function navigate(e: KeyboardEvent<HTMLButtonElement>, c: number) {
     const delta: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -stage.cols, ArrowDown: stage.cols };
     if (!(e.key in delta)) return;
@@ -316,7 +331,7 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
         <details className="cloud-rules"><summary>바느질 규칙 · 별 안내</summary>
           <p>숫자는 이어서 칠하는 칸의 개수예요. 2·1은 두 칸, 한 칸 이상 쉬고, 한 칸. 0은 그 줄을 모두 비워요. ×(또는 •)는 확실한 빈칸이에요.</p>
           <p>누르면 칠하고, 같은 칸을 다시 누르면 지워요. 손가락을 끌면 한 줄을 한 번에 칠해요. 꾹 누르면 반대 표시(칠하기 ↔ ×)가 돼요.</p>
-          <p>모든 칸을 칠하거나 ×로 정하면 완성! ★★★는 칸 수만큼 표시했을 때, ★★는 두 번 더까지예요. 되돌린 표시는 횟수에서 빠지고, 자동 ×는 세지 않아요. 힌트를 쓰면 이번 판은 최대 ★★예요.</p>
+          <p>칠한 칸이 모든 숫자와 맞으면 완성! 남은 칸에 ×를 다 놓지 않아도 돼요. ×는 세지 않고 칠하기(지우기 포함)만 세어요. ✚ 숫자가 목표 이하면 ★★★, 두 번 더까지 ★★예요. 되돌린 표시는 횟수에서 빠져요. 힌트를 쓰면 이번 판은 최대 ★★예요.</p>
         </details>
       </section>
     </div>}

@@ -76,11 +76,8 @@ export default function ParkingScreen({ stage, onCleared }: LabScreenProps<Parki
     setLeaving(false);
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const t1 = window.setTimeout(() => setLeaving(true), reduce ? 0 : 60);
-    const t2 = window.setTimeout(() => onCleared(finalStars(moves, stage.par, hintUsed)), reduce ? 150 : 900);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    onCleared(finalStars(moves, stage.par, hintUsed), reduce ? 150 : 900);
+    return () => clearTimeout(t1);
   }, [done]);
 
   // A happy honk when the red car's road opens up.

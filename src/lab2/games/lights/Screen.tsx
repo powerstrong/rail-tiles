@@ -56,8 +56,7 @@ export default function LightsScreen({ stage, onCleared }: LabScreenProps<Lights
     reported.current = true;
     play('thanks');
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = window.setTimeout(() => onCleared(starsFor(s.taps, stage.par, extraHints)), calm ? 350 : 1100);
-    return () => window.clearTimeout(t);
+    onCleared(starsFor(s.taps, stage.par, extraHints), calm ? 350 : 1100);
   }, [done]);
 
   const press = (i: number) => {

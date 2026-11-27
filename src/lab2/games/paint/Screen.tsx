@@ -216,8 +216,7 @@ export default function PaintScreen({ stage, onCleared }: LabScreenProps<PaintSt
     if (!done || fired.current) return;
     fired.current = true;
     setWon(true);
-    const t = window.setTimeout(() => onCleared(starsFor(used, stage.par, hinted)), reducedMotion() ? 750 : 1000);
-    return () => clearTimeout(t);
+    onCleared(starsFor(used, stage.par, hinted), reducedMotion() ? 750 : 1000);
   }, [done]);
 
   // Pour animation: land the paint, then bring the bottle home.

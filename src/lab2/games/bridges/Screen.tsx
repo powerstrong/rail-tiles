@@ -85,8 +85,7 @@ export default function BridgesScreen({ stage, onCleared }: LabScreenProps<Bridg
     setHint(null);
     setMsg('');
     play('arrive');
-    const t = window.setTimeout(() => onCleared(starsFor(hints)), 900);
-    return () => clearTimeout(t);
+    onCleared(starsFor(hints), 900);
   }, [done]);
   useEffect(() => () => clearTimeout(timer.current), []);
 

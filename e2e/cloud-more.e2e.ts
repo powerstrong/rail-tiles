@@ -23,12 +23,9 @@ async function open(page: Page, n: number) {
   await page.reload(); await page.getByRole('button', { name: /이어하기/ }).click();
   await expect(page.locator('.cloud-board')).toBeVisible();
 }
+/** Paints only the picture's cells: the leftovers need no ×. */
 async function finish(page: Page, n: number) {
-  let tool = 1;
-  for (const step of proofOf(n)) {
-    if (step.value !== tool) { await page.getByRole('button', { name: step.value === 1 ? '✚ 수놓기' : '× 빈칸', exact: true }).click(); tool = step.value; }
-    await page.locator(`[data-cell="${step.cell}"]`).click();
-  }
+  for (const step of proofOf(n).filter(s => s.value === 1)) await page.locator(`[data-cell="${step.cell}"]`).click();
 }
 async function inView(page: Page, selector: string) {
   const vp = page.viewportSize()!;
@@ -90,15 +87,15 @@ test('cloud input: drag paints a run, long press marks ×, a stroke undoes in on
   };
   await drag(10, 19);
   for (let c = 10; c < 20; c++) await expect(page.locator(`[data-cell="${c}"]`)).toHaveAttribute('data-mark', '1');
-  await expect(page.locator('.cloud-score')).toContainText('10/100');
+  await expect(page.locator('.cloud-score')).toContainText('✚ 10/');
   await expect(page.getByRole('button', { name: '2행 단서 10', exact: true })).toHaveClass(/done/);
   // Down a column, over an already painted cell: only blanks change.
   await drag(0, 30);
-  await expect(page.locator('.cloud-score')).toContainText('13/100');
+  await expect(page.locator('.cloud-score')).toContainText('✚ 13/');
   await page.getByRole('button', { name: '↶ 되돌리기', exact: true }).click();
   await expect(page.locator('[data-cell="0"]')).toHaveAttribute('data-mark', '0');
   await expect(page.locator('[data-cell="10"]')).toHaveAttribute('data-mark', '1');
-  await expect(page.locator('.cloud-score')).toContainText('10/100');
+  await expect(page.locator('.cloud-score')).toContainText('✚ 10/');
   // Long press with the paint tool marks × instead, and can continue as a × stroke.
   const [x, y] = await center(22); await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(650); await page.mouse.up();
   await expect(page.locator('[data-cell="22"]')).toHaveAttribute('data-mark', '2');
@@ -142,7 +139,7 @@ test('cloud helpers: mistake marks, auto × for finished lines, dot style and zo
     for (const c of cells) await page.locator(`[data-cell="${c}"]`).click();
     const marks = await Promise.all(Array.from({ length: 10 }, (_, x) => page.locator(`[data-cell="${target * 10 + x}"]`).getAttribute('data-mark')));
     expect(marks.filter(m => m === '2')).toHaveLength(6);
-    await expect(page.locator('.cloud-score')).toContainText('4/100');
+    await expect(page.locator('.cloud-score')).toContainText('✚ 4/');
     await expect(page.locator('.cloud-cell.mark-2 span').first()).toHaveText('•');
   }
   // Settings persist on this device.
@@ -197,4 +194,26 @@ test('cloud stage list shows riddles, ten chapters and bosses', async ({ page })
   const names = await page.locator('.stage-name').allTextContents();
   expect(names.slice(30)).toEqual(stages.slice(30).map(s => s.title));
   for (const s of stages.slice(30)) expect(s.title).not.toContain(s.answer!);
+});
+
+test('cloud: a half-done board survives a reload, and the picture clears without × on the leftovers', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 384, height: 832 }, hasTouch: true, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await open(page, big.number);
+  const fills = proofOf(big.number).filter(s => s.value === 1).map(s => s.cell);
+  for (const c of fills.slice(0, 3)) await page.locator(`[data-cell="${c}"]`).tap();
+  await page.getByRole('button', { name: '× 빈칸', exact: true }).tap();
+  const empty = proofOf(big.number).find(s => s.value === 2)!.cell;
+  await page.locator(`[data-cell="${empty}"]`).tap();
+  await expect(page.locator('.cloud-score')).toContainText('✚ 3/');
+  await page.reload(); await page.getByRole('button', { name: /이어하기/ }).click();
+  for (const c of fills.slice(0, 3)) await expect(page.locator(`[data-cell="${c}"]`)).toHaveAttribute('data-mark', '1');
+  await expect(page.locator(`[data-cell="${empty}"]`)).toHaveAttribute('data-mark', '2');
+  await expect(page.locator('.cloud-score')).toContainText('✚ 3/');
+  await page.getByRole('button', { name: '✚ 수놓기', exact: true }).tap();
+  for (const c of fills.slice(3)) await page.locator(`[data-cell="${c}"]`).tap();
+  await expect(page.getByRole('region', { name: '스테이지 완료', exact: true })).toBeVisible();
+  await expect(page.locator('.cloud-clear .star-row')).toHaveAttribute('aria-label', '별 3개');
+  expect(await page.evaluate(() => localStorage.getItem('rail-tiles:cloud-draft'))).toBeNull();
+  await context.close();
 });

@@ -192,13 +192,18 @@ function LabPlay({ game, index, onList, onIndex }: { game: LabGame; index: numbe
   if (!stage) return null;
   const hasNext = index + 1 < game.stages.length;
   const next = () => (hasNext ? onIndex(index + 1) : onList());
-  const onCleared = (stars: LabStars) => {
+  const onCleared = (stars: LabStars, cardDelayMs = 0) => {
     if (done.current) return;
     done.current = true;
     const s = Math.max(1, Math.min(3, Math.round(stars))) as LabStars;
+    // Saved now; only the card waits for the game's celebration.
     recordLabClear(game.id, stage.id, s);
-    for (let i = 1; i <= s; i++) timers.current.push(window.setTimeout(() => play(`star${i}` as 'star1'), 180 * i));
-    setCleared(s);
+    const show = () => {
+      for (let i = 1; i <= s; i++) timers.current.push(window.setTimeout(() => play(`star${i}` as 'star1'), 180 * i));
+      setCleared(s);
+    };
+    if (cardDelayMs > 0) timers.current.push(window.setTimeout(show, cardDelayMs));
+    else show();
   };
   const retry = () => {
     done.current = false;

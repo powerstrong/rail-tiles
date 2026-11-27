@@ -104,11 +104,7 @@ export default function AnimalSudokuScreen({ stage, onCleared }: LabScreenProps<
     setWon(true);
     setHint(null);
     // Let the friends hop first, then the lab shows the clear card.
-    const t = setTimeout(() => onCleared(starsFor({ mistakes, hints })), stage.sticker !== undefined ? 1400 : 750);
-    return () => {
-      clearTimeout(t);
-      reported.current = false; // StrictMode re-runs the effect: report again then
-    };
+    onCleared(starsFor({ mistakes, hints }), stage.sticker !== undefined ? 1400 : 750);
   }, [done]);
 
   useEffect(() => {
