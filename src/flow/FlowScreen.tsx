@@ -38,7 +38,7 @@ export function FlowScreen({ stage, bestStars, hasNext, onBack, onNext, onCleare
   }, []);
   const chapter = FLOW_CHAPTERS[Math.floor((stage.number-1)/10)];
   const rule = stage.fill ? '같은 무늬를 잇고, 모든 칸을 채워요.' : '같은 무늬 단추끼리 이어요. 빈칸은 남아도 좋아요.';
-  return <main className="flow-play" style={{ '--cover-cols': stage.cols, '--cover-ratio': stage.cols / stage.rows } as CSSProperties}>
+  return <main className="flow-play play-fit" style={{ '--cover-cols': stage.cols, '--cover-ratio': stage.cols / stage.rows } as CSSProperties}>
     <header className="flow-top"><button onClick={onBack}>← 스테이지 고르기</button><span>색깔 길 잇기</span><button className="flow-mute" aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '♪ 꺼짐' : '♪ 켜짐'}</button></header>
     <div className="flow-heading"><div><p className="flow-kicker">실바람 마을 · {chapter.number}장 · {(stage.number-1)%10+1}/10</p><h1 ref={heading} tabIndex={-1}>{stage.title}</h1></div><div className="flow-spool"><Spool happy={won} /></div></div>
     <div className="flow-rule"><p>{rule}{stage.number >= 21 && <strong> 같은 무늬 고리도 지나가요.</strong>}</p><button onClick={() => setHelp(v => !v)} aria-expanded={help} aria-controls="flow-rules">{help ? '접기' : '도움말'}</button></div>
@@ -52,10 +52,10 @@ export function FlowScreen({ stage, bestStars, hasNext, onBack, onNext, onCleare
     </BoardMap>
     </BoardFirst>
     <div className="flow-status" aria-label="길 잇기 진행"><span><b>{f.joined}</b> / {stage.pairs.length}짝 연결</span><span>끊긴 짝 <b>{f.loose}</b></span><span>남은 칸 <b>{f.remaining}</b>{!stage.fill && ' · 남아도 돼요'}</span></div>
-    <div className="flow-legend" aria-label="실의 색과 무늬">{stage.pairs.map((_,i) => <span key={i} style={{ '--thread-color': THREADS[i].color } as CSSProperties}>{THREADS[i].mark} {THREADS[i].name.split(' ')[0]}</span>)}</div>
-    <p className="flow-note" role="status" aria-live="polite">{game.note || (won ? '한 땀 한 땀, 마을의 천이 완성됐어요!' : game.active !== null ? `${THREADS[game.active].name} 실을 잇는 중 · 다른 실 위에 그리면 그 실이 끊겨요.` : '단추나 그려 둔 실에서 시작해요. 언제든 고칠 수 있어요.')}</p>
-    <div className="flow-tools" aria-label="퍼즐 도움 도구"><button onClick={() => dispatch({ type:'undo' })} disabled={!game.history.length && !game.before}>↶ 되돌리기</button><button onClick={() => { dispatch({ type:'reset' }); showBoard(); }}>↻ 처음부터</button><button onClick={() => dispatch({ type:'hint' })} disabled={won}>✦ 한 줄 힌트</button></div>
-    <p className="flow-rating">{game.hinted ? '힌트 사용 · 이번 완성은 최대 ★★' : '몇 번 고쳐도 괜찮아요 · 힌트 없이 완성하면 ★★★'}{bestStars > 0 && ` · 최고 ★${bestStars}`}</p>
+    <div className="flow-tools play-keep" aria-label="퍼즐 도움 도구"><button onClick={() => dispatch({ type:'undo' })} disabled={!game.history.length && !game.before}>↶ 되돌리기</button><button onClick={() => { dispatch({ type:'reset' }); showBoard(); }}>↻ 처음부터</button><button onClick={() => dispatch({ type:'hint' })} disabled={won}>✦ 한 줄 힌트</button></div>
     {won && <StageCompletion className="flow-clear" stars={stars} hasNext={hasNext} onNext={onNext} onBack={onBack} nextClassName="flow-next" />}
+    <p className="flow-note" role="status" aria-live="polite">{game.note || (won ? '한 땀 한 땀, 마을의 천이 완성됐어요!' : game.active !== null ? `${THREADS[game.active].name} 실을 잇는 중 · 다른 실 위에 그리면 그 실이 끊겨요.` : '단추나 그려 둔 실에서 시작해요. 언제든 고칠 수 있어요.')}</p>
+    <div className="flow-legend" aria-label="실의 색과 무늬">{stage.pairs.map((_,i) => <span key={i} style={{ '--thread-color': THREADS[i].color } as CSSProperties}>{THREADS[i].mark} {THREADS[i].name.split(' ')[0]}</span>)}</div>
+    <p className="flow-rating">{game.hinted ? '힌트 사용 · 이번 완성은 최대 ★★' : '몇 번 고쳐도 괜찮아요 · 힌트 없이 완성하면 ★★★'}{bestStars > 0 && ` · 최고 ★${bestStars}`}</p>
   </main>;
 }

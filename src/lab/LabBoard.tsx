@@ -75,7 +75,7 @@ function Tile({ children, label, onClick, disabled, className = '', selected, st
 }
 
 function Dpad({ stage, state, hint, disabled, onAction, onPreview }: LabBoardProps & { onPreview: (dir: number) => void }) {
-  return <div className="lb-dpad" role="group" aria-label="방향 조작">
+  return <div className="lb-dpad play-keep" role="group" aria-label="방향 조작">
     {[0, 3, 2, 1].map(d => <button key={d} type="button" className={`lb-direction lb-direction-${d}${hint === d ? ' lb-hint' : ''}`} onFocus={() => onPreview(d)} onPointerEnter={() => onPreview(d)} onClick={() => onAction(d)} disabled={disabled || !act(stage, state, d)} aria-label={`${withTo(DIRECTIONS[d])} 움직이기`}>
       <span aria-hidden="true">{ARROWS[d]}</span>
       <small className="lb-paired-arrows" aria-hidden="true">🐰{ARROWS[d]} 🐰{ARROWS[d % 2 ? (d + 2) % 4 : d]}</small>
@@ -123,7 +123,8 @@ function MovementBoard(props: LabBoardProps) {
       </div>)}
     </div>
     </BoardMap>
-    {previousState && lastAction != null && <p className="lb-rabbit-reaction" role="status">{[0, 1].map(i => `${i === 0 ? '루루' : '라라'}: ${previousState[i] === state[i] ? '벽에 막혀 쉬었어요' : '한 칸 움직였어요'}`).join(' · ')}</p>}
+    {/* Always there (empty before the first move) so the board does not shrink when it fills in. */}
+    <p className="lb-rabbit-reaction" role="status">{previousState && lastAction != null ? [0, 1].map(i => `${i === 0 ? '루루' : '라라'}: ${previousState[i] === state[i] ? '벽에 막혀 쉬었어요' : '한 칸 움직였어요'}`).join(' · ') : '\u00a0'}</p>
     <Dpad {...props} onPreview={setPreviewDir} />
     <p className="lb-caption">한 버튼으로 두 친구가 함께 움직여요.</p>
   </div>;

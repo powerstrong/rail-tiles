@@ -109,7 +109,7 @@ export function PiecesScreen({ stage, bestStars, hasNext, clearNote, onBack, onN
   const ghost = hover && selected !== null ? { index: selected, pose: hover } : hint && !hint.remove ? hint : guided >= 0 ? { index: guided, pose: stage.solution[guided] } : null;
   const validGhost = ghost && canPlace(stage, layout, ghost.index, ghost.pose);
   const chapter = PIECES_CHAPTERS[Math.floor((stage.number - 1) / 10)];
-  return <main className="pieces" style={{ '--cover-cols': stage.cols } as CSSProperties} onPointerMove={move} onPointerUp={end} onPointerCancel={() => { drag.current = null; setFloating(null); setHover(null); setNote('원래 자리에 두었어요. 다시 집어도 돼요.'); }}>
+  return <main className="pieces play-fit" style={{ '--cover-cols': stage.cols } as CSSProperties} onPointerMove={move} onPointerUp={end} onPointerCancel={() => { drag.current = null; setFloating(null); setHover(null); setNote('원래 자리에 두었어요. 다시 집어도 돼요.'); }}>
     <header className="pieces-top"><button onClick={onBack} aria-label="스테이지 고르기">← 목록</button><span>조각 맞추기</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '소리 ×' : '소리 ♪'}</button></header>
     <div className="pieces-heading"><p>{chapter.title} · {stage.label.replace('STAGE ', '')}</p><h1 ref={title} tabIndex={-1}>{stage.title}</h1>{bestStars > 0 && <span className="pieces-best">최고 ★{bestStars}</span>}</div>
     <div className="pieces-goal"><span>{stage.number === 1 ? '● 조각을 점선에 쏙! 두 조각을 모아 봐요.' : stage.number === 11 ? '창문은 비워 둬요. 오목한 자리에 쏙!' : stage.number === 21 ? '돌려도 안 맞나요? 뒤집기를 눌러 봐요!' : '조각을 돌려서 틀을 빈틈없이 채워요.'}</span><button onClick={() => setHelp(!help)} aria-expanded={help}>규칙 {help ? '−' : '+'}</button></div>
@@ -136,11 +136,11 @@ export function PiecesScreen({ stage, bestStars, hasNext, clearNote, onBack, onN
     })}</div>
     <div className="pieces-transform"><button disabled={selected === null} onClick={() => transform()}>↻ 돌리기</button>{stage.allowFlip && <button disabled={selected === null} onClick={() => transform(true)}>↔ 뒤집기</button>}<button disabled={selected === null || !layout[selected]} onClick={() => selected !== null && remove(selected)}>↓ 바구니로</button></div>
     </BoardFirst>
-    <div className="pieces-status" role="status" aria-live="polite">{note || '놓은 조각은 언제든 다시 집을 수 있어요.'}</div>
-    {hint && <button className="pieces-hint-apply" onClick={() => { if (hint.remove) remove(hint.index); else put(hint.index, hint.pose); }}>{hint.remove ? '이 조각 꺼내기' : '힌트대로 놓기'}</button>}
-    <div className="pieces-count"><span>놓기·꺼내기 {moves}번 · ★★★ {stage.par}번</span><span>{game.hinted ? '힌트 사용 · 최대 ★★' : '천천히 생각해도 좋아요'}</span></div>
-    <div className="pieces-tools"><button onClick={undo} disabled={moves === 0}>↶ 되돌리기</button><button onClick={() => { drag.current = null; setFloating(null); dispatch({ type: 'reset' }); showBoard(); setOrient(stage.pieces.map(() => ({ ...origin }))); setHint(null); setSelected(null); setHover(null); setNote('바구니에 모두 모았어요. 새로 시작해요.'); }}>처음부터</button><button onClick={requestHint} disabled={won}>한 조각 힌트</button></div>
+    <div className="pieces-status play-keep" role="status" aria-live="polite">{note || '놓은 조각은 언제든 다시 집을 수 있어요.'}</div>
+    {hint && <button className="pieces-hint-apply play-keep" onClick={() => { if (hint.remove) remove(hint.index); else put(hint.index, hint.pose); }}>{hint.remove ? '이 조각 꺼내기' : '힌트대로 놓기'}</button>}
+    <div className="pieces-tools play-keep"><button onClick={undo} disabled={moves === 0}>↶ 되돌리기</button><button onClick={() => { drag.current = null; setFloating(null); dispatch({ type: 'reset' }); showBoard(); setOrient(stage.pieces.map(() => ({ ...origin }))); setHint(null); setSelected(null); setHover(null); setNote('바구니에 모두 모았어요. 새로 시작해요.'); }}>처음부터</button><button onClick={requestHint} disabled={won}>한 조각 힌트</button></div>
     {won && <StageCompletion className="pieces-clear" stars={starsFor(moves, stage.par, game.hinted)} hasNext={hasNext} onNext={onNext} onBack={onBack} note={clearNote} />}
+    <div className="pieces-count"><span>놓기·꺼내기 {moves}번 · ★★★ {stage.par}번</span><span>{game.hinted ? '힌트 사용 · 최대 ★★' : '천천히 생각해도 좋아요'}</span></div>
     {floating && selected !== null && <svg className="pieces-floating" style={{ left: floating.x + 12, top: floating.y - 65 }} width="100" height="100" viewBox="-2 -2 124 124" aria-hidden="true"><Tiles cells={shape(stage.pieces[selected], drag.current?.turn ?? orient[selected].turn, drag.current?.flip ?? orient[selected].flip)} index={selected} unit={24} /></svg>}
   </main>;
 }

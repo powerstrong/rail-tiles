@@ -47,6 +47,8 @@
   .route-card-text strong { font-size: 14px; }
   .route-card-text span { font-size: 11px; }
   .route-card .primary, .route-continue { min-height: 44px; padding: 6px 10px; font-size: 13px; }
+  .select .select-next { padding-block: 4px max(4px, env(safe-area-inset-bottom)); }
+  .select .select-next .primary { min-height: 44px; padding: 4px 16px; font-size: 14px; }
 
   /* One scroll destination per puzzle. Menus precede it, secondary tools follow.
      The bottom reserve also keeps the fixed version label away from controls. */

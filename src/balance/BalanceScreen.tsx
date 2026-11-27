@@ -48,7 +48,7 @@ export function BalanceScreen({ stage, bestStars, hasNext, onBack, onNext, onCle
   const tool = (event: Event) => { activeCandy.current = null; dispatch(event); if (event.type === 'reset') showBoard(); play(event.type === 'hint' ? 'pop' : 'erase'); };
   const linked = (group: number) => stage.candies.filter(c => c.group === group).length > 1;
   const pairName = (group: number) => group === 0 ? '○' : '◇';
-  return <main className="balance-play">
+  return <main className="balance-play play-fit">
     <header className="balance-header"><button onClick={onBack}>← 스테이지 고르기</button><span>별사탕 저울</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '♪ 켜기' : '♪ 끄기'}</button></header>
     <p className="balance-eyebrow">{CHAPTER_TITLES[chapter]} · {stage.number}/30</p>
     <div className="balance-heading"><h1 tabIndex={-1} ref={heading}>{stage.label.replace('STAGE ', '')} {stage.title}</h1>{bestStars > 0 && <span>최고 ★{bestStars}</span>}</div>
@@ -83,11 +83,11 @@ export function BalanceScreen({ stage, bestStars, hasNext, onBack, onNext, onCle
     </div>
     </BoardMap>
     </BoardFirst>
-    <div className="balance-status" role="status" aria-live="polite">{won ? '✦ 반듯반듯! 별빛이 모였어요.' : game.hint !== null ? `${linked(game.hint) ? pairName(game.hint) + ' 짝꿍 중 ' : ''}빛나는 테두리의 사탕을 하나 눌러 보세요.` : stage.number === 1 && moves === 0 ? '무게 2 사탕을 톡! 눌러 볼까요?' : `${moves}번 눌렀어요 · 언제든 되돌릴 수 있어요.`}</div>
-    <div className="balance-tools" aria-label="퍼즐 도움 도구"><button disabled={moves === 0} onClick={() => tool({ type: 'undo' })}>↶ 되돌리기</button><button onClick={() => tool({ type: 'reset' })}>↻ 처음부터</button><button disabled={won} onClick={() => tool({ type: 'hint' })}>✧ 힌트</button></div>
+    <div className="balance-status play-keep" role="status" aria-live="polite">{won ? '✦ 반듯반듯! 별빛이 모였어요.' : game.hint !== null ? `${linked(game.hint) ? pairName(game.hint) + ' 짝꿍 중 ' : ''}빛나는 테두리의 사탕을 하나 눌러 보세요.` : stage.number === 1 && moves === 0 ? '무게 2 사탕을 톡! 눌러 볼까요?' : `${moves}번 눌렀어요 · 언제든 되돌릴 수 있어요.`}</div>
+    <div className="balance-tools play-keep" aria-label="퍼즐 도움 도구"><button disabled={moves === 0} onClick={() => tool({ type: 'undo' })}>↶ 되돌리기</button><button onClick={() => tool({ type: 'reset' })}>↻ 처음부터</button><button disabled={won} onClick={() => tool({ type: 'hint' })}>✧ 힌트</button></div>
+    {won && <StageCompletion className="balance-clear" stars={stars} hasNext={hasNext} onNext={onNext} onBack={onBack} />}
     <p className="balance-star-guide">★★★ {stage.par}번 · ★★ {stage.par + TWO_STAR_SLACK}번 이하{game.hinted ? ' · 힌트 사용: 최대 ★★' : ''}</p>
     <button className="balance-rule-toggle" aria-expanded={rules} onClick={() => setRules(!rules)}>{rules ? '규칙 접기 −' : '규칙 보기 +'}</button>
     {rules && <div className="balance-rules"><p>사탕을 누르면 반대 접시로 옮겨져요. 사탕 속 숫자와 점은 무게예요. 모양이 달라도 무게를 모으면 같아져요.</p><p>두 접시의 합이 같으면 성공! 고정 추도 합에 들어가요. ○·◇ 짝꿍은 함께 옮겨지고, 두 저울을 모두 맞춰요.</p><p>누름 수는 되돌리면 함께 줄어요. 시간·실패 제한은 없어요. 힌트는 최대 별 두 개, 처음부터 시작하면 힌트 기록도 지워져요.</p></div>}
-    {won && <StageCompletion className="balance-clear" stars={stars} hasNext={hasNext} onNext={onNext} onBack={onBack} />}
   </main>;
 }

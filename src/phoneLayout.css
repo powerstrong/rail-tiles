@@ -1,0 +1,270 @@
+/* Phone play layout (docs/PHONE_LAYOUT.md).
+   Screens taller than the Flip cover (which coverScreen.css handles) show the whole play
+   area at once: menu row, short heading, the board as large as the screen allows, the
+   status line and the move controls. Rules, star guides and stories sit below the fold.
+   `.play-fit` marks a play screen whose BoardMap sizes itself (src/ui/BoardFirst.tsx);
+   `.play-keep` marks the controls that must stay on the first screen.
+   The fitted board is for phones and small tablets (FIT_QUERY in BoardFirst.tsx); desktop
+   windows keep the plain page. */
+
+@media (min-height: 481px) and (max-width: 1100px) {
+  .play-fit .board-first-map {
+    display: block;
+    position: relative;
+    width: 100%;
+    flex: none;
+    overflow: visible;
+  }
+  .play-fit .board-first-fit {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transform-origin: top left;
+  }
+
+  /* The map sizes the board: drop the boards' own width caps. */
+  .lab-bee.play-fit .lb-bee { max-width: none; }
+  .lab-twins.play-fit :is(.lb-movement, .lb-forest-side) { max-width: none; }
+  .pieces.play-fit .pieces-board { max-width: none !important; }
+  .flow-play.play-fit .flow-cloth { max-width: none; }
+  .memory-screen.play-fit .memory-board { max-width: none; }
+
+  /* Inline clear cards sit right under the move controls; the board shrinks to make room, so
+     the finished board, the stars, "다음 스테이지" and the tools all stay on one screen. */
+  .play-fit .stage-clear { margin-top: 8px; margin-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------- compact chrome
+   Every pixel above the board is a pixel the board loses, so headings stay on one or two
+   short lines on any tall screen. */
+@media (min-height: 481px) {
+  /* 실험실 worlds (bee, twins): the phone layout from lab.css, on every width. */
+  .lab.lab-play.play-fit { position: relative; padding: 6px 12px 10px; max-width: 760px; }
+  .lab-play.play-fit .lab-top { min-height: 44px; margin-bottom: 0; gap: 4px; }
+  .lab-play.play-fit .lab-back { min-height: 44px; font-size: 13px; padding: 4px 0; }
+  .lab-play.play-fit .lab-mute { width: 44px; height: 44px; flex-shrink: 0; }
+  .lab-play.play-fit .lab-play-heading { min-height: 40px; margin: 2px 92px 2px 0; align-items: center; }
+  .lab-play.play-fit .lab-play-heading h1 { font-size: 19px; line-height: 1.25; }
+  .lab-play.play-fit .lab-play-heading .lab-eyebrow { font-size: 10px; line-height: 1.3; letter-spacing: 0; }
+  .lab-play.play-fit .lab-done-tag { display: none; }
+  .lab-play.play-fit .lab-play-goal { position: absolute; top: 52px; right: 12px; border: 0; padding: 0; background: none; }
+  .lab-play.play-fit .lab-play-goal > span, .lab-play.play-fit .lab-play-goal > p { display: none; }
+  .lab-play.play-fit .lab-play-goal > button { min-height: 44px; font-size: 12px; }
+  .lab-play.play-fit .lab-play-rules { position: absolute; z-index: 8; top: 98px; left: 8px; right: 8px; max-height: calc(100dvh - 112px); overflow: auto; margin: 0; border: 1px solid #d3c8b3; border-radius: 12px; box-shadow: 0 6px 20px #393d3c33; }
+  .lab-play.play-fit .lab-play-canvas { margin: 2px auto 4px; width: 100%; }
+  .lab-bee.play-fit .lb-bee-frame { padding: 3px; border-radius: 15px; }
+  .lab-bee.play-fit .lb-bee-grid { gap: 0; }
+  .lab-bee.play-fit .lb-flower-path { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+  .lab-bee.play-fit .lb-board-note { min-height: 18px; margin-bottom: 4px; gap: 2px 6px; font-size: 11px; line-height: 1.4; }
+  .lab-bee.play-fit .lb-board-note b, .lab-bee.play-fit .lb-board-note > span { font-size: 11px; }
+  /* One line whatever it says, so the board never changes size between taps. */
+  .lab-bee.play-fit .lb-board-note { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+  .lab-bee.play-fit :is(.lb-bee-count, .lb-caption) { display: none; }
+  .lab-play.play-fit .lab-play-status { min-height: 16px; font-size: 11px; line-height: 1.4; gap: 4px; }
+  .lab-play.play-fit .lab-play-status > span:last-child { font-size: 10px; text-align: right; }
+  .lab-play.play-fit .lab-message-slot { height: 72px; min-height: 72px; margin: 2px 0 4px; }
+  .lab-play.play-fit .lab-feedback-line { min-height: 0; max-height: 72px; overflow: auto; margin: 0; padding: 4px 8px; font-size: 12px; line-height: 1.4; }
+  .lab-play.play-fit .lab-stuck { font-size: 12px; }
+  .lab-play.play-fit .lab-tools { gap: 6px; padding: 0; }
+  .lab-play.play-fit .lab-tools button { height: 48px; min-height: 48px; padding: 4px 2px; font-size: 12px; line-height: 1.2; white-space: nowrap; gap: 4px; }
+  .lab-play.play-fit .lab-tools button > span:first-child { font-size: 19px; }
+  .lab-twins.play-fit :is(.lb-home-rule, .lb-caption) { display: none; }
+  .lab-twins.play-fit .lb-board-note { margin-bottom: 2px; font-size: 12px; }
+  .lab-twins.play-fit .lb-view-options { margin: 0 0 2px; }
+  .lab-twins.play-fit .lb-rabbit-preview { margin-bottom: 2px; }
+  .lab-twins.play-fit .lb-rabbit-reaction { font-size: 11px; line-height: 16px; min-height: 16px; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lab-twins.play-fit .lb-dpad { margin-top: 6px; }
+
+  /* Use the unfolded Fold's width instead of a narrow centred column. */
+  :is(.flow-play, .memory-screen, .coral-play, .balance-play, .pieces).play-fit { width: 100%; max-width: 760px; }
+
+  /* 색깔 길 잇기 */
+  .flow-play.play-fit { padding: 8px 14px 16px; }
+  .flow-play.play-fit .flow-heading { min-height: 0; margin: 4px 0 2px; }
+  .flow-play.play-fit .flow-kicker { margin: 0 0 2px; font-size: 11px; }
+  .flow-play.play-fit .flow-heading h1 { font-size: 22px; }
+  .flow-play.play-fit .flow-spool { width: 48px; }
+  .flow-play.play-fit .flow-rule { margin: 0 0 6px; }
+  .flow-play.play-fit .flow-rule p { font-size: 13px; line-height: 1.45; }
+  .flow-play.play-fit .flow-first { margin: 0 0 6px; padding: 6px 10px; font-size: 13px; }
+  .flow-play.play-fit .flow-status { margin: 8px 1px 6px; }
+  .flow-play.play-fit .flow-note { min-height: 0; margin: 8px 0 4px; }
+
+  /* 미지의 세계 */
+  .memory-screen.play-fit { padding: max(8px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)); }
+  .memory-screen.play-fit .memory-heading { margin: 4px 0 2px; }
+  .memory-screen.play-fit .memory-heading h1 { margin: 2px 0; }
+  .memory-screen.play-fit .memory-shelf { min-height: 44px; margin-bottom: 6px; }
+  .memory-screen.play-fit .memory-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+  .memory-screen.play-fit .memory-tools button { padding: 6px 8px; line-height: 1.3; }
+
+  /* 무지개 산호초 */
+  .coral-play.play-fit { padding: 8px 14px 16px; }
+  .coral-play.play-fit .coral-heading { padding: 4px 0 4px; }
+  .coral-play.play-fit .coral-heading h1 { font-size: 22px; }
+  .coral-play.play-fit .coral-score { margin: 2px 0 6px; }
+  .coral-play.play-fit .coral-score strong { font-size: 21px; }
+  .coral-play.play-fit .coral-palette-label { margin: 8px 0 4px; }
+  .coral-play.play-fit .coral-feedback { min-height: 0; padding: 6px 0; }
+  .coral-play.play-fit .coral-score > div:last-child br { display: none; }
+  .coral-play.play-fit .coral-score > div:last-child span { margin-left: 6px; }
+  .coral-play.play-fit .coral-heading p { margin-bottom: 0; }
+
+  /* 별사탕 저울 */
+  .balance-play.play-fit .balance-eyebrow { margin: 6px 0 2px; }
+  .balance-play.play-fit .balance-discovery { margin: 2px 0 8px; }
+  .balance-play.play-fit .balance-scales { margin: 0; }
+
+  /* 조각 맞추기 */
+  .pieces.play-fit .pieces-heading { margin: 4px 0 6px; }
+  .pieces.play-fit .pieces-heading h1 { font-size: 24px; }
+  .pieces.play-fit .pieces-tray { padding: 10px 0 6px; }
+  .pieces.play-fit .pieces-status { min-height: 0; padding: 6px 0; }
+}
+
+@media (min-height: 481px) and (max-height: 760px) {
+  .coral-play.play-fit .coral-palette-label { display: none; }
+}
+
+/* A squarish or wide screen (an unfolded Fold): the twins' direction pad becomes one row. */
+@media (min-height: 481px) and (min-aspect-ratio: 3/4) {
+  .lab-twins.play-fit .lb-dpad { grid-template-columns: repeat(4, 56px); grid-template-rows: 48px; gap: 8px; }
+  .lab-twins.play-fit .lb-direction { grid-area: auto; }
+  .lab-twins.play-fit .lb-dpad-heart { display: none; }
+  /* Squarish screens are short for their width: drop the decorations under the reef. */
+  .coral-play.play-fit .coral-seafloor { display: none; }
+  .coral-play.play-fit .coral-ocean { padding-bottom: 10px; }
+}
+
+/* ---------------------------------------------------------------- wide screens
+   An unfolded Fold held sideways (and small tablets): the board takes the left column at full
+   height, everything else stacks in a column on the right. Desktop windows keep one column. */
+@media (min-height: 481px) and (min-width: 760px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  .play-fit.play-fit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 36vw, 340px);
+    grid-template-rows: repeat(16, auto) 1fr;
+    column-gap: 20px;
+    align-content: start;
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .play-fit > *, .play-fit > .board-first > * { grid-column: 2; min-width: 0; }
+  .play-fit .board-first-map, .play-fit > .lab-play-canvas, .play-fit > .board-first > .lab-play-canvas { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+  .lab.lab-play.play-fit .lab-play-goal { position: static; justify-self: end; }
+  .lab.lab-play.play-fit .lab-play-heading { margin-right: 0; }
+  .lab.lab-play.play-fit .lab-play-rules { position: fixed; top: 12px; left: auto; right: 12px; width: min(440px, 50vw); max-height: calc(100dvh - 24px); }
+}
+
+/* The board-and-dock worlds (train, ice, depot, space, machine, clock, volcano) on the same
+   wide screens: the board on the left at full height, header, tip, status and dock beside it.
+   useFitBoard skips the side column when it measures. */
+@media (min-height: 481px) and (min-width: 760px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  .game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 36vw, 340px);
+    grid-template-rows: repeat(16, auto) 1fr;
+    column-gap: 20px;
+    align-content: start;
+    width: 100%;
+    max-width: none;
+  }
+  .game > *, .game > .board-first > * { grid-column: 2; min-width: 0; }
+  .game .board-wrap { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+  .game .dock { flex-wrap: wrap; justify-content: center; }
+}
+@media (min-height: 481px) and (min-width: 760px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  .game .game-title h1 { white-space: normal; line-height: 1.2; }
+}
+
+/* ---------------------------------------------------------------- route map on wide screens
+   At full width an unfolded Fold blew the three-column map up so that only one row of
+   stations showed. The map keeps a phone-like width on the left and the place card and
+   "이어하기" stand beside it. */
+@media (min-height: 481px) and (min-width: 640px) {
+  .route {
+    display: grid;
+    width: min(980px, 100%);
+    grid-template-columns: minmax(0, 430px) minmax(220px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+  .route > .route-head, .route > .route-guide-row { grid-column: 1 / -1; }
+  .route > .route-scroll { grid-column: 1; grid-row: 3; }
+  .route > .route-panel { grid-column: 2; grid-row: 3; align-self: end; background: none; padding-inline: 0; }
+  .route-panel .route-card { flex-wrap: wrap; }
+  .route-panel .route-card-text { flex: 1 1 140px; }
+  .route-panel .route-card .primary { flex: 1 1 100%; min-height: 48px; }
+}
+
+/* ---------------------------------------------------------------- stage list
+   The next stage is one tap away at the bottom of every phone, however long the list. */
+.select-next {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin: 12px -16px -32px;
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--bg) 35%);
+  pointer-events: none;
+}
+.select-next .primary {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 10px 22px;
+  font-size: 17px;
+  box-shadow: 0 4px 0 var(--amber-deep), 0 8px 20px #393d3c33;
+}
+.select-next-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 800;
+}
+/* Wider screens: more stage cards per row. */
+@media (min-width: 640px) and (min-height: 481px) {
+  .select { width: min(820px, 100%); }
+}
+
+@media (min-height: 481px) {
+  /* Touch targets: the hint pill was 40px tall. */
+  .game .hint-btn { height: 44px; min-width: 44px; }
+  .game .dpad { grid-template-rows: repeat(2, 44px); }
+}
+
+/* Inline clear cards come up the moment the puzzle is solved; their stars should not wait for the
+   overlay's 1.75s ceremony (the card looked empty until then). */
+.play-fit .stage-clear .result-stars svg:nth-child(1) { animation-delay: 0.15s; }
+.play-fit .stage-clear .result-stars svg:nth-child(2) { animation-delay: 0.35s; }
+.play-fit .stage-clear .result-stars svg:nth-child(3) { animation-delay: 0.55s; }
+
+/* Wider lab screens: the clear card sits under the tools like the other worlds' cards. Small
+   phones keep lab.css's floating sheet, which leaves the 44px bee cells alone. */
+@media (min-height: 481px) and (min-width: 601px) {
+  .lab-play.play-fit .lab-clear { position: static; width: auto; max-width: none; margin: 8px 0 0; box-shadow: none; }
+}
+
+/* Small phones keep lab.css's tighter numbers (a 320×568 phone still fits 44px bee cells). */
+@media (min-height: 481px) and (max-width: 600px) {
+  .lab.lab-play.play-fit { padding: 6px 8px 8px; }
+  .lab-play.play-fit .lab-play-heading { margin-right: 82px; }
+  .lab-play.play-fit .lab-play-goal { right: 8px; }
+  .lab-play.play-fit .lab-tools { gap: 5px; }
+  .lab-play.play-fit .lab-tools button { height: 44px; min-height: 44px; font-size: 11px; }
+  .lab-play.play-fit .lab-tools button > span:first-child { font-size: 18px; }
+  .lab-play.play-fit .lab-play-status { font-size: 10px; }
+  .lab-play.play-fit .lab-play-status > span:last-child { font-size: 9px; }
+}
