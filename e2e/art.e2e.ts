@@ -15,11 +15,14 @@ test('title loads one density for its current theme and switches to the night pa
   expect(requests).toEqual(['/art/v1/home/title-light@2x.webp', '/art/v1/home/title-dark@2x.webp']);
 });
 
-test('missing artwork leaves title, selected station and story usable at 344px', async ({ page }) => {
+test('missing artwork and fonts leave title, selected station and story usable at 344px', async ({ page }) => {
   await page.route('**/art/v1/**', route => route.fulfill({ status: 404 }));
+  await page.route('**/*.woff2', route => route.abort());
   await page.goto('/');
   await expect(page.locator('.title-art')).toHaveAttribute('data-art', 'error');
   await expect(page.locator('.title-rail')).toBeVisible();
+  await expect(page.locator('.title h1')).toBeVisible();
+  await expect(page.getByRole('button', { name: '시작하기', exact: true })).toBeInViewport();
   await page.getByRole('button', { name: '시작하기', exact: true }).click();
   await expect(page.locator('.route-card-art')).toHaveAttribute('data-art', 'error');
   await expect(page.locator('.route-card-emblem')).toBeVisible();

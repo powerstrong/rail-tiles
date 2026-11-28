@@ -8,6 +8,10 @@ import { InstallButton } from './InstallButton';
 import { ThemeToggle } from './ThemeToggle';
 import { VersionLabel } from './VersionLabel';
 
+const TITLE_TRAIN_SCALE = 1.36;
+const TITLE_TRACK_Y = 36;
+const titlePose = (x: number) => `translate(${x} ${TITLE_TRACK_Y}) scale(${TITLE_TRAIN_SCALE})`;
+
 /** The player's own train crosses the foreground of the station illustration. */
 function TitleRide() {
   const train = useRef<SVGGElement>(null);
@@ -20,12 +24,12 @@ function TitleRide() {
     let lastPuff = -Infinity;
     let count = 0;
     const start = performance.now();
-    const place = (x: number) => train.current?.setAttribute('transform', `translate(${x} 36) scale(.82)`);
+    const place = (x: number) => train.current?.setAttribute('transform', titlePose(x));
     const tick = (now: number) => {
       const x = 100 + ((now - start) / 11 + 40) % 800 - 120;
       place(x);
       if (x > 0 && x < 640 && now - lastPuff >= 400) {
-        exhaust.current?.appendChild(makePuff(smoke, x + CHIMNEY.x * .82, 36 + CHIMNEY.y * .82, count++));
+        exhaust.current?.appendChild(makePuff(smoke, x + CHIMNEY.x * TITLE_TRAIN_SCALE, TITLE_TRACK_Y + CHIMNEY.y * TITLE_TRAIN_SCALE, count++));
         lastPuff = now;
       }
       frame = requestAnimationFrame(tick);
@@ -50,11 +54,11 @@ function TitleRide() {
   }, [smoke]);
 
   return <svg className="title-rail" viewBox="0 0 640 70" aria-hidden="true">
-    <path d="M0 36h640" stroke="#674a34" strokeWidth="30" strokeDasharray="7 13" opacity=".64" />
-    <path d="M0 27h640M0 45h640" stroke="#454c50" strokeWidth="4" />
-    <path d="M0 25h640M0 43h640" stroke="#e3d7c2" strokeWidth="1.5" opacity=".8" />
+    <path d="M0 36h640" stroke="#674a34" strokeWidth="42" strokeDasharray="7 15" opacity=".64" />
+    <path d="M0 23h640M0 49h640" stroke="#454c50" strokeWidth="4" />
+    <path d="M0 21h640M0 47h640" stroke="#e3d7c2" strokeWidth="1.5" opacity=".8" />
     <g ref={exhaust} />
-    <g ref={train} transform="translate(320 36) scale(.82)"><TrainArt /></g>
+    <g ref={train} transform={titlePose(320)}><TrainArt /></g>
   </svg>;
 }
 
@@ -86,7 +90,6 @@ export function TitleScreen({ continueText, continueResume, onContinue, onPlay, 
             sizes="(max-width: 572px) calc(100vw - 32px), 540px" loading="eager" priority="high" />
           <TitleRide />
         </div>
-        <p className="title-copy">기차를 타고 낯선 퍼즐 세계를 하나씩 찾아가요.</p>
         {continueText ? (
           <>
             <Button className="big title-continue" onClick={onContinue} autoFocus>

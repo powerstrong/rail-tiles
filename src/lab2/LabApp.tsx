@@ -348,27 +348,31 @@ function Ratings({ games, onBack }: { games: LabGame[]; onBack: () => void }) {
         <IconButton icon="back" onClick={onBack} label="실험실로" />
         <h1><Icon name="rating" /> 평가 모아 보기</h1>
       </header>
-      <p className="lab2-lead">
-        평가 {entries.length}개 · 게임 {games.length}개. 복사해서 Claude에게 붙여 넣으면 돼요.
-      </p>
-      <textarea ref={area} className="lab2-ratings-text" readOnly value={text} aria-label="평가 글" onFocus={(e) => e.currentTarget.select()} />
-      <div className="lab2-ratings-actions">
-        <button className="primary" onClick={copy}>
-          {copied ? '복사했어요 ✓' : '복사하기'}
-        </button>
-        <button
-          className="secondary"
-          disabled={!entries.length}
-          onClick={() => {
+      {entries.length ? <>
+        <p className="lab2-lead">
+          평가 {entries.length}개 · 게임 {games.length}개. 복사해서 Claude에게 붙여 넣으면 돼요.
+        </p>
+        <textarea ref={area} className="lab2-ratings-text" readOnly value={text} aria-label="평가 글" onFocus={(e) => e.currentTarget.select()} />
+        <div className="lab2-ratings-actions">
+          <button className="primary" onClick={copy}>
+            {copied ? '복사했어요 ✓' : '복사하기'}
+          </button>
+          <button className="secondary" onClick={() => {
             if (window.confirm('평가를 모두 지울까요?')) {
               clearFeedback();
+              setCopied(false);
               refresh();
             }
-          }}
-        >
-          모두 지우기
-        </button>
-      </div>
+          }}>
+            모두 지우기
+          </button>
+        </div>
+      </> : (
+        <div className="lab2-ratings-empty">
+          <ArtImage id="shared/guide-thinking" format="host" sizes="56px" />
+          <p role="status">아직 평가가 없어요.</p>
+        </div>
+      )}
     </main>
   );
 }

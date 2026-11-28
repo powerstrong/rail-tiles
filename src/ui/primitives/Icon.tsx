@@ -9,6 +9,7 @@ const paths = {
   reset: 'M19 9a8 8 0 1 0 1 7m-1-12v5h-5',
   hint: 'M9 18h6m-5 3h4m-5-6v-1a6 6 0 1 1 6 0v1Z',
   save: 'M3 5h18v14H3Zm0 1 9 7 9-7',
+  restore: 'M4 13v7h16v-7M12 3v12m-4-4 4 4 4-4',
   rating: 'M8 5H5v16h14V5h-3M8 3h8v4H8Zm1 9h6m-6 4h6',
   calendar: 'M4 5h16v15H4Zm0 5h16M8 3v4m8-4v4',
   check: 'm5 12 4 4 10-9',

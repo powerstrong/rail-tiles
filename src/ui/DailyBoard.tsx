@@ -1,3 +1,4 @@
+import './dailyBoard.css';
 import { ArtImage } from './art/ArtImage';
 import { Icon } from './primitives/Icon';
 import { IconButton } from './primitives/Button';

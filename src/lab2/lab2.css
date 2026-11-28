@@ -363,3 +363,15 @@
 @media (max-height: 480px) {
   .lab2-intro-cover { display: none; }
 }
+
+.lab2-ratings-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.lab2-ratings-empty .art-image { width: 56px; flex: none; }
+.lab2-ratings-empty p { font-size: var(--type-guide); }

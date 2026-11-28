@@ -1,3 +1,5 @@
+import { Icon } from './primitives/Icon';
+import './save.css';
 import { IconButton } from './primitives/Button';
 import { useState } from 'react';
 import { type Progress, exportCode, mergeProgress, needsNewerBrowser, readCode, totalStars } from '../storage';
@@ -68,7 +70,7 @@ export function SaveScreen({ progress, onLoad, onBack }: Props) {
       </header>
 
       <section className="save-card">
-        <h2>💾 저장 코드 만들기</h2>
+        <h2><Icon name="save" /> 저장 코드 만들기</h2>
         <p>
           기록은 이 폰의 브라우저에만 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸면 사라질 수 있으니, 가끔 저장 코드를 만들어
           보관해 두세요.
@@ -96,7 +98,7 @@ export function SaveScreen({ progress, onLoad, onBack }: Props) {
       </section>
 
       <section className="save-card">
-        <h2>📥 코드로 불러오기</h2>
+        <h2><Icon name="restore" /> 코드로 불러오기</h2>
         <p>보관해 둔 저장 코드를 붙여 넣으면 기록이 돌아와요. 지금 기록과 합쳐서 더 좋은 별만 남겨요.</p>
         <textarea className="save-code" value={paste} onChange={(e) => setPaste(e.target.value)} rows={4} placeholder="RT1.로 시작하는 코드를 붙여 넣어 주세요" aria-label="불러올 저장 코드" />
         <button className="primary" onClick={load} disabled={!paste.trim()}>

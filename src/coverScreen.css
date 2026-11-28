@@ -20,7 +20,6 @@
   .title-inner { gap: 7px; }
   .title-kicker { font-size: 11px; }
   .logo { font-size: 38px; line-height: 1.1; }
-  .title-loop, .title-copy { display: none; }
   .title button { min-height: 44px; }
   .title .primary.big { padding: 6px 24px; font-size: 18px; }
   .title-continue-main { font-size: 18px; }

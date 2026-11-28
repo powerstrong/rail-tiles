@@ -180,6 +180,7 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
     onFocus(id);
   };
 
+  const journey = continueText?.match(/^(.*) (\S+)$/);
   const sel = byId[focus];
   const plaza = isPlaza(focus) ? focus : null;
   const locked = (s: StationInfo) => s.state === 'locked' || s.state === 'soon';
@@ -356,6 +357,9 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
               <div className="route-card-text">
                 <strong>{sel.title}</strong>
                 <span>{locked(sel) ? `🔒 ${sel.lockNote ?? '아직 잠겨 있어요'}` : sel.state === 'conquered' ? `여행 완료! ★ ${sel.stars}/${sel.maxStars}` : sel.blurb}</span>
+                {!locked(sel) && sel.state !== 'conquered' && (
+                  <span className="route-card-progress">★ {sel.stars} / {sel.maxStars}</span>
+                )}
               </div>
               {!locked(sel) && (
                 <button className="primary" onClick={() => onEnter(sel.id)}>
@@ -367,7 +371,11 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
         </div>
         {continueText && (
           <button className="route-continue" onClick={onContinue}>
-            <span aria-hidden>▶</span> {continueResume ? '이어하기' : '다음 퍼즐'} · {continueText}
+            <span aria-hidden>▶ </span>{continueResume ? '이어하기' : '다음 퍼즐'}
+            <span className="route-continue-separator"> · </span>
+            <span className="route-continue-destination">
+              {journey ? <>{journey[1]} <span className="route-stage-label">{journey[2]}</span></> : continueText}
+            </span>
           </button>
         )}
       </div>

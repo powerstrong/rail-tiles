@@ -1,0 +1,105 @@
+/* ---------- garage ---------- */
+
+.garage-showcase {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.garage-train {
+  animation: bob 0.5s ease-in-out infinite;
+}
+
+.garage-next {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 14.5px;
+  word-break: keep-all;
+}
+
+.garage-bar {
+  margin-top: 8px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.garage-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6c443, #e38d1f);
+}
+
+.garage-slot h2 {
+  font-size: 16px;
+  margin: 14px 2px 8px;
+}
+
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.garage-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.garage-item.on {
+  border-color: var(--amber);
+  background: #fff6e3;
+}
+
+.garage-item.locked {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.garage-art {
+  width: 72px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+.garage-art svg {
+  width: 72px;
+  height: 52px;
+}
+
+.garage-smoke {
+  font-size: 30px;
+}
+
+.garage-lock {
+  font-size: 22px;
+}
+
+.garage-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.garage-workbench { position: relative; height: clamp(132px, 42vw, 210px); margin-bottom: 12px; overflow: hidden; border-radius: var(--radius-card); background: var(--surface-raised); box-shadow: var(--shadow-card); }
+.garage-workbench .art-image { position: absolute; inset: 0; }
+.garage-workbench .garage-showcase { position: absolute; width: 100%; height: 100%; inset: 0; margin: 0; box-shadow: none; }
+.garage-workbench:has([data-art='ready']) .garage-mat { display: none; }
+.garage-workbench .garage-track { opacity: .83; }

@@ -140,7 +140,7 @@ html[data-theme='dark'] .flow-grid button:focus-visible { background: #fff4c629;
 
 /* These light islands preserve paired faces, coloured threads, coral pigments,
    left/right scale pans and the light SVG tile illustrations in all 15 worlds. */
-html[data-theme='dark'] :is(.board, .title-loop, .story-scene, .lb-forest-grid, .lb-bee-frame, .flow-board,
+html[data-theme='dark'] :is(.board, .story-scene, .lb-forest-grid, .lb-bee-frame, .flow-board,
   .pieces-board, .balance-scale, .memory-postcard, .memory-empty-postcard, .memory-map-missing) { color: var(--board-ink); color-scheme: light; }
 html[data-theme='dark'] .memory-board { background: #3b4e4a; border-color: #657b6b; }
 html[data-theme='dark'] .memory-screen .memory-card { background: #397d79; color: #e2e7bd; border-color: #70aaa0; }

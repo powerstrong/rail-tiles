@@ -1,3 +1,4 @@
+import './garage.css';
 import { ArtImage } from './art/ArtImage';
 import { IconButton } from './primitives/Button';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
