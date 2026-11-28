@@ -721,12 +721,6 @@ html[data-theme='dark'] .story-place { color: var(--ink); }
 @media (max-width: 360px) {
   .story { padding-inline: 12px; }
 }
-@media (max-height: 480px) {
-  .story-stage { height: 50px; aspect-ratio: auto; box-shadow: none; background: none; }
-  .story-stage .art-image { display: none; }
-  .story-stage:has(.story-backdrop[data-art='ready']) .story-fallback-scenery,
-  .story-stage:has(.story-host[data-art='ready']) .story-fallback-host { display: initial; }
-}
 @media (prefers-reduced-motion: reduce) {
   .story-bubble.shown, .story-line { animation: none; }
 }

@@ -17,7 +17,8 @@
   .title {
     padding: var(--cover-top) var(--cover-right) var(--cover-bottom) var(--cover-left);
   }
-  .title-inner { gap: 7px; }
+  .title .title-inner { gap: 6px; }
+  .title-scene { display: none; }
   .title-kicker { font-size: 11px; }
   .logo { font-size: 38px; line-height: 1.1; }
   .title button { min-height: 44px; }
@@ -39,6 +40,8 @@
   .route-guide { margin-bottom: 2px; font-size: 10px; }
   .route-guide-row { margin: 0 8px 2px; }
   .route-lab { padding: 0 10px; font-size: 12px; }
+  :is(.select, .lab2) .travel-cover { height: 64px; margin-bottom: 8px; }
+  .route-card-art { display: none; }
   .route-panel { gap: 6px; padding: 4px 8px var(--cover-bottom); }
   .route-card { min-height: 56px; padding: 4px 6px; gap: 6px; }
   .route-card-emblem { width: 36px; height: 36px; }
@@ -234,6 +237,8 @@
   .result-close { width: 44px; height: 44px; top: 4px; right: 4px; }
   .result-card h2 { font-size: 22px; margin: 3px 0; }
   .intro-card .intro-art { width: 50px; height: 50px; margin: 2px auto; }
+  .result-card.stage-clear .completion-stamp { width: 56px; height: 44px; }
+  .result-card.stage-clear .has-keepsake .completion-host { width: 31px; height: 40px; }
   .result-stars { margin: 2px 0; }
   .result-stars svg { width: 26px; height: 26px; }
   .result-sub { font-size: 12px; }
@@ -252,6 +257,10 @@
   .story-skip { top: var(--cover-top); min-height: 44px; padding: 4px 12px; }
   .story-caption { font-size: 10px; }
   .story-place { font-size: 18px; }
+  .story .story-stage { height: 50px; aspect-ratio: auto; box-shadow: none; background: none; }
+  .story .story-stage .art-image { display: none; }
+  .story .story-stage:has(.story-backdrop[data-art='ready']) .story-fallback-scenery,
+  .story .story-stage:has(.story-host[data-art='ready']) .story-fallback-host { display: initial; }
   .story-scene { max-height: 50px; }
   .story-bubble { min-height: 0; margin-top: 4px; padding: 6px 10px; }
   .story-name { margin-bottom: 2px; font-size: 10px; }
@@ -259,4 +268,5 @@
   .story-actions { margin-top: 4px; }
   .story-actions button { min-height: 44px; padding: 4px 16px; font-size: 13px; }
 
+  .lab2 .lab2-intro-cover { display: none; }
 }

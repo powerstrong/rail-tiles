@@ -40,7 +40,6 @@ html[data-theme='dark'] .route-landscape { opacity: .5; }
 .course-picker { padding-inline: 0; }
 .course-lock { margin-bottom: 8px; color: var(--ink-soft); font-size: var(--type-meta); }
 
-
 @media (min-height: 481px) and (min-width: 640px) {
   .route > .route-panel { align-self: start; }
   .route-card { padding: 12px; }
@@ -55,9 +54,4 @@ html[data-theme='dark'] .route-landscape { opacity: .5; }
   .title-inner { gap: var(--space-md); }
   .travel-cover { height: 84px; }
   .select-next { margin-inline: -12px; }
-}
-@media (max-height: 480px) {
-  .title .title-inner { gap: 6px; }
-  .title-scene, .route-card-art { display: none; }
-  .travel-cover { height: 64px; margin-bottom: 8px; }
 }

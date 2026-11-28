@@ -71,10 +71,6 @@ html[data-theme='dark'] .ice-board {
 .completion-art img { object-fit: contain; }
 .result-card.stage-clear .completion-stamp { width: 78px; height: 64px; }
 .result-card.stage-clear .has-keepsake .completion-host { width: 48px; height: 60px; }
-@media (max-height: 480px) {
-  .result-card.stage-clear .completion-stamp { width: 56px; height: 44px; }
-  .result-card.stage-clear .has-keepsake .completion-host { width: 31px; height: 40px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .result-overlay, .result-overlay .result-card, .result-stars svg {
     animation: none !important;

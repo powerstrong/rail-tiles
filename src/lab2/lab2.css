@@ -360,9 +360,6 @@
   .lab2-cover { width: 100%; height: clamp(62px, 19vw, 90px); }
   .lab2-card .lab2-cover .lab2-emoji { width: 100%; height: 100%; }
 }
-@media (max-height: 480px) {
-  .lab2-intro-cover { display: none; }
-}
 
 .lab2-ratings-empty {
   display: flex;
