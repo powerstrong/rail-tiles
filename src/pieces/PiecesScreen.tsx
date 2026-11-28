@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
@@ -110,7 +111,7 @@ export function PiecesScreen({ stage, bestStars, hasNext, clearNote, onBack, onN
   const validGhost = ghost && canPlace(stage, layout, ghost.index, ghost.pose);
   const chapter = PIECES_CHAPTERS[Math.floor((stage.number - 1) / 10)];
   return <main className="pieces play-fit" style={{ '--cover-cols': stage.cols } as CSSProperties} onPointerMove={move} onPointerUp={end} onPointerCancel={() => { drag.current = null; setFloating(null); setHover(null); setNote('원래 자리에 두었어요. 다시 집어도 돼요.'); }}>
-    <header className="pieces-top"><button onClick={onBack} aria-label="스테이지 고르기">← 목록</button><span>조각 맞추기</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '소리 ×' : '소리 ♪'}</button></header>
+    <header className="pieces-top"><IconButton icon="back" onClick={onBack} label="스테이지 고르기" /><span>조각 맞추기</span><IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }} aria-pressed={muted} /></header>
     <div className="pieces-heading"><p>{chapter.title} · {stage.label.replace('STAGE ', '')}</p><h1 ref={title} tabIndex={-1}>{stage.title}</h1>{bestStars > 0 && <span className="pieces-best">최고 ★{bestStars}</span>}</div>
     <div className="pieces-goal"><span>{stage.number === 1 ? '● 조각을 점선에 쏙! 두 조각을 모아 봐요.' : stage.number === 11 ? '창문은 비워 둬요. 오목한 자리에 쏙!' : stage.number === 21 ? '돌려도 안 맞나요? 뒤집기를 눌러 봐요!' : '조각을 돌려서 틀을 빈틈없이 채워요.'}</span><button onClick={() => setHelp(!help)} aria-expanded={help}>규칙 {help ? '−' : '+'}</button></div>
     {help && <div className="pieces-rules"><p>조각을 끌거나, 조각을 고른 뒤 틀을 눌러요. 바구니에서 동그라미 친 표시 칸이 누른 칸에 놓여요. 회전은 조각을 고르고 「돌리기」를 눌러요.{stage.allowFlip ? ' 이제 「뒤집기」로 반대쪽 모양도 만들 수 있어요.' : ' 뒤집기는 3장에서 만나요.'}</p><p>틀 밖이나 겹친 자리는 놓이지 않아요. 놓은 조각도 언제든 다시 집거나 바구니로 가져올 수 있어요.</p><p>★★★ {stage.par}번 · ★★ {stage.par + 2}번 이하 · 그 밖에는 ★. 놓기·옮기기·꺼내기는 한 번이에요. 돌리기는 세지 않아요. 힌트를 쓰면 최대 ★★예요.</p></div>}

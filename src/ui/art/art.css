@@ -35,3 +35,17 @@ html[data-theme='dark'] .ice-board {
 .game:has(.space-board) .board-wrap {
   background: radial-gradient(ellipse at 50% 58%, #788bb420, transparent 67%);
 }
+
+/* Compact play headers use the same hit area even when a world's buttons have custom styles. */
+:is(.flow-top, .lab-top, .memory-top, .pieces-top, .coral-top, .balance-header, .cloud-header) .icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--radius-control);
+}
+:is(.flow-top, .lab-top, .memory-top, .pieces-top, .coral-top, .balance-header, .cloud-header) .icon-btn .ui-icon {
+  width: 22px;
+  height: 22px;
+}

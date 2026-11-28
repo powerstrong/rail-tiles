@@ -43,8 +43,6 @@
   /* 실험실 worlds (bee, twins): the phone layout from lab.css, on every width. */
   .lab.lab-play.play-fit { position: relative; padding: 6px 12px 10px; max-width: 760px; }
   .lab-play.play-fit .lab-top { min-height: 44px; margin-bottom: 0; gap: 4px; }
-  .lab-play.play-fit .lab-back { min-height: 44px; font-size: 13px; padding: 4px 0; }
-  .lab-play.play-fit .lab-mute { width: 44px; height: 44px; flex-shrink: 0; }
   .lab-play.play-fit .lab-play-heading { min-height: 40px; margin: 2px 92px 2px 0; align-items: center; }
   .lab-play.play-fit .lab-play-heading h1 { font-size: 19px; line-height: 1.25; }
   .lab-play.play-fit .lab-play-heading .lab-eyebrow { font-size: 10px; line-height: 1.3; letter-spacing: 0; }

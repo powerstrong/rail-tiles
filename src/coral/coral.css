@@ -65,3 +65,8 @@
 @keyframes coral-bubble { 0% { transform: translateY(10px) scale(.5); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-28px) scale(1.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .coral-play *, .coral-play *::before, .coral-play *::after { animation: none !important; transition: none !important; } .coral-bubble { display: none; } }
 @media (max-width: 340px) { .coral-play { padding-left: 12px; padding-right: 12px; } .coral-top > span { font-size: 12px; } .coral-heading h1 { font-size: 24px; } .coral-goal p { font-size: 12px; } .coral-palette { gap: 5px; } }
+
+.coral-goal button { min-width: 44px; }
+.coral-ocean { background: linear-gradient(165deg, #e1f0e9, #b6dcd2); border-color: #9bbfb4; }
+.coral-cell { box-shadow: inset 0 1px 0 #ffffff42, inset 0 -3px 0 #00000024; }
+.coral-cell .coral-pigment { filter: none; }

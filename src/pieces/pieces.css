@@ -47,3 +47,5 @@
   .pieces { padding-inline: 4px; }
   .pieces-canvas { padding-inline: 0; }
 }
+
+.pieces-canvas { border-radius: var(--radius-control); box-shadow: 0 2px 0 #71583733; }

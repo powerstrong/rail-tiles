@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
@@ -51,8 +52,8 @@ export function MemoryScreen({ stage, bestStars, hasNext, onCleared, onBack, onN
   }, [completed, state.roundId, stage.id, rating]);
   const lastFace = state.lastMatch && state.deck[state.lastMatch[0]];
   return <main className="memory-screen world-memory play-fit">
-    <header className="memory-top"><button onClick={onBack}>← 스테이지 고르기</button><span>미지의 세계</span>
-      <button aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '♪ 켜기' : '♪ 끄기'}</button></header>
+    <header className="memory-top"><IconButton icon="back" onClick={onBack} label="← 스테이지 고르기" /><span>미지의 세계</span>
+      <IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }} aria-pressed={muted} /></header>
     <div className="memory-heading"><p>{MEMORY_CHAPTERS[stage.chapter - 1].title} · {stage.chapter}-{stage.number} / {stage.chapter}-10</p><h1 tabIndex={-1} ref={heading}>{stage.title}</h1></div>
     <div className="memory-score"><span>안 맞은 횟수 <strong>{state.misses}</strong></span><span>최고 별 {bestStars ? '★'.repeat(bestStars) : '아직 없어요'}</span></div>
     <div className="memory-shelf" role="status"><span>찾은 짝 <strong>{state.matched.length / 2} / {pairs}</strong></span>{stage.postcard ? <div className="memory-place"><MemoryPostcard id={stage.id} pairs={pairs} matched={state.matched.length / 2}/>{bestStars > 0 && <small>이미 모은 엽서</small>}</div> : lastFace && <span className="memory-collected"><MemoryArt face={lastFace}/>{FACE_NAMES[lastFace]} 짝꿍!</span>}</div>

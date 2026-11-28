@@ -12,8 +12,6 @@
 .lab button:focus-visible, .lab summary:focus-visible { outline: 3px solid var(--lab-accent); outline-offset: 4px; }
 .lab h1:focus, .lab h2:focus { outline: none; }
 .lab-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; margin-bottom: 32px; }
-.lab-back { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px 6px 0; border: 0; background: transparent; font-weight: 750; font-size: 15px; color: #55594f; }
-.lab-back > span { font-size: 25px; font-weight: 400; }
 .lab-eyebrow { color: var(--lab-accent); font-size: 12px; font-weight: 850; letter-spacing: .06em; }
 .lab-play-rules ol { margin: 0; padding: 0 25px 18px 40px; font-size: 14px; color: #65675f; }
 .lab-play-rules li { padding: 4px 0 4px 4px; word-break: keep-all; }
@@ -57,7 +55,6 @@
 }
 @media (max-width: 480px) {.lab { padding: 14px 14px 25px; }
 .lab-top { margin-bottom: 24px; gap: 8px; }
-.lab-back { font-size: 13px; gap: 7px; }
 .lab-play-rules ol { font-size: 14px; padding-left: 34px; padding-right: 17px; }
 .lab-play-world { font-size: 11px; }
 .lab-play .lab-top { margin-bottom: 15px; }
@@ -84,9 +81,6 @@
 .lab-clear-actions { gap: 8px; }
 .lab-solid-button, .lab-outline-button { font-size: 12px; padding: 9px 12px; }
 }
-.lab-mute { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #d9d0bc; border-radius: 12px; background: #fffcf4; color: var(--lab-accent, #6b604c); }
-.lab-mute svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lab-mute[aria-pressed="true"] { color: #9b9284; }
 .lab-play-goal button.is-new { animation: lab-nudge 1.8s ease-in-out 3; }
 @keyframes lab-nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-2px) scale(1.04); } 90% { transform: none; } }
 .lab-play-canvas { position: relative; }
@@ -110,7 +104,6 @@
 .lab-clear { animation: lab-clear-in .35s ease-out; }
 @keyframes lab-clear-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 430px) {.lab-cheer { font-size: 15px; padding: 9px 14px; }
-.lab-mute { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {.lab *, .lab *::before, .lab *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 .lab-celebrate { display: none; }

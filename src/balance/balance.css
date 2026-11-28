@@ -45,3 +45,10 @@
 @media(min-width:520px){.balance-pan{min-height:210px}.balance-candies{gap:9px}.balance-candy,.balance-fixed{height:67px}.balance-double .balance-pan{min-height:155px}}
 @media(max-width:375px){.balance-play{padding-left:10px;padding-right:10px}.balance-scale{padding-left:6px;padding-right:6px}.balance-plates{gap:10px}.balance-candies{gap:3px;grid-template-columns:repeat(2,minmax(0,1fr))}.balance-pan{padding-left:3px;padding-right:3px}.balance-candy,.balance-fixed{min-width:0;height:56px}.balance-header>span{display:none}}
 .balance-heading h1:focus,.balance-clear h2:focus{outline:none}
+
+.balance-pan {
+  background: linear-gradient(155deg, #fcf5ec, #e9d8ec);
+  border-top: 3px solid #dfcadf;
+  box-shadow: inset 0 5px 7px #835b8a22;
+}
+.balance-scale.balanced .balance-pan { background: linear-gradient(150deg, #fbf9ef, #e6efe2); }

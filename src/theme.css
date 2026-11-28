@@ -111,7 +111,7 @@ html[data-theme='dark'] .route-panel { background: linear-gradient(to bottom, tr
 
 /* Button-grid worlds: chrome follows the theme, game surfaces keep their art.
    More specific card/cell rules below restore the original puzzle semantics. */
-html[data-theme='dark'] :is(.lab-tools button, .lab-mute, .lab-outline-button, .lb-direction, .lb-view-toggle,
+html[data-theme='dark'] :is(.lab-tools button, .lab-outline-button, .lb-direction, .lb-view-toggle,
   .flow-play button, .memory-screen button, .memory-collection button, .pieces button, .coral-play button,
   .balance-header button, .balance-tools button, .cloud-screen button) {
   background: var(--card); color: var(--ink); border-color: var(--line);
@@ -122,7 +122,7 @@ html[data-theme='dark'] :is(.lab-play-rules, .lab-feedback-line.has-message, .la
   .cloud-lesson, .cloud-feedback, .cloud-proof, .cloud-clear, .cloud-gallery) {
   background: var(--panel); color: var(--ink); border-color: var(--line);
 }
-html[data-theme='dark'] :is(.lab-back, .lab-play-rules ol, .lab-play-rules > p, .lab-play-status, .lab-feedback-line,
+html[data-theme='dark'] :is(.lab-play-rules ol, .lab-play-rules > p, .lab-play-status, .lab-feedback-line,
   .lab-clear h2, .lab-clear p:not(.lab-eyebrow), .lb-board-note, .lb-board-note b, .lb-caption, .lb-forest-name,
   .lb-example summary, .lb-scroll-note, .lb-rabbit-preview, .lb-home-rule, .lb-rabbit-reaction,
   .flow-kicker, .flow-status b, .flow-rating, .memory-top > span, .memory-heading > p:first-child, .memory-limits,

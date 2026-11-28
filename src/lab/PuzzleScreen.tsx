@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
@@ -111,8 +112,8 @@ export function PuzzleScreen({ stage, bestStars, hasNext, onCleared, onBack, onN
   const total = stagesFor(stage.kind).length;
   const progressText = stage.kind === 'bee' ? `방문한 꽃길 ${state.length} / ${stage.terrain!.filter(Boolean).length}` : `${moves}번 움직였어요`;
   return <main className={`lab lab-play lab-${concept.id} play-fit`} style={{ '--lab-accent': `var(--lab-theme-accent, ${concept.color})`, '--lab-wash': `var(--lab-theme-wash, ${concept.wash})`, '--lab-board-ratio': stage.cols / stage.rows, '--lab-board-cols': stage.cols } as CSSProperties}>
-    <header className="lab-top"><button className="lab-back" onClick={onBack}>← 스테이지 고르기</button><span className="lab-play-world"><span aria-hidden="true">{concept.icon}</span>{concept.title}</span>
-      <button className="lab-mute" onClick={toggleMute} aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" />{muted ? <path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5" /> : <path d="M15.5 9 Q17.5 12 15.5 15 M18 6.5 Q22 12 18 17.5" />}</svg></button></header>
+    <header className="lab-top"><IconButton icon="back" onClick={onBack} label="← 스테이지 고르기" /><span className="lab-play-world"><span aria-hidden="true">{concept.icon}</span>{concept.title}</span>
+      <IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={toggleMute} aria-pressed={muted} /></header>
     <div className="lab-play-heading"><div><p className="lab-eyebrow">{concept.chapters[Math.floor((stage.number - 1) / 10)]} · {stage.number} / {total}</p><h1 tabIndex={-1} ref={heading}>{stage.title}</h1></div>{bestStars > 0 && <span className="lab-done-tag">✓ 최고 별 {bestStars}개</span>}</div>
     <div className="lab-play-goal"><span aria-hidden="true">⚑</span><p>{concept.goal}</p><button className={bestStars === 0 && !helpOpen ? 'is-new' : ''} aria-expanded={helpOpen} aria-controls="lab-play-rules" onClick={() => setHelpOpen(open => !open)}>{helpOpen ? '규칙 접기' : '규칙 보기'} <span aria-hidden="true">{helpOpen ? '−' : '+'}</span></button></div>
     {helpOpen && <section className="lab-play-rules" id="lab-play-rules" aria-label="게임 규칙"><p>{concept.goal} {concept.story}</p>{stage.kind === 'bee' && stage.number >= 31 && <p>{stage.arrows ? '화살표 꽃에서는 화살표 쪽으로 나가요. 들어오는 쪽은 자유! 되짚기도 돼요.' : '두 꽃밭 사이 작은 길! 건너기 전에 이쪽 꽃을 모두 만나 봐요.'}</p>}<ol>{concept.rules.map(rule => <li key={rule}>{rule}</li>)}</ol><button className="lab-text-button" onClick={() => setHelpOpen(false)}>알겠어요, 해 볼게요 ↓</button></section>}

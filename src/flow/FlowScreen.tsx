@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { type CSSProperties, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
@@ -39,7 +40,7 @@ export function FlowScreen({ stage, bestStars, hasNext, onBack, onNext, onCleare
   const chapter = FLOW_CHAPTERS[Math.floor((stage.number-1)/10)];
   const rule = stage.fill ? '같은 무늬를 잇고, 모든 칸을 채워요.' : '같은 무늬 단추끼리 이어요. 빈칸은 남아도 좋아요.';
   return <main className="flow-play play-fit" style={{ '--cover-cols': stage.cols, '--cover-ratio': stage.cols / stage.rows } as CSSProperties}>
-    <header className="flow-top"><button onClick={onBack}>← 스테이지 고르기</button><span>색깔 길 잇기</span><button className="flow-mute" aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '♪ 꺼짐' : '♪ 켜짐'}</button></header>
+    <header className="flow-top"><IconButton icon="back" onClick={onBack} label="← 스테이지 고르기" /><span>색깔 길 잇기</span><IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }} aria-pressed={muted} /></header>
     <div className="flow-heading"><div><p className="flow-kicker">실바람 마을 · {chapter.number}장 · {(stage.number-1)%10+1}/10</p><h1 ref={heading} tabIndex={-1}>{stage.title}</h1></div><div className="flow-spool"><Spool happy={won} /></div></div>
     <div className="flow-rule"><p>{rule}{stage.number >= 21 && <strong> 같은 무늬 고리도 지나가요.</strong>}</p><button onClick={() => setHelp(v => !v)} aria-expanded={help} aria-controls="flow-rules">{help ? '접기' : '도움말'}</button></div>
     {help && <section id="flow-rules" className="flow-help" aria-label="게임 규칙"><p>마을 잔치에 걸 조각보를 함께 꿰매요.</p><ul><li>색과 무늬가 같은 단추 두 개를 드래그로 이어요. 실은 위·아래·옆으로만 가요.</li><li>실 위에서 다시 그리면 그 자리 뒤쪽이 지워져요. 다른 실을 지나면 그 실이 바로 끊겨요.</li><li>다른 무늬의 단추와 고리는 그 무늬 실의 자리예요.</li><li>{stage.fill ? '천 조각을 뺀 모든 칸을 채워야 완성이에요.' : '단추 짝만 모두 이으면 완성! 빈칸은 채우지 않아도 돼요.'}</li><li>탭으로 단추를 고른 뒤 이웃 빈칸을 톡톡 눌러도 돼요. 키보드는 방향키로 칸 선택, Enter로 실 잇기예요.</li></ul><p>완성한 실의 길이 {stage.par}칸 이하 ★★★ · {stage.par+2}칸 이하 ★★ · 그 외 ★. 힌트를 쓰면 최대 ★★예요. 다시 그린 횟수와 시간은 별에 영향을 주지 않아요.</p></section>}

@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
@@ -49,7 +50,7 @@ export function BalanceScreen({ stage, bestStars, hasNext, onBack, onNext, onCle
   const linked = (group: number) => stage.candies.filter(c => c.group === group).length > 1;
   const pairName = (group: number) => group === 0 ? '○' : '◇';
   return <main className="balance-play play-fit">
-    <header className="balance-header"><button onClick={onBack}>← 스테이지 고르기</button><span>별사탕 저울</span><button aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? '♪ 켜기' : '♪ 끄기'}</button></header>
+    <header className="balance-header"><IconButton icon="back" onClick={onBack} label="← 스테이지 고르기" /><span>별사탕 저울</span><IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); setMutedState(!muted); }} aria-pressed={muted} /></header>
     <p className="balance-eyebrow">{CHAPTER_TITLES[chapter]} · {stage.number}/30</p>
     <div className="balance-heading"><h1 tabIndex={-1} ref={heading}>{stage.label.replace('STAGE ', '')} {stage.title}</h1>{bestStars > 0 && <span>최고 ★{bestStars}</span>}</div>
     <p className="balance-discovery">{stage.discovery}</p>

@@ -8,7 +8,7 @@
 .cloud-screen button:focus-visible,.cloud-screen summary:focus-visible{outline:3px solid #b47724;outline-offset:2px}
 
 .cloud-header{display:flex;align-items:center;gap:6px}
-.cloud-screen .cloud-back,.cloud-screen .cloud-icon{width:44px;height:44px;padding:0;flex:none;font-size:19px;line-height:1;display:grid;place-items:center}
+.cloud-screen .cloud-icon{width:44px;height:44px;padding:0;flex:none;font-size:19px;line-height:1;display:grid;place-items:center}
 .cloud-heading{flex:1;min-width:0;text-align:center}
 .cloud-heading p{margin:0;font-size:11px;line-height:1.35;color:#526a7f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cloud-score{font-variant-numeric:tabular-nums;font-weight:800;margin-left:4px}
@@ -157,3 +157,13 @@ html[data-theme='dark'] .cloud-gallery-empty{border-color:var(--line);color:var(
 html[data-theme='dark'] .cloud-proof{background:var(--panel)}
 html[data-theme='dark'] .cloud-preview{background:var(--card);border-color:var(--line)}
 html[data-theme='dark'] .cloud-clear{background:var(--panel);border-color:var(--line)}
+
+.cloud-screen { background: radial-gradient(ellipse at top, #eaf1f4, transparent 70%), var(--surface-page); }
+html[data-theme='dark'] .cloud-screen { background: radial-gradient(ellipse at top, #33465675, transparent 70%), var(--surface-page); }
+.cloud-board { border-color: #9a7d62; background: #fff9ee; box-shadow: 0 3px 0 #a9896848; }
+.cloud-screen .cloud-zoom[aria-pressed='true'] { outline: 2px solid var(--outline-functional); outline-offset: -3px; }
+.cloud-screen .cloud-zoom small { font-size: var(--type-meta); }
+@media (min-height: 481px) {
+  .cloud-screen.is-zoomed .cloud-col { position: sticky; top: 0; z-index: 2; }
+  .cloud-screen.is-zoomed .cloud-corner { position: sticky; top: 0; left: 0; z-index: 3; }
+}

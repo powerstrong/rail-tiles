@@ -1,7 +1,7 @@
 .flow-play{--flow-ink:#344d49;box-sizing:border-box;max-width:570px;margin:0 auto;padding:16px 20px 32px;color:var(--flow-ink)}
 .flow-play button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #b4c5b9;background:#fffaf0;color:#344d49;border-radius:13px;font-weight:700;padding:8px 12px;touch-action:manipulation}
 .flow-play button:disabled{opacity:.45;cursor:default}.flow-play button:focus-visible{outline:3px solid #295e8d;outline-offset:3px}
-.flow-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}.flow-top>span{font-weight:800}.flow-top button{font-size:12px;padding:7px}.flow-mute{white-space:nowrap}
+.flow-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}.flow-top>span{font-weight:800}.flow-top button{font-size:12px;padding:7px}
 .flow-heading{display:flex;align-items:center;justify-content:space-between;min-height:105px;gap:8px}.flow-kicker{font-size:12px;letter-spacing:.04em;margin:0 0 7px;color:#657a6d;font-weight:700}.flow-heading h1{font-size:27px;letter-spacing:-.05em;margin:0;outline:none}.flow-spool{width:82px;flex-shrink:0}
 .flow-spool svg{display:block;width:100%;height:auto}
 .flow-rule{display:flex;gap:8px;align-items:center;margin:0 0 12px}.flow-rule p{font-size:14px;line-height:1.6;margin:0;flex:1}.flow-rule strong{display:block}.flow-rule button{font-size:12px;padding:6px 9px;flex-shrink:0}
@@ -14,3 +14,6 @@
 @media(max-width:360px){.flow-play{padding:10px 12px 25px}.flow-heading{min-height:90px}.flow-heading h1{font-size:24px}.flow-spool{width:67px}.flow-top>span{display:none}.flow-status{font-size:11px}.flow-legend{gap:8px}.flow-cloth{padding:7px}}
 
 .flow-legend > span { color: var(--thread-color); }
+
+.flow-cloth { box-shadow: inset 0 1px 0 #fff5dd, 0 3px 0 #a58b6655, 0 7px 15px #6e785216; }
+.flow-note, .flow-rule p { font-size: var(--type-guide); }

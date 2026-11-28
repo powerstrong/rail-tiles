@@ -113,3 +113,8 @@ button.lb-tile:disabled { cursor: default; opacity: 1; }
 .lb-rabbit-preview { min-height: 32px; margin: 0 0 8px; font-size: 12px; text-align: center; color: #6d517f; }
 .lb-preview-cell { outline: 2px dashed #8f76a5; outline-offset: -4px; }
 .lb-home-rule, .lb-rabbit-reaction { font-size: 13px; text-align: center; line-height: 1.6; color: #6b557c; }
+
+.lb-bee-frame, .lb-forest-grid {
+  box-shadow: 0 3px 0 #55714550, inset 0 2px 0 #edf1df;
+}
+.lb-forest-side-1 .lb-forest-grid { box-shadow: 0 3px 0 #6f52774a, inset 0 2px 0 #f0e9f2; }

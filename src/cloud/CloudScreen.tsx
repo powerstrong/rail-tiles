@@ -1,3 +1,5 @@
+import { Icon } from '../ui/primitives/Icon';
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { StageCompletion } from '../ui/StageCompletion';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
@@ -38,9 +40,9 @@ function useBoardFit(stage: CloudStage) {
       if (width <= 0 || height <= 0) return;
       let cell = 56, font = 14, rowW = 56, colH = 56;
       for (let i = 0; i < 4; i++) {
-        font = clamp(cell * .44, 11, 19);
-        rowW = Math.ceil(rowDigits * font * .62 + rowGaps * 4 + 8);
-        colH = Math.ceil(colCount * font * 1.12 + 10);
+        font = clamp(cell * .44, 12, 19);
+        rowW = Math.max(44, Math.ceil(rowDigits * font * .62 + rowGaps * 4 + 8));
+        colH = Math.max(44, Math.ceil(colCount * font * 1.12 + 10));
         cell = Math.floor(Math.min((width - rowW) / stage.cols, (height - colH) / stage.rows, 88));
       }
       cell = Math.max(cell, 18);
@@ -88,7 +90,7 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
   const chapter = CLOUD_CHAPTERS.find(c => stage.number > c.start && stage.number <= c.start + c.count) ?? CLOUD_CHAPTERS[0];
   const secret = !!stage.answer && !won;
   const wrong = (c: number) => settings.check && shown[c] !== 0 && (shown[c] === 1) !== (stage.goal[c] === 1);
-  const tight = board.cell < 34 && stage.cols >= 8;
+  const tight = board.cell < 44 && (stage.cols >= 6 || stage.rows >= 6);
   const cell = zoom ? Math.max(board.cell, 44) : board.cell;
   const emptyMark = settings.dot ? '•' : '×';
 
@@ -101,7 +103,6 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
     if (won || state.every(v => v === 0)) clearDraft(stage.id);
     else saveDraft({ stageId: stage.id, marks: state, moves, hinted });
   }, [won, state, moves, hinted, stage.id]);
-  useEffect(() => { if (!tight) setZoom(false); }, [tight]);
   function clearHint() { setHint(null); setNote(''); setProof(false); }
   function undo() { setHistory(h => h.length > 1 ? h.slice(0, -1) : h); clearHint(); }
   useEffect(() => {
@@ -229,7 +230,7 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
   const activeLine = (y: number, x: number) => focus ? (focus.axis === 'row' ? focus.index === y : focus.index === x) : (y === cy || x === cx);
   const message = conflict
     ? <><strong>{lineName(conflict)}의 숫자와 표시가 맞지 않아요.</strong> 고치거나 되돌려 봐요.</>
-    : note || (hint ? hint.reason : won ? <>짠! <strong>{revealName(stage)}</strong> 완성!</> : stage.lesson);
+    : note || (hint ? hint.reason : won ? <>짠! <strong>{revealName(stage)}</strong> 완성!</> : zoom ? '큰 판은 손가락으로 밀어서 살펴봐요.' : stage.lesson);
   const boardStyle = {
     '--cloud-cols': stage.cols, '--cloud-rows': stage.rows, '--cell': `${cell}px`,
     '--clue-font': `${zoom ? 14 : board.font}px`, '--row-clue': `${zoom ? Math.max(board.rowW, 48) : board.rowW}px`,
@@ -238,12 +239,12 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
 
   return <main className={`cloud-screen${won ? ' is-won' : ''}${zoom ? ' is-zoomed' : ''}`}>
     <header className="cloud-header">
-      <button className="cloud-back" aria-label="← 스테이지 고르기" onClick={onBack}><span aria-hidden="true">←</span></button>
+      <IconButton icon="back" onClick={onBack} label="← 스테이지 고르기" />
       <div className="cloud-heading">
         <p><span>{chapter.title} · {stage.label.replace('STAGE ', '')}</span> <span className="cloud-score" aria-label={`${moves}번 표시, 별 셋은 ${stage.par}번 이하${hinted ? ', 힌트 사용: 최대 별 둘' : ''}`}>✚ {moves}/{stage.par}{hinted ? ' 💡' : ''}</span></p>
         <h1 ref={heading} tabIndex={-1}>{secret ? `${stage.title}?` : revealName(stage)}</h1>
       </div>
-      <button className="cloud-icon" aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} onClick={() => { setMuted(!muted); updateMuted(!muted); }}><span aria-hidden="true">{muted ? '🔇' : '🔊'}</span></button>
+      <IconButton icon={muted ? 'mute' : 'sound'} label={muted ? '소리 켜기' : '소리 끄기'} onClick={() => { setMuted(!muted); updateMuted(!muted); }} aria-pressed={muted} />
       <button className="cloud-icon" aria-label="메뉴: 작품 모음과 설정" aria-expanded={menu} onClick={() => setMenu(true)}><span aria-hidden="true">☰</span></button>
     </header>
     <BoardFirst status={conflict ? `${lineName(conflict)}의 표시를 고쳐 봐요` : <>{moves}번 표시</>}>
@@ -305,7 +306,7 @@ export function CloudScreen({ stage, onBack, onNext, onCleared, hasNext, bestSta
       <button aria-label="↶ 되돌리기" onClick={undo} disabled={history.length === 1}><span aria-hidden="true">↶</span><small aria-hidden="true">되돌리기</small></button>
       <button aria-label="↻ 처음부터" onClick={reset}><span aria-hidden="true">↻</span><small aria-hidden="true">처음부터</small></button>
       <button aria-label="한 줄 힌트" onClick={askHint}><span aria-hidden="true">💡</span><small aria-hidden="true">힌트</small></button>
-      {tight && <button className="cloud-zoom" aria-label={zoom ? '판 한눈에 보기' : '칸 크게 보기'} aria-pressed={zoom} onClick={() => setZoom(v => !v)}><span aria-hidden="true">🔍</span><small aria-hidden="true">{zoom ? '작게' : '크게'}</small></button>}
+      {(tight || zoom) && <button className="cloud-zoom" aria-label={zoom ? '판 한눈에 보기' : '칸 크게 보기'} aria-pressed={zoom} onClick={() => setZoom(v => !v)}><Icon name={zoom ? 'zoomOut' : 'zoomIn'} /><small aria-hidden="true">{zoom ? '한눈에' : '크게 보기'}</small></button>}
     </div>}
     {won && <StageCompletion className="cloud-clear" actionsClassName="cloud-clear-actions" stars={stars} hasNext={hasNext} onNext={onNext} onBack={onBack} nextClassName="cloud-primary" />}
     {hint && proof && <section className="cloud-sheet cloud-proof" aria-label="한 줄 힌트의 근거">

@@ -154,7 +154,20 @@ test('cloud helpers: mistake marks, auto × for finished lines, dot style and zo
   expect(await page.locator('.cloud-scroll').evaluate(e => e.scrollWidth > e.clientWidth)).toBe(true);
   await onePage(page);
   await inView(page, '.cloud-toolbar button, .cloud-tools button');
-  await page.getByRole('button', { name: '판 한눈에 보기', exact: true }).click();
+  const rowClue = page.getByRole('button', { name: /^1행 단서/ });
+  const columnClue = page.getByRole('button', { name: /^1열 단서/ });
+  for (const clue of [rowClue, columnClue]) {
+    const box = (await clue.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await clue.click();
+    await expect(clue).toHaveAttribute('aria-pressed', 'true');
+  }
+  const overview = page.getByRole('button', { name: '판 한눈에 보기', exact: true });
+  const cover = page.viewportSize()!;
+  await page.setViewportSize({ width: 707, height: 823 });
+  await expect(overview).toBeVisible();
+  await page.setViewportSize(cover);
+  await overview.click();
   await expect.poll(async () => (await page.locator('[data-cell="0"]').boundingBox())!.width).toBeLessThan(44);
   await context.close();
 });
