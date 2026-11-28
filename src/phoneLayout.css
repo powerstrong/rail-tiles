@@ -105,6 +105,7 @@
   .coral-play.play-fit .coral-score { margin: 2px 0 6px; }
   .coral-play.play-fit .coral-score strong { font-size: 21px; }
   .coral-play.play-fit .coral-palette-label { margin: 8px 0 4px; }
+  .coral-play.play-fit .coral-color { padding-block: 4px; line-height: 1.25; }
   .coral-play.play-fit .coral-feedback { min-height: 0; padding: 6px 0; }
   .coral-play.play-fit .coral-score > div:last-child br { display: none; }
   .coral-play.play-fit .coral-score > div:last-child span { margin-left: 6px; }
