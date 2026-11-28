@@ -1,0 +1,2906 @@
+[
+  {
+    "id": "home/title-light",
+    "src1x": "art/v1/home/title-light@1x.webp",
+    "src2x": "art/v1/home/title-light@2x.webp",
+    "width": 640,
+    "height": 400,
+    "theme": "light",
+    "role": "타이틀",
+    "byteSize": {
+      "1x": 61650,
+      "2x": 211876
+    },
+    "sha256": {
+      "1x": "a2fb720bc6e6c85f6fa12d76bc51e65e498a1e01afb0740927473375e6f4b2db",
+      "2x": "7c1be2c353bfbf3fe73e402675fdcac9fb2b32c16ff919b8d225521a137258be"
+    },
+    "fallback": "existing SVG title scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "home/title-dark",
+    "src1x": "art/v1/home/title-dark@1x.webp",
+    "src2x": "art/v1/home/title-dark@2x.webp",
+    "width": 640,
+    "height": 400,
+    "theme": "dark",
+    "role": "타이틀",
+    "byteSize": {
+      "1x": 49822,
+      "2x": 171568
+    },
+    "sha256": {
+      "1x": "83662836256516a730aa4e2d7479318c95016e21dd25981b7c635959984f2fc3",
+      "2x": "e65bdaa8fed8ca473e17ec1b963402ce112aa95fa6875bcc573c4e0c95aad137"
+    },
+    "fallback": "existing SVG title scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/meadow-light",
+    "src1x": "art/v1/map/meadow-light@1x.webp",
+    "src2x": "art/v1/map/meadow-light@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "light",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 26040,
+      "2x": 82160
+    },
+    "sha256": {
+      "1x": "008af05a4a3c42a5858bd2f38e0e5d7c661c6fef9afe744d2c221f5e0a1d12e7",
+      "2x": "1f6624bfc81fd3e1d00cc0f1aca16469dc4911eb12e80204c8d9d89f212a7665"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/meadow-dark",
+    "src1x": "art/v1/map/meadow-dark@1x.webp",
+    "src2x": "art/v1/map/meadow-dark@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "dark",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 23820,
+      "2x": 74726
+    },
+    "sha256": {
+      "1x": "47a13bb09252090cdf3288822b560c7bb367855fd9024318a7f0f740bec89d40",
+      "2x": "7f010669a8092f20cbc338ad2f1ecd4a1bbfe872b1f91fb140a30ab54e53464d"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/workshops-light",
+    "src1x": "art/v1/map/workshops-light@1x.webp",
+    "src2x": "art/v1/map/workshops-light@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "light",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 22436,
+      "2x": 72230
+    },
+    "sha256": {
+      "1x": "5481f57ebc7fda68763f4e0389d49c8ff0875a927fa16eb9f59caef3ef3c6e95",
+      "2x": "f4c8e757e17d72de97d8fdbf26af4a794dc247c2954c89aa6b7b2bd75c5fb784"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/workshops-dark",
+    "src1x": "art/v1/map/workshops-dark@1x.webp",
+    "src2x": "art/v1/map/workshops-dark@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "dark",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 18246,
+      "2x": 57222
+    },
+    "sha256": {
+      "1x": "cea41ff5951969494a58cfc3fe394e3b2af4cff7d9cb2c01e84037ea2339206e",
+      "2x": "5eaf867ef5eb8fa50226a53a3fdfc3f00f799d891a24fdf802ec1b77362e0d91"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/faraway-light",
+    "src1x": "art/v1/map/faraway-light@1x.webp",
+    "src2x": "art/v1/map/faraway-light@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "light",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 24896,
+      "2x": 77148
+    },
+    "sha256": {
+      "1x": "f65cb83bd231f6294cbd761904fd1fd4e29c3b5f6bf588692281c396fd9ac7b6",
+      "2x": "af1b07124ae954d4f5df966fc6f4c6bb64a6bc8a61d714acf01d4f60b399f197"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "map/faraway-dark",
+    "src1x": "art/v1/map/faraway-dark@1x.webp",
+    "src2x": "art/v1/map/faraway-dark@2x.webp",
+    "width": 384,
+    "height": 512,
+    "theme": "dark",
+    "role": "노선도 배경 지역",
+    "byteSize": {
+      "1x": 24036,
+      "2x": 72812
+    },
+    "sha256": {
+      "1x": "c75eee5baf535c9a3a834fe607ae3d7e9aeb9791550369ed96490d427f07d86b",
+      "2x": "cc7f15dfbabb61423f795ae4e2a68ae14794b02eff1d6459baabe7163cf5d137"
+    },
+    "fallback": "theme page color with existing SVG route map",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/garage-light",
+    "src1x": "art/v1/shared/garage-light@1x.webp",
+    "src2x": "art/v1/shared/garage-light@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "light",
+    "role": "차고 프리뷰 주변",
+    "byteSize": {
+      "1x": 32486,
+      "2x": 107522
+    },
+    "sha256": {
+      "1x": "7e1c7a385bebc1141be631abcc1c261e2f6b895946a6d41fff5e6e04f785a5f4",
+      "2x": "b468efa14cc811afc1c4ac24acdff1443289789ee0e66b7664ab87cba3d5021c"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/garage-dark",
+    "src1x": "art/v1/shared/garage-dark@1x.webp",
+    "src2x": "art/v1/shared/garage-dark@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "dark",
+    "role": "차고 프리뷰 주변",
+    "byteSize": {
+      "1x": 29346,
+      "2x": 96534
+    },
+    "sha256": {
+      "1x": "9dbaef70ffa57a5dfc6ae107dc1358da202b097b4e1c91a122793b89e71363ce",
+      "2x": "9ff8ff37aaefe5069e5ccff0417668b231c5378b48fe28c53dcddaa0f7ea2fa9"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/notice-light",
+    "src1x": "art/v1/shared/notice-light@1x.webp",
+    "src2x": "art/v1/shared/notice-light@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "light",
+    "role": "오늘의 게시판 헤더",
+    "byteSize": {
+      "1x": 27072,
+      "2x": 86166
+    },
+    "sha256": {
+      "1x": "680d8d5bfbe12ff4ebb11d22287cacd810c3cacbae702222ed4d708574042389",
+      "2x": "ccfb852ca7c8169d5cb23244f71b95eed5a89a08d36069938e5333c7b514ca30"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/notice-dark",
+    "src1x": "art/v1/shared/notice-dark@1x.webp",
+    "src2x": "art/v1/shared/notice-dark@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "dark",
+    "role": "오늘의 게시판 헤더",
+    "byteSize": {
+      "1x": 23966,
+      "2x": 78300
+    },
+    "sha256": {
+      "1x": "883b2556ea39fe784d5d867734fb5287f223e7463409db163279bc5cf69be6a3",
+      "2x": "0949d0c7a3ad4b65dcb2e1fe01e88bdcceee61b26d4311d3c2617ca8fcdc1c3d"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/lab-light",
+    "src1x": "art/v1/shared/lab-light@1x.webp",
+    "src2x": "art/v1/shared/lab-light@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "light",
+    "role": "실험실 목록 헤더",
+    "byteSize": {
+      "1x": 29112,
+      "2x": 93944
+    },
+    "sha256": {
+      "1x": "a272d43f8b2964027cfcd548b2fed08eccac743487fbd508224a7a29f66e22ea",
+      "2x": "5977d24e05d5b0663d79d06d42c0d5dae95582f02c1a825dfefdd4b2796cb85d"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/lab-dark",
+    "src1x": "art/v1/shared/lab-dark@1x.webp",
+    "src2x": "art/v1/shared/lab-dark@2x.webp",
+    "width": 560,
+    "height": 280,
+    "theme": "dark",
+    "role": "실험실 목록 헤더",
+    "byteSize": {
+      "1x": 25720,
+      "2x": 88164
+    },
+    "sha256": {
+      "1x": "6731d773e84458780d7d9af9368dfad7bc2cf43240cadf3f09de3ef70d5f9a6a",
+      "2x": "9768afe3b9766c06a6abc8a28bc4e83c2249224cb75faecddfe3275276bbb6d1"
+    },
+    "fallback": "theme panel color",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train/scene-light",
+    "src1x": "art/v1/worlds/train/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/train/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "들꽃 기차 마을 스토리·커버 원본",
+    "byteSize": {
+      "1x": 35374,
+      "2x": 125330
+    },
+    "sha256": {
+      "1x": "3e155408af3ddff2c51cf63587b6a4b698f5c4026672e7964c1910fc3d55b4e8",
+      "2x": "5e280b76cfcedde838d1ff98e128cf35c9654a812829ddfb6d93a2f6c5754156"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train/scene-dark",
+    "src1x": "art/v1/worlds/train/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/train/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "들꽃 기차 마을 스토리·커버 원본",
+    "byteSize": {
+      "1x": 29444,
+      "2x": 105162
+    },
+    "sha256": {
+      "1x": "0e2f281c70875618466fa7f025139393319f4894311ce33d89bd6fb26ede726e",
+      "2x": "afcba880e8bfc0e1541b8f8b6b45646a9f5f2dbaa8942d5a9b516d25fb551105"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train/host",
+    "src1x": "art/v1/worlds/train/host@1x.webp",
+    "src2x": "art/v1/worlds/train/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "들꽃 기차 마을 화자",
+    "byteSize": {
+      "1x": 17458,
+      "2x": 44616
+    },
+    "sha256": {
+      "1x": "cefb3e810a54902bfe767584e3443923247892d392c16bd102d9ea5a0c9a36ba",
+      "2x": "b4261c23d1e5d391bd5ea7694ff494c2ae88fbe4ecf961c3b31e9c782df3d9e6"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train/gift",
+    "src1x": "art/v1/worlds/train/gift@1x.webp",
+    "src2x": "art/v1/worlds/train/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "들꽃 기차 마을 완료·작별 보상",
+    "byteSize": {
+      "1x": 16538,
+      "2x": 43156
+    },
+    "sha256": {
+      "1x": "b2829bf83d3ae442d4fa6ca63be46c3e5a076929b226813febc5bff560f53240",
+      "2x": "7b18d7b568dd993ffeedfd74b14846a0ee358d13d3aa6f4274639ab82392a5c3"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train2/scene-light",
+    "src1x": "art/v1/worlds/train2/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/train2/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "들꽃 장치 노선 스토리·커버 원본",
+    "byteSize": {
+      "1x": 39756,
+      "2x": 126172
+    },
+    "sha256": {
+      "1x": "263b3d6418b42fc3f4cce1642a49eedfb599d15a44d4d4191020d9de20680615",
+      "2x": "615574ba96e50a1d80abb58eb9d1d1cd44414025499389cd88865cc7fc8da969"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train2/scene-dark",
+    "src1x": "art/v1/worlds/train2/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/train2/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "들꽃 장치 노선 스토리·커버 원본",
+    "byteSize": {
+      "1x": 33170,
+      "2x": 111840
+    },
+    "sha256": {
+      "1x": "0652ea3473b1ba0a3a600fce8fbb2d1632a35fa9fb24dada8ca787ea9ead1b0f",
+      "2x": "be667dc11d0fd366bd06fb54cb6dfe9239ac1799297b773c95c406b2e0d7a377"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train2/host",
+    "src1x": "art/v1/worlds/train2/host@1x.webp",
+    "src2x": "art/v1/worlds/train2/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "들꽃 장치 노선 화자",
+    "byteSize": {
+      "1x": 16306,
+      "2x": 40408
+    },
+    "sha256": {
+      "1x": "ee33320542632157f5d73b3b7901f5b3bc44f61cd6bf079c3f56004e729c9aed",
+      "2x": "128c6f15515e6b89d36326c8d104da17f3ed4223153c8bfd3d42615e1416cdf8"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train2/gift",
+    "src1x": "art/v1/worlds/train2/gift@1x.webp",
+    "src2x": "art/v1/worlds/train2/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "들꽃 장치 노선 완료·작별 보상",
+    "byteSize": {
+      "1x": 10120,
+      "2x": 23864
+    },
+    "sha256": {
+      "1x": "3c87575bb2206f3c2fbd8ba400fd84b6c665e46e15c72dabbfc8b493f7b9dec2",
+      "2x": "c3dfe449e4a07798bc4d2f09fd3c7b523dc03c4e95d2b5418029bef59eb9af1d"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/ice/scene-light",
+    "src1x": "art/v1/worlds/ice/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/ice/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "펭귄 얼음 나라 스토리·커버 원본",
+    "byteSize": {
+      "1x": 22200,
+      "2x": 73206
+    },
+    "sha256": {
+      "1x": "2954786916361af1429780422b35a5944741759c4f430280829881f4c7c42b5e",
+      "2x": "b8806775bed3c9742ffb7da062094a307a5938b84b5fa28b4486ccc1e5404687"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/ice/scene-dark",
+    "src1x": "art/v1/worlds/ice/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/ice/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "펭귄 얼음 나라 스토리·커버 원본",
+    "byteSize": {
+      "1x": 22198,
+      "2x": 70336
+    },
+    "sha256": {
+      "1x": "fa3406084cd4be2c9e2de5b295b179968d9f5d5de37217c7df9ce9fa9a75fdc4",
+      "2x": "2200d80dc0c227091af28bba33094158e38ebfd43aad0dc8842971343ec6a672"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/ice/host",
+    "src1x": "art/v1/worlds/ice/host@1x.webp",
+    "src2x": "art/v1/worlds/ice/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "펭귄 얼음 나라 화자",
+    "byteSize": {
+      "1x": 17278,
+      "2x": 45976
+    },
+    "sha256": {
+      "1x": "e61f32574753427ff1a091a4f30256042d57d8ab6583d947e270c83fbf121347",
+      "2x": "939cc682e12c36449a98becc21abb56cd06cfc64fd9542db931a6b676979f5e0"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/ice/gift",
+    "src1x": "art/v1/worlds/ice/gift@1x.webp",
+    "src2x": "art/v1/worlds/ice/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "펭귄 얼음 나라 완료·작별 보상",
+    "byteSize": {
+      "1x": 12130,
+      "2x": 32260
+    },
+    "sha256": {
+      "1x": "7a91de7088395588c147d65eeb73aeb0dcd105046cb245e0fbf68347b62dea47",
+      "2x": "dfa53bad0df05f57e962a4309249506eb7968079bfc72498175fa701bb32ea7b"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/bee/scene-light",
+    "src1x": "art/v1/worlds/bee/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/bee/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "꿀벌의 한붓 꽃길 스토리·커버 원본",
+    "byteSize": {
+      "1x": 52410,
+      "2x": 183866
+    },
+    "sha256": {
+      "1x": "4e4f40769177561d6aa2ba634727f1ad7471e3dcb1f746d7ff458dcd3a7772a4",
+      "2x": "ddc3415e94864f20985c607f1498dfe0a51295815e167ab5c1adfecb7f70551d"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/bee/scene-dark",
+    "src1x": "art/v1/worlds/bee/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/bee/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "꿀벌의 한붓 꽃길 스토리·커버 원본",
+    "byteSize": {
+      "1x": 42990,
+      "2x": 141606
+    },
+    "sha256": {
+      "1x": "8f63688db47957de6033bd0c5aacb0ba7866401845b9aaa54810ba55fbbe5006",
+      "2x": "7775459aa21a869b33c70572965190288c067a9206c8da31aec60e2fab6774fd"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/bee/host",
+    "src1x": "art/v1/worlds/bee/host@1x.webp",
+    "src2x": "art/v1/worlds/bee/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "꿀벌의 한붓 꽃길 화자",
+    "byteSize": {
+      "1x": 17176,
+      "2x": 43096
+    },
+    "sha256": {
+      "1x": "b7444143a632f0af081cc6933fdcb86885ddaf779d205498b51baefb281ad1ae",
+      "2x": "14221cdba5ef2e6873494c2c37a7c9b3aebdce85bfff5d836f9e5bf09483e0d3"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/bee/gift",
+    "src1x": "art/v1/worlds/bee/gift@1x.webp",
+    "src2x": "art/v1/worlds/bee/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "꿀벌의 한붓 꽃길 완료·작별 보상",
+    "byteSize": {
+      "1x": 12280,
+      "2x": 29998
+    },
+    "sha256": {
+      "1x": "0985175d249bffe6c010635d32ada5ce92c2e930faf4151644d63cb797070c06",
+      "2x": "48a2130147cf04fa6629f05acdec0463035358bd1c3fb4ba3acede97e74059eb"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/flow/scene-light",
+    "src1x": "art/v1/worlds/flow/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/flow/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "색깔 길 잇기 스토리·커버 원본",
+    "byteSize": {
+      "1x": 50926,
+      "2x": 172292
+    },
+    "sha256": {
+      "1x": "477fcdb299b2ee6af337709c4eddf2198400c719c20a79013255c8ea688275e7",
+      "2x": "d3ab9c9f0928b994dac71c1112e68ccaf9359909f665ec75982de690718593f1"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/flow/scene-dark",
+    "src1x": "art/v1/worlds/flow/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/flow/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "색깔 길 잇기 스토리·커버 원본",
+    "byteSize": {
+      "1x": 41940,
+      "2x": 141158
+    },
+    "sha256": {
+      "1x": "9ca622616203f0a51a357512979a17c6a89e995ea161b0540840f977d21e348b",
+      "2x": "52b6cb9bb37dd8dbf16820edeb2c2c992a54efbfb2c8c1e9020c68d1c958a122"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/flow/host",
+    "src1x": "art/v1/worlds/flow/host@1x.webp",
+    "src2x": "art/v1/worlds/flow/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "색깔 길 잇기 화자",
+    "byteSize": {
+      "1x": 20636,
+      "2x": 51278
+    },
+    "sha256": {
+      "1x": "10b785c2768b4332866e074af8afb0aa6b7767bf8ff29b7aa153a9b2efae3415",
+      "2x": "dbf7bed4cfa41b20ab8c03e448902faf2401d27196178ce37aad6c560d090c65"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/flow/gift",
+    "src1x": "art/v1/worlds/flow/gift@1x.webp",
+    "src2x": "art/v1/worlds/flow/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "색깔 길 잇기 완료·작별 보상",
+    "byteSize": {
+      "1x": 15894,
+      "2x": 40918
+    },
+    "sha256": {
+      "1x": "e3f5489599a15e0d20558072f92c6c3f26013c38440fac92939e8cac4d8d8d2a",
+      "2x": "838fc5d996f37fa965f785c5252355d7563a69b381021f7dedeba414c4640e16"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/memory/scene-light",
+    "src1x": "art/v1/worlds/memory/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/memory/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "미지의 세계 스토리·커버 원본",
+    "byteSize": {
+      "1x": 51740,
+      "2x": 174090
+    },
+    "sha256": {
+      "1x": "f7b1c61c29d4471d63c6921ec048db5613635669cade31d3c2fc6017938b865f",
+      "2x": "2bbc4eb42075c1875c666e9a925249c9670da6ee0eb5c763139030c2e36210b5"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/memory/scene-dark",
+    "src1x": "art/v1/worlds/memory/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/memory/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "미지의 세계 스토리·커버 원본",
+    "byteSize": {
+      "1x": 38798,
+      "2x": 131356
+    },
+    "sha256": {
+      "1x": "d473c9b5a71c3812e655c9b53df4fdfdfd1cd3e3df0c4ab0a19bc4a245675c1e",
+      "2x": "cfbd7977dffe1de75377d258b4432d57080f1b25a48e0bbfbee55ef1e9a43fc0"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/memory/host",
+    "src1x": "art/v1/worlds/memory/host@1x.webp",
+    "src2x": "art/v1/worlds/memory/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "미지의 세계 화자",
+    "byteSize": {
+      "1x": 15646,
+      "2x": 37048
+    },
+    "sha256": {
+      "1x": "75c7d981578152fcff37c15a1426980009e5a24724931140ec382e7fa4b54e63",
+      "2x": "be5c5965fa8eec774e1e7559146cf90548a75d9c8ac8944562c8641d38ef3f00"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/memory/gift",
+    "src1x": "art/v1/worlds/memory/gift@1x.webp",
+    "src2x": "art/v1/worlds/memory/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "미지의 세계 완료·작별 보상",
+    "byteSize": {
+      "1x": 15156,
+      "2x": 38942
+    },
+    "sha256": {
+      "1x": "588c671ef5cdbf0e52ade08914a276f46f43e65da51f2700638771449ccfa7de",
+      "2x": "d9b1ff52aa6c606b8d0a187c8a95d09919a67490fa7c09a46bbe7566dadaedd4"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/twins/scene-light",
+    "src1x": "art/v1/worlds/twins/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/twins/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "거울 토끼의 숲 스토리·커버 원본",
+    "byteSize": {
+      "1x": 48406,
+      "2x": 162808
+    },
+    "sha256": {
+      "1x": "f7e4aec4b1b029c535f6da4a8f0d3ed4ac90a2cd598cb99e682494c2bdb728b3",
+      "2x": "c73284da1f21c313a76421236e96f64170a1f39f21e375aebc12fc5e26f3c785"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/twins/scene-dark",
+    "src1x": "art/v1/worlds/twins/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/twins/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "거울 토끼의 숲 스토리·커버 원본",
+    "byteSize": {
+      "1x": 36598,
+      "2x": 132334
+    },
+    "sha256": {
+      "1x": "331f57a8566fb1f10bd7a779ec51311ef51c6abfd4ee19c94f3daebeb16fe428",
+      "2x": "5619839d4a6b86d55957b7e969b08a985486361f47762697704387900edb627f"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/twins/host",
+    "src1x": "art/v1/worlds/twins/host@1x.webp",
+    "src2x": "art/v1/worlds/twins/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "거울 토끼의 숲 화자",
+    "byteSize": {
+      "1x": 21398,
+      "2x": 50026
+    },
+    "sha256": {
+      "1x": "c8250bef0652ffa7a108c9a07aa185d8ebdf5c9d21ec755b535365e5c8fd66f3",
+      "2x": "8e47becdf59cb6034d2e9254cbd9189b0aa3a9281ee0998dbf189802c99d96d8"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/twins/gift",
+    "src1x": "art/v1/worlds/twins/gift@1x.webp",
+    "src2x": "art/v1/worlds/twins/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "거울 토끼의 숲 완료·작별 보상",
+    "byteSize": {
+      "1x": 14590,
+      "2x": 36804
+    },
+    "sha256": {
+      "1x": "f04303a418aec89006d16d23f8d9ca2d1a2cab3479ba41fbde1be306f6b26646",
+      "2x": "77f4e3a3d7057612bdf8833126863db4d0b8f819c4eeec6bbfb160fcea9da9f8"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/depot/scene-light",
+    "src1x": "art/v1/worlds/depot/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/depot/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "기차 차고지 스토리·커버 원본",
+    "byteSize": {
+      "1x": 49780,
+      "2x": 157566
+    },
+    "sha256": {
+      "1x": "99d08fdc4ea016d273e8d4c6a13212d197281c85e4dc51a7eb68538671ba485b",
+      "2x": "d065787f30ced570267145a7c88e5384de9bdbe22a19c072b56211de1580abf7"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/depot/scene-dark",
+    "src1x": "art/v1/worlds/depot/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/depot/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "기차 차고지 스토리·커버 원본",
+    "byteSize": {
+      "1x": 35430,
+      "2x": 118874
+    },
+    "sha256": {
+      "1x": "bf1938553254c61d72250b3ec0144b76962f03eb54de05a4bfda2397c9df0615",
+      "2x": "438452e90459997eccd809ef33f218e5969ef6761460ebefcfdacfae16841b64"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/depot/host",
+    "src1x": "art/v1/worlds/depot/host@1x.webp",
+    "src2x": "art/v1/worlds/depot/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "기차 차고지 화자",
+    "byteSize": {
+      "1x": 17552,
+      "2x": 44622
+    },
+    "sha256": {
+      "1x": "2cb3c01817b7c22b1ddc2501d66032108e17be05d4a1f728b6d008d951046e8f",
+      "2x": "66f9dcffc828899e4b9c0da2e92359639d601d3e16e032b7e9ef6df65496dec8"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/depot/gift",
+    "src1x": "art/v1/worlds/depot/gift@1x.webp",
+    "src2x": "art/v1/worlds/depot/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "기차 차고지 완료·작별 보상",
+    "byteSize": {
+      "1x": 15492,
+      "2x": 40106
+    },
+    "sha256": {
+      "1x": "75b31b5c865ea28e7ae56daafc26352486cc7706c291f66b6b094e511629842b",
+      "2x": "8d6abf8f091f0aaf9481e7f78bff25b628036fe081fa2efafd5d56c8e25da945"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/space/scene-light",
+    "src1x": "art/v1/worlds/space/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/space/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "우주 정거장 스토리·커버 원본",
+    "byteSize": {
+      "1x": 52612,
+      "2x": 170946
+    },
+    "sha256": {
+      "1x": "5474c11df33bd07e10a6a6e79886345517b087203e220c1116b71d41e23116a4",
+      "2x": "6b01ed3dd2729d81f3c8344db1ad5d6a7131f0190edab5697728dbc60026def3"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/space/scene-dark",
+    "src1x": "art/v1/worlds/space/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/space/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "우주 정거장 스토리·커버 원본",
+    "byteSize": {
+      "1x": 45080,
+      "2x": 132636
+    },
+    "sha256": {
+      "1x": "c744af55e84ae98bbbe21275921adea7cf9c74642be8da458670544f5be1a7b2",
+      "2x": "9447a1445fb8989efd3665a26b9feab7db5fef6b888e768fbdbd4b73687a02cd"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/space/host",
+    "src1x": "art/v1/worlds/space/host@1x.webp",
+    "src2x": "art/v1/worlds/space/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "우주 정거장 화자",
+    "byteSize": {
+      "1x": 18634,
+      "2x": 45690
+    },
+    "sha256": {
+      "1x": "edb74cba86adab96bcc988a2bb2b5042308488e5cf99b69d314bc4df075530dc",
+      "2x": "97cfaf6e6a365dc922a26d0c336d94f92d3010e1f245d40b6f9b9719b66d4897"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/space/gift",
+    "src1x": "art/v1/worlds/space/gift@1x.webp",
+    "src2x": "art/v1/worlds/space/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "우주 정거장 완료·작별 보상",
+    "byteSize": {
+      "1x": 11388,
+      "2x": 28878
+    },
+    "sha256": {
+      "1x": "6fadee3303c909062d6e432f0145b8163d02edeee5af028de7beee3cb826fc1b",
+      "2x": "e6c3ea3295be0965be4a3155e235e23671397297c464584ef25dc618c8ea94d6"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/machine/scene-light",
+    "src1x": "art/v1/worlds/machine/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/machine/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "로봇 공장 스토리·커버 원본",
+    "byteSize": {
+      "1x": 49836,
+      "2x": 167462
+    },
+    "sha256": {
+      "1x": "a91832c2f9dfd8b4ad2bd79c9a6aee0b9f1e33edb77f09a9303c4ce99b3b9fe4",
+      "2x": "92adf4c3e2434556d4cb307624c1ee1574c7772050389e214398a47ed1a2c3bc"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/machine/scene-dark",
+    "src1x": "art/v1/worlds/machine/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/machine/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "로봇 공장 스토리·커버 원본",
+    "byteSize": {
+      "1x": 34876,
+      "2x": 108776
+    },
+    "sha256": {
+      "1x": "b2d56d2a28e603e82101d29fb06d27b2fe56778e7cfd888faddefcd57bdb8709",
+      "2x": "5d25a67ce2d6d9610f0d33059ba82ad718a574d1da636a49f4dcf6de00eeab7e"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/machine/host",
+    "src1x": "art/v1/worlds/machine/host@1x.webp",
+    "src2x": "art/v1/worlds/machine/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "로봇 공장 화자",
+    "byteSize": {
+      "1x": 20728,
+      "2x": 51454
+    },
+    "sha256": {
+      "1x": "e5097d3e2baa501ae240a30e0a7546116e371fd2fe2c31c31b395684810d0714",
+      "2x": "dc69159a594511ff53e945d7dd297b2fa73ad61879dbf7718098a7fe56f5d857"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/machine/gift",
+    "src1x": "art/v1/worlds/machine/gift@1x.webp",
+    "src2x": "art/v1/worlds/machine/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "로봇 공장 완료·작별 보상",
+    "byteSize": {
+      "1x": 11328,
+      "2x": 28020
+    },
+    "sha256": {
+      "1x": "cabee91b3ff559f4567eb3b7199de9de442ebd927e7149786d59983c01f283e0",
+      "2x": "6211cd754f27d63e375159f288dec51483e015bf5169b546828faad60cd9e12c"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/clock/scene-light",
+    "src1x": "art/v1/worlds/clock/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/clock/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "시계탑 스토리·커버 원본",
+    "byteSize": {
+      "1x": 42204,
+      "2x": 137896
+    },
+    "sha256": {
+      "1x": "dc1e865392318ace5ef7b17f3617d78d4cc48988f1cb54164f0c9865a2d7eccc",
+      "2x": "3616688042b8e361b74e6eafc5963d45c1f26aff52b37d87fdd8386c00e6477f"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/clock/scene-dark",
+    "src1x": "art/v1/worlds/clock/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/clock/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "시계탑 스토리·커버 원본",
+    "byteSize": {
+      "1x": 33124,
+      "2x": 101952
+    },
+    "sha256": {
+      "1x": "2b1aab59b61b5cec1e6562f5a6089e48746bc99a777a6c36bf29b40f3391617e",
+      "2x": "68697f29e577f8d02f6e099a43028ac57c5de2c0769e8e077cf24310b6022c21"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/clock/host",
+    "src1x": "art/v1/worlds/clock/host@1x.webp",
+    "src2x": "art/v1/worlds/clock/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "시계탑 화자",
+    "byteSize": {
+      "1x": 17048,
+      "2x": 42282
+    },
+    "sha256": {
+      "1x": "7b7e31ea8d365d3e8cf9ec04c98089eabcf9d62cd155ef35463489ca33893f47",
+      "2x": "35a851c1d2d01fad5bad553192eaa1a1d3d7b9044dd806129395dd6ecb398ca3"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/clock/gift",
+    "src1x": "art/v1/worlds/clock/gift@1x.webp",
+    "src2x": "art/v1/worlds/clock/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "시계탑 완료·작별 보상",
+    "byteSize": {
+      "1x": 13694,
+      "2x": 34532
+    },
+    "sha256": {
+      "1x": "a0a5ee1e2211dd3a2d91eb5415c09848b611ec55855025646401a40e43abb2cc",
+      "2x": "3a65338e1d6dd69a5370e9f596176b7ef7128cc629e1f532ab0a0dd5d95fe982"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/volcano/scene-light",
+    "src1x": "art/v1/worlds/volcano/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/volcano/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "화산 섬 스토리·커버 원본",
+    "byteSize": {
+      "1x": 46008,
+      "2x": 156952
+    },
+    "sha256": {
+      "1x": "30a3a3fc3cf68abe63674af1e0a47435f2b5f4d5a3ddddca0e5b2a38e989f199",
+      "2x": "087976c4d2542639de3946aa756cfca4811f8d19957b501fa44b8142e9a75db7"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/volcano/scene-dark",
+    "src1x": "art/v1/worlds/volcano/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/volcano/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "화산 섬 스토리·커버 원본",
+    "byteSize": {
+      "1x": 33296,
+      "2x": 113112
+    },
+    "sha256": {
+      "1x": "c8564e388a0f641115f88b69d22a112d0d6f3939aa13856a413b63a6265a0077",
+      "2x": "497d261c525bdc77573f03b384a80192ad6b1cd4b9d2079cdc375867a08a8a5c"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/volcano/host",
+    "src1x": "art/v1/worlds/volcano/host@1x.webp",
+    "src2x": "art/v1/worlds/volcano/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "화산 섬 화자",
+    "byteSize": {
+      "1x": 17346,
+      "2x": 45438
+    },
+    "sha256": {
+      "1x": "91ee15cc90254dfb45d2617470b5caa4bc931656cd101a93fc9ba5134cf39da5",
+      "2x": "3c038c034abe57ff00a5193af72cacfe4ce9e4f253b610ab59429a4b8c8fea4c"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/volcano/gift",
+    "src1x": "art/v1/worlds/volcano/gift@1x.webp",
+    "src2x": "art/v1/worlds/volcano/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "화산 섬 완료·작별 보상",
+    "byteSize": {
+      "1x": 19526,
+      "2x": 52162
+    },
+    "sha256": {
+      "1x": "5e85028c845fb37352d230a276ba800af9faa87743b8960e3087fafaf9cd114a",
+      "2x": "c6a58a087f080871c95464ca2d6465679f8f33c16f3807e0687ef473f6e5dbc6"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/pieces/scene-light",
+    "src1x": "art/v1/worlds/pieces/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/pieces/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "조각 맞추기 스토리·커버 원본",
+    "byteSize": {
+      "1x": 39028,
+      "2x": 136952
+    },
+    "sha256": {
+      "1x": "4c0881f10133c3e61dc45f25fbe172bd8f151089da3b7a080932f48e497339bb",
+      "2x": "5710344200f2df23edbb4b9e2096d18a2ce8d983f1e0b609ebbd3516e5ec772a"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/pieces/scene-dark",
+    "src1x": "art/v1/worlds/pieces/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/pieces/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "조각 맞추기 스토리·커버 원본",
+    "byteSize": {
+      "1x": 31474,
+      "2x": 113982
+    },
+    "sha256": {
+      "1x": "adbac58315facd14cfc8e0080751411e40d274b7adeac86a6252fee1f01289c8",
+      "2x": "3aee8e4938cac7b23aae64bf666fdf34332d534f8663d2892b59d8c24cf7fe53"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/pieces/host",
+    "src1x": "art/v1/worlds/pieces/host@1x.webp",
+    "src2x": "art/v1/worlds/pieces/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "조각 맞추기 화자",
+    "byteSize": {
+      "1x": 20322,
+      "2x": 50428
+    },
+    "sha256": {
+      "1x": "8328af9a62f88f1462119f2cda8886274e49089b75b6377dbd0d27368000be4f",
+      "2x": "2e98cfd7d2c3d2a81896cc85f228ee310464c7b9e5a7f5b23d66839cda27f407"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/pieces/gift",
+    "src1x": "art/v1/worlds/pieces/gift@1x.webp",
+    "src2x": "art/v1/worlds/pieces/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "조각 맞추기 완료·작별 보상",
+    "byteSize": {
+      "1x": 15056,
+      "2x": 39502
+    },
+    "sha256": {
+      "1x": "0ee8aafcba1add6ae636aa0f1d2a65978224f1312bdca84f80262c29902e748f",
+      "2x": "1d6287adb65edae34ad8185f30e42750cabb6f5534371f91fc6f60c063fb2938"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/coral/scene-light",
+    "src1x": "art/v1/worlds/coral/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/coral/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "무지개 산호초 스토리·커버 원본",
+    "byteSize": {
+      "1x": 50150,
+      "2x": 171158
+    },
+    "sha256": {
+      "1x": "d84414d9b3638d3d11a31bdd168ee9890d6781a416b41875a310a9f64bd7a7b7",
+      "2x": "31766a1a9a3824f4db0d9444e38d6c835e4625525f2d58167a2dc51b62661b1c"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/coral/scene-dark",
+    "src1x": "art/v1/worlds/coral/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/coral/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "무지개 산호초 스토리·커버 원본",
+    "byteSize": {
+      "1x": 43602,
+      "2x": 135970
+    },
+    "sha256": {
+      "1x": "1c031692d2f57a63c53b277c12b2097efb932d16314a087a3e231f60c1ba7a97",
+      "2x": "8a7cde61e3241f7d6dae263149d76d7eea225b4a6ce07b6fa7ff6e857c7efd0a"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/coral/host",
+    "src1x": "art/v1/worlds/coral/host@1x.webp",
+    "src2x": "art/v1/worlds/coral/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "무지개 산호초 화자",
+    "byteSize": {
+      "1x": 21842,
+      "2x": 57476
+    },
+    "sha256": {
+      "1x": "a3e5caf58628fef085b2ffabf4a514d71c7f23cc0b5708e0f584b03ec6b3a0e8",
+      "2x": "0197d1974fd9326cdd687fc50883da15c195143f0e381132f7e1e23627e74169"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/coral/gift",
+    "src1x": "art/v1/worlds/coral/gift@1x.webp",
+    "src2x": "art/v1/worlds/coral/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "무지개 산호초 완료·작별 보상",
+    "byteSize": {
+      "1x": 12288,
+      "2x": 30272
+    },
+    "sha256": {
+      "1x": "880859f11065a48958a7f2241922e1749f84a45a7558297302e3f5b398628bff",
+      "2x": "66bc622f1ee42d337e1a3976590c29ffc55d3b69d4ebba0db824997d61d8cd0f"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/balance/scene-light",
+    "src1x": "art/v1/worlds/balance/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/balance/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "별사탕 저울 스토리·커버 원본",
+    "byteSize": {
+      "1x": 44766,
+      "2x": 139054
+    },
+    "sha256": {
+      "1x": "956250e2b346dbe4a181065cedd02859a193f41870abebfecc52637088367c33",
+      "2x": "001743d10e98c762925962894c7ee3b29871e9dfcd0e5cda4af5991d2f335c3f"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/balance/scene-dark",
+    "src1x": "art/v1/worlds/balance/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/balance/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "별사탕 저울 스토리·커버 원본",
+    "byteSize": {
+      "1x": 37850,
+      "2x": 122042
+    },
+    "sha256": {
+      "1x": "1d2ed53c693b62db0e553930a7786ce4d5bf61c7b380a4e63afe254ba86cae0c",
+      "2x": "22de23a549fb7677e17f8f8e8ccff839a90960039b8719c9322ca17591ada8a5"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/balance/host",
+    "src1x": "art/v1/worlds/balance/host@1x.webp",
+    "src2x": "art/v1/worlds/balance/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "별사탕 저울 화자",
+    "byteSize": {
+      "1x": 18336,
+      "2x": 47096
+    },
+    "sha256": {
+      "1x": "c4daed9867226f45b30739df19d058f691729c824fe12b3b54903876e5d917ca",
+      "2x": "e393546780a06c02c39070b428ca332932a0c26f3e6ca76cbabdec4160103d75"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/balance/gift",
+    "src1x": "art/v1/worlds/balance/gift@1x.webp",
+    "src2x": "art/v1/worlds/balance/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "별사탕 저울 완료·작별 보상",
+    "byteSize": {
+      "1x": 11832,
+      "2x": 29486
+    },
+    "sha256": {
+      "1x": "b1178503f0f24bd7187f36e5ac426fa754d446cde5f9f83e5af87abd512fcfc0",
+      "2x": "35688a755bab8b4e09474134d39c185ea625e14d618d90a938353501735a232b"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/cloud/scene-light",
+    "src1x": "art/v1/worlds/cloud/scene-light@1x.webp",
+    "src2x": "art/v1/worlds/cloud/scene-light@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "light",
+    "role": "구름 자수 공방 스토리·커버 원본",
+    "byteSize": {
+      "1x": 38938,
+      "2x": 117710
+    },
+    "sha256": {
+      "1x": "c0326684adf77a19d8c72bfe4774380d97e1426fc16cc087cce63b294170b411",
+      "2x": "6049a807c5405d43ed0cf77be3eed6ac565376a8b90f8d6a370b9f590117c541"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/cloud/scene-dark",
+    "src1x": "art/v1/worlds/cloud/scene-dark@1x.webp",
+    "src2x": "art/v1/worlds/cloud/scene-dark@2x.webp",
+    "width": 560,
+    "height": 300,
+    "theme": "dark",
+    "role": "구름 자수 공방 스토리·커버 원본",
+    "byteSize": {
+      "1x": 38544,
+      "2x": 114506
+    },
+    "sha256": {
+      "1x": "2fa5fa6885dff8cbb5a42408442807d8fa8f68eaaae697fed9e81bc6d8973fcb",
+      "2x": "def309d89109226778ff802c2d4e3b4b83e895b56b0f8ce4bddce84e72534ed5"
+    },
+    "fallback": "existing SVG story scenery",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/cloud/host",
+    "src1x": "art/v1/worlds/cloud/host@1x.webp",
+    "src2x": "art/v1/worlds/cloud/host@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "구름 자수 공방 화자",
+    "byteSize": {
+      "1x": 18482,
+      "2x": 45718
+    },
+    "sha256": {
+      "1x": "ed9022d3a23533bf5df070284e1bb3a5a790949f0aeddfd528b1a4f9d0912d49",
+      "2x": "d3c572952a49327c99c2cf62a8ebb570251fe1028903f338cdd1af84fef92380"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/cloud/gift",
+    "src1x": "art/v1/worlds/cloud/gift@1x.webp",
+    "src2x": "art/v1/worlds/cloud/gift@2x.webp",
+    "width": 240,
+    "height": 200,
+    "theme": "shared",
+    "role": "구름 자수 공방 완료·작별 보상",
+    "byteSize": {
+      "1x": 15132,
+      "2x": 41912
+    },
+    "sha256": {
+      "1x": "8ce2a0aca59832bbeda076ef0e18b89c1f1a48b54b4fc701993c1e5406160f5b",
+      "2x": "35216ea11c7bbd0ca4a60f0a850df13040e8005d3725a5edaf7bd2cc5be8d590"
+    },
+    "fallback": "existing vector farewell or completion illustration",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/lights-cover",
+    "src1x": "art/v1/lab/lights-cover@1x.webp",
+    "src2x": "art/v1/lab/lights-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "반딧불 정원 끄기 목록·선택 커버",
+    "byteSize": {
+      "1x": 19666,
+      "2x": 63450
+    },
+    "sha256": {
+      "1x": "e656cbbba84a624a7795f4e8b3c9a988b8b50e9bca031fb31953e1444eb7a2b5",
+      "2x": "cea4106a8cc2f04f23ab9822b7606d6a1c171e6f43fcd4946e966a425f19951d"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/tents-cover",
+    "src1x": "art/v1/lab/tents-cover@1x.webp",
+    "src2x": "art/v1/lab/tents-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "숲속 캠핑 목록·선택 커버",
+    "byteSize": {
+      "1x": 16372,
+      "2x": 52182
+    },
+    "sha256": {
+      "1x": "4e1d170b73de124b26fbccc1dbd685aa72800a5b6863cfb7360651ba9e4fad32",
+      "2x": "eb46d1025e25ca2e7d13279e745f1cfa8a232938b8930fc282bc9a0f71ad6d79"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/animalsudoku-cover",
+    "src1x": "art/v1/lab/animalsudoku-cover@1x.webp",
+    "src2x": "art/v1/lab/animalsudoku-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "동물 친구 스도쿠 목록·선택 커버",
+    "byteSize": {
+      "1x": 16322,
+      "2x": 50080
+    },
+    "sha256": {
+      "1x": "d1f2933c59c4f1318dcf410a52f8e8e597876c0f807fff6b2fc4792cb5895d79",
+      "2x": "d78b55e963727632767bbe0b404dfc846e7b24765ef60d0772df8ae6356c9f57"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/bridges-cover",
+    "src1x": "art/v1/lab/bridges-cover@1x.webp",
+    "src2x": "art/v1/lab/bridges-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "섬 다리 놓기 목록·선택 커버",
+    "byteSize": {
+      "1x": 17122,
+      "2x": 53890
+    },
+    "sha256": {
+      "1x": "593c13f428e5508f2be1cf6e0867cf677fee4e70140666b362a255656901861e",
+      "2x": "67b878e3ec744e2cf4f013c8d5deea02b4064eec8dec7c6486a114e8f07291fe"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/parking-cover",
+    "src1x": "art/v1/lab/parking-cover@1x.webp",
+    "src2x": "art/v1/lab/parking-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "꼬마 주차장 목록·선택 커버",
+    "byteSize": {
+      "1x": 14094,
+      "2x": 39882
+    },
+    "sha256": {
+      "1x": "8677d6546a65b660daeac3a2ac7b636609435fc575f11d56eb834498e673df3b",
+      "2x": "86cdc76156e41127785500faa977c35fe7e382e5da6d39e969ece79217c38b49"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/treasure-cover",
+    "src1x": "art/v1/lab/treasure-cover@1x.webp",
+    "src2x": "art/v1/lab/treasure-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "보물섬 탐험 목록·선택 커버",
+    "byteSize": {
+      "1x": 18050,
+      "2x": 55956
+    },
+    "sha256": {
+      "1x": "a80b3a14b75d474216dde1a7e0dfd52728acc27788c82c24330cc6fc8273fefc",
+      "2x": "fdcc650be601916e54de5b077326ce807c708bc68394ea9c2c64ce6516464d79"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/paint-cover",
+    "src1x": "art/v1/lab/paint-cover@1x.webp",
+    "src2x": "art/v1/lab/paint-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "물감 병 정리 목록·선택 커버",
+    "byteSize": {
+      "1x": 9612,
+      "2x": 31174
+    },
+    "sha256": {
+      "1x": "08f7619007d7ff2192f03bc0a24bc95b93663986ea8b8a080732725789277dc0",
+      "2x": "04f9dd601c3c9c207cf562ce09784ef5237f46c9db7b876145e041a31acc23c2"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "lab/stars-cover",
+    "src1x": "art/v1/lab/stars-cover@1x.webp",
+    "src2x": "art/v1/lab/stars-cover@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "한붓 별자리 목록·선택 커버",
+    "byteSize": {
+      "1x": 12106,
+      "2x": 43030
+    },
+    "sha256": {
+      "1x": "ab5a93844248df556dfb92670708ecfda1c201868b5c944e778428f10e9bd811",
+      "2x": "d93fc1fb7ae23799453676d670ffc30635be38f159cd347cdc76fb6911a4932a"
+    },
+    "fallback": "existing lab game icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/mist-station",
+    "src1x": "art/v1/memory/postcards/mist-station@1x.webp",
+    "src2x": "art/v1/memory/postcards/mist-station@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 안개 너머 역",
+    "byteSize": {
+      "1x": 18922,
+      "2x": 53146
+    },
+    "sha256": {
+      "1x": "670835cef6142f912141d3551c21e205ca9c2bdcd1003cfea7d672527fab3aae",
+      "2x": "77305a2a381f33ddda8c09188f5b172c1211a7f3161ac8703ab743550cb3bcc8"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/forest-gate",
+    "src1x": "art/v1/memory/postcards/forest-gate@1x.webp",
+    "src2x": "art/v1/memory/postcards/forest-gate@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 숲의 입구",
+    "byteSize": {
+      "1x": 22518,
+      "2x": 69230
+    },
+    "sha256": {
+      "1x": "5901c7d14393bc546f7c210623d10152f7db7e02cf6e4b85636b9b5580c8c10a",
+      "2x": "10f0d6be958120a8bfa7e73aa2912a7d254cadbca15de0ce7609d2299fc96741"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/sun-clearing",
+    "src1x": "art/v1/memory/postcards/sun-clearing@1x.webp",
+    "src2x": "art/v1/memory/postcards/sun-clearing@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 햇살 공터",
+    "byteSize": {
+      "1x": 20956,
+      "2x": 68088
+    },
+    "sha256": {
+      "1x": "fbf57d61add8fc2209dc45cef96bd18f2b3d7e6eeb76013f3f0e79ed9e1720f7",
+      "2x": "a42b0b8f2b8358f19f49bc450774c7c7f0e5fd489114ce417e3ba208285ff717"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/tree-house",
+    "src1x": "art/v1/memory/postcards/tree-house@1x.webp",
+    "src2x": "art/v1/memory/postcards/tree-house@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 나무 위 쉼터",
+    "byteSize": {
+      "1x": 19566,
+      "2x": 60158
+    },
+    "sha256": {
+      "1x": "ef6cc518be63338135374425c527ccde472e032fc8c21e21f95c50a93acbf4ab",
+      "2x": "9036dc80da5b75e35217d281cd5179bb160fc151727b2072d88e266e258531c8"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/waterfall",
+    "src1x": "art/v1/memory/postcards/waterfall@1x.webp",
+    "src2x": "art/v1/memory/postcards/waterfall@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 작은 폭포",
+    "byteSize": {
+      "1x": 23414,
+      "2x": 74078
+    },
+    "sha256": {
+      "1x": "f379fd2f47338bd60a6cde2165ae4d38e04ddd4dc51202401e1996d57d33c2bd",
+      "2x": "b6ec2f791b66c18ebe90308d8a539014d2f964e5335fcbe921316999466b3b98"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/picnic",
+    "src1x": "art/v1/memory/postcards/picnic@1x.webp",
+    "src2x": "art/v1/memory/postcards/picnic@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 소풍 쉼터",
+    "byteSize": {
+      "1x": 21256,
+      "2x": 67072
+    },
+    "sha256": {
+      "1x": "d0f31093293cd8917f7288d392a0f8a825232402033a86e77e8d8987bedf2957",
+      "2x": "38cf69a955a4076d6c2f7e7df09dd8a61abff4fe879b6ad01bb1bbdde8fab8a0"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/river-bridge",
+    "src1x": "art/v1/memory/postcards/river-bridge@1x.webp",
+    "src2x": "art/v1/memory/postcards/river-bridge@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 물길 다리",
+    "byteSize": {
+      "1x": 20236,
+      "2x": 62622
+    },
+    "sha256": {
+      "1x": "b3154c9312ff8fa8104f89ddbff8fa2a0ef8a681509a5b794d62b227fc7d766d",
+      "2x": "321eca5b5a234139a26bae50950e6517bd93a274a1b05e9c804b357c92523347"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/rainbow-hill",
+    "src1x": "art/v1/memory/postcards/rainbow-hill@1x.webp",
+    "src2x": "art/v1/memory/postcards/rainbow-hill@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 비 갠 언덕",
+    "byteSize": {
+      "1x": 23804,
+      "2x": 79344
+    },
+    "sha256": {
+      "1x": "b94e6c4705da7670e047b6d18e8700926c1df8f085182e36261b12320bfb0ccc",
+      "2x": "48aea8c4047c09be754cfa8ad6f5658e9faf4d150e7a0765a3da56967c77fc77"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/sunset-yard",
+    "src1x": "art/v1/memory/postcards/sunset-yard@1x.webp",
+    "src2x": "art/v1/memory/postcards/sunset-yard@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 노을 뜰",
+    "byteSize": {
+      "1x": 21392,
+      "2x": 69274
+    },
+    "sha256": {
+      "1x": "306dd11661157ebd5a417ee68c64f1db945548213b71d5d6a7f3748ef3d5d504",
+      "2x": "354e1fa24e89d11dda7334955bdcdc26a7cd00f001c76d4bb3879fe58ccbf5a3"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/postcards/sea-gate",
+    "src1x": "art/v1/memory/postcards/sea-gate@1x.webp",
+    "src2x": "art/v1/memory/postcards/sea-gate@2x.webp",
+    "width": 320,
+    "height": 200,
+    "theme": "shared",
+    "role": "기억 2장 바다로 가는 문",
+    "byteSize": {
+      "1x": 21322,
+      "2x": 70188
+    },
+    "sha256": {
+      "1x": "8d940ed1aaef41404681e2e6188a2f9dc043e4654a6efe268ffd661fae1e1346",
+      "2x": "c947a21458aca5b664b400c260500bb52e1f270ffca55be1cfe14d7ced880159"
+    },
+    "fallback": "existing SVG memory postcard",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "memory/atlas",
+    "src1x": "art/v1/memory/atlas@1x.webp",
+    "src2x": "art/v1/memory/atlas@2x.webp",
+    "width": 640,
+    "height": 1000,
+    "theme": "shared",
+    "role": "기억 3장 2×5 연속 지도",
+    "byteSize": {
+      "1x": 160886,
+      "2x": 376234
+    },
+    "sha256": {
+      "1x": "8cfccffedb7585c6c3644f9b04dcdc8c7672148cbdb03a3941d810f15e5a7509",
+      "2x": "4be489b78fbdf3e26951b8d438b09de47326e180b3a5ac8e20e514bfda47b740"
+    },
+    "fallback": "existing SVG memory atlas",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/guide-thinking",
+    "src1x": "art/v1/shared/guide-thinking@1x.webp",
+    "src2x": "art/v1/shared/guide-thinking@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "역장님 도움말 표정",
+    "byteSize": {
+      "1x": 15982,
+      "2x": 39850
+    },
+    "sha256": {
+      "1x": "6a230365f22e0169547a24b6d7b9556f3528430d582bff2ee0a91afedc5ae867",
+      "2x": "215abab4ec2a47c3bdb3ca6debb7ef28a224951b913400a18dcf5658f58f4a59"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/guide-cheering",
+    "src1x": "art/v1/shared/guide-cheering@1x.webp",
+    "src2x": "art/v1/shared/guide-cheering@2x.webp",
+    "width": 256,
+    "height": 320,
+    "theme": "shared",
+    "role": "역장님 축하 표정",
+    "byteSize": {
+      "1x": 17396,
+      "2x": 43470
+    },
+    "sha256": {
+      "1x": "2b7bdef467af32be3459a7513c7b5257a53cce288ec204e8eec3daf22a267431",
+      "2x": "014effaf159f1ceb202bac1c420b8b93ebbb46462f749dad974e295a3d33f95b"
+    },
+    "fallback": "existing story actor or speaker label",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shared/clear-vignette",
+    "src1x": "art/v1/shared/clear-vignette@1x.webp",
+    "src2x": "art/v1/shared/clear-vignette@2x.webp",
+    "width": 320,
+    "height": 240,
+    "theme": "shared",
+    "role": "일반 스테이지 완료 공통",
+    "byteSize": {
+      "1x": 21724,
+      "2x": 61644
+    },
+    "sha256": {
+      "1x": "a57d4ca308106d2bd5d8de739c2655423bb22d56df0389db6d50d6775c67501d",
+      "2x": "0a46c5e2f6b198b00e0ae3829f1dba6ecb6420c556cc6ef86292fae3dd66bb4b"
+    },
+    "fallback": "existing vector completion ceremony",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "worlds/train/cover-light",
+    "src1x": "art/v1/worlds/train/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/train/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 16474,
+      "2x": 52714
+    },
+    "sha256": {
+      "1x": "3db8bd084fadab69a5780c2c85cb1892a7f8d258541d56223f5c659dfdfa18ca",
+      "2x": "14d392fc36ebb306b8742d5b269833e6d704fa458bb506cf91088c50b09c790f"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.39,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/train/cover-dark",
+    "src1x": "art/v1/worlds/train/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/train/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 13590,
+      "2x": 44828
+    },
+    "sha256": {
+      "1x": "304b9dc050cbdf63d6cf76d32ed9c9ee7c80da0bd5ecc1694892390af49feef2",
+      "2x": "65746fb45e747e107674ef8ba52940ae36728d505166eb0921b59c85a73fa9b3"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.39,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/train2/cover-light",
+    "src1x": "art/v1/worlds/train2/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/train2/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 16974,
+      "2x": 53156
+    },
+    "sha256": {
+      "1x": "2ba1a22f4017167db04d9a9daaec2923d7999d4edaa130d6ec10c2bc1c76d894",
+      "2x": "527311dcb4858f4cac648ee25c85b06461c0015da62468d7c95cbebebf20f0bb"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.51,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/train2/cover-dark",
+    "src1x": "art/v1/worlds/train2/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/train2/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 15022,
+      "2x": 46942
+    },
+    "sha256": {
+      "1x": "d05d26165358b742c4f6e0c7271718e341c255c5860d1e8e3f6acf603588c5bc",
+      "2x": "bf15ab7624adf36685a196ce19b99397e1c66aee1420ceda628b4e0c5cc20b42"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.51,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/ice/cover-light",
+    "src1x": "art/v1/worlds/ice/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/ice/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 10502,
+      "2x": 31296
+    },
+    "sha256": {
+      "1x": "0724701dd6951c6d18206c10a2773676f13496f98777324ddd6ac473fade8779",
+      "2x": "ad9714d72ebad449d8cbdd31daebac3e9cd19601bed92ff62840ba95d6b8aea2"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.54,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/ice/cover-dark",
+    "src1x": "art/v1/worlds/ice/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/ice/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 10752,
+      "2x": 31666
+    },
+    "sha256": {
+      "1x": "5b1ae1370e1971ee16f02a7b88dc2b6963400ed7fdd2237e7f449bc47214fe13",
+      "2x": "8b8af8a084ddd351dcae7b41a2d407c91f9401eeb8dbeda6a27d57f209c2f31e"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.54,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/bee/cover-light",
+    "src1x": "art/v1/worlds/bee/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/bee/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 23000,
+      "2x": 77056
+    },
+    "sha256": {
+      "1x": "72f483e3134e87e2b7209432b08fcbb237cb7542844711eef35e9319353a1729",
+      "2x": "c750710f3ed4bd073e7c9b18cca7d8ba54522f4e760bb01734b886000ca2328b"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.56,
+      "y": 0.49
+    }
+  },
+  {
+    "id": "worlds/bee/cover-dark",
+    "src1x": "art/v1/worlds/bee/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/bee/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 19596,
+      "2x": 61798
+    },
+    "sha256": {
+      "1x": "5066177a2585c07eb612200a5249a117ed9b9c8c826b887492a294d3d4a89db8",
+      "2x": "01dbaa078c0e2c53780f256bc6a24bc5eb00d87614e0b1c9da747835a4dc21d2"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.56,
+      "y": 0.49
+    }
+  },
+  {
+    "id": "worlds/flow/cover-light",
+    "src1x": "art/v1/worlds/flow/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/flow/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 22534,
+      "2x": 74600
+    },
+    "sha256": {
+      "1x": "712ef255b281ba3613fdc862f076dbcc690b75d0f85084a1957dacc981c5cb94",
+      "2x": "405eaf4e34d88e3202e2a179cbc1d38acea19f80260c7b9958b8c2f9456dd150"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.51,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "worlds/flow/cover-dark",
+    "src1x": "art/v1/worlds/flow/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/flow/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 20370,
+      "2x": 62714
+    },
+    "sha256": {
+      "1x": "9ac6a6595724f35bb688fad767862de863fe0a9412a7528560dca11c4849cb63",
+      "2x": "98b13fb300377da190be5512cbfda161761e229373af70948ea14c5ac8ffcbc1"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.51,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "worlds/memory/cover-light",
+    "src1x": "art/v1/worlds/memory/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/memory/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 23282,
+      "2x": 75216
+    },
+    "sha256": {
+      "1x": "57a66cfe17d5d1d02cebdda6fd0623a7245660f82ce5a694f96e74f15a9e3e10",
+      "2x": "e6ec9d7d103e993f40d44c8a8f6d751ec7ff2888791f1d4171ba50015516b3ef"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.52,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/memory/cover-dark",
+    "src1x": "art/v1/worlds/memory/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/memory/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 18486,
+      "2x": 57438
+    },
+    "sha256": {
+      "1x": "5a4e946513683552dce61a7174b420c73ae15281ebe6d9a27e579c58ef20c92d",
+      "2x": "c9d855fc5a1ac01ed3197dfa1d4d07efb9e269740bc16716d42b9f1e688c8aa7"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.52,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/twins/cover-light",
+    "src1x": "art/v1/worlds/twins/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/twins/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 21478,
+      "2x": 73768
+    },
+    "sha256": {
+      "1x": "f4378edc059dbfec3b5dba6852691ab8d787c4b170b166761fab328ca69f6421",
+      "2x": "f43efab5f7fbc80157e7af8787fb233f053cd6e36e00d20848d2524f26309209"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.48
+    }
+  },
+  {
+    "id": "worlds/twins/cover-dark",
+    "src1x": "art/v1/worlds/twins/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/twins/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 17188,
+      "2x": 55830
+    },
+    "sha256": {
+      "1x": "1ec98b055182c8cc365cadd95e5faf9664cf3821b68222f44a5fd8af14d20aa0",
+      "2x": "05124700299a090fb54f2be6d4e09365a97e52e5f2d51437645e91c9cda94039"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.48
+    }
+  },
+  {
+    "id": "worlds/depot/cover-light",
+    "src1x": "art/v1/worlds/depot/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/depot/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 23798,
+      "2x": 76422
+    },
+    "sha256": {
+      "1x": "4c784f5fac37b5be5dcce2b12a27c644a856544dc74e4e3ce77b610a108d857c",
+      "2x": "a14a2c7b7c56f498b99fba1ef58450ab9618a7561ce8158205958f2563dce565"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/depot/cover-dark",
+    "src1x": "art/v1/worlds/depot/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/depot/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 17944,
+      "2x": 54646
+    },
+    "sha256": {
+      "1x": "378dee69748de5ff09e3e054f17cda11d7e062800e581fd641a148709a5c781b",
+      "2x": "34e1b0f5c13531b6d9bf4efe4efa72ead7a3ff6cebaa0ca99c4e7cf7e47d3f69"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/space/cover-light",
+    "src1x": "art/v1/worlds/space/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/space/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 24078,
+      "2x": 74390
+    },
+    "sha256": {
+      "1x": "ed110652bf1a7edfc3924ef78222f68a1633c9675af63d57c685cd8fb49c8037",
+      "2x": "883856bb51d18aa749e8f44fa9ffbc1157598aeddd161b25acc9b0c2aca5b483"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/space/cover-dark",
+    "src1x": "art/v1/worlds/space/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/space/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 21034,
+      "2x": 60982
+    },
+    "sha256": {
+      "1x": "e0be26fd2ec0c1367f849ed560752b647066d6c9ecea23d08752e3d7c5458493",
+      "2x": "5b10216abeca02676360cc9adfa3b75e5d7ed7cb0e4e3ead9139006f8dc510f6"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/machine/cover-light",
+    "src1x": "art/v1/worlds/machine/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/machine/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 24280,
+      "2x": 74844
+    },
+    "sha256": {
+      "1x": "43009498ba3b1e7888a02068b02207d45639197b0f6b51f1b5cf051b44510155",
+      "2x": "2a79d83c74b8364857c01238cf03a249fe9849e1095412d231a12aedb0dacc6f"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "worlds/machine/cover-dark",
+    "src1x": "art/v1/worlds/machine/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/machine/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 17658,
+      "2x": 52798
+    },
+    "sha256": {
+      "1x": "9faca5d00cbfddfe23ef33544781a350a93c06fa91ed001fd93e49390f57f298",
+      "2x": "8c933a2ea06d0d89e15f7fa9958197584e3ea2b94299344d5299e258f15b2d64"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "worlds/clock/cover-light",
+    "src1x": "art/v1/worlds/clock/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/clock/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 21454,
+      "2x": 63814
+    },
+    "sha256": {
+      "1x": "da01186b4d2ebb772181ab7330f1c07b3ace269e2853e19b15f698c7924243bd",
+      "2x": "90bca73e073c42ac8454e4440bce13c551095561aa6a6a23bb6f05eb04c17ffd"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.43
+    }
+  },
+  {
+    "id": "worlds/clock/cover-dark",
+    "src1x": "art/v1/worlds/clock/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/clock/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 17240,
+      "2x": 50136
+    },
+    "sha256": {
+      "1x": "7f28824ff91773d8a491e736fbec8261d5ab78a091edd9f80507b8d2354069ba",
+      "2x": "0386203246a8ccf309cda83c2ca4c079d84bb6e2ac6a7264573082231ff13abc"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.43
+    }
+  },
+  {
+    "id": "worlds/volcano/cover-light",
+    "src1x": "art/v1/worlds/volcano/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/volcano/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 20030,
+      "2x": 67774
+    },
+    "sha256": {
+      "1x": "74341443fd14234dd3f34a9d94162e2a054963719a29503a54984f78dfbf9e4a",
+      "2x": "f8184726c1d9962e11147145842c56cf3a0f5e44df959e0591854319ae35f240"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.49,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/volcano/cover-dark",
+    "src1x": "art/v1/worlds/volcano/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/volcano/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 15126,
+      "2x": 46408
+    },
+    "sha256": {
+      "1x": "b1c4a903ee1b3fd19dcbe08d444a82c5ffcd1866190a835c8e52a838bb378041",
+      "2x": "d07ddbbe695886d81ed509bec67063b5a0da7b3fc6add3cb235a26e14e31d9df"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.49,
+      "y": 0.44
+    }
+  },
+  {
+    "id": "worlds/pieces/cover-light",
+    "src1x": "art/v1/worlds/pieces/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/pieces/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 18696,
+      "2x": 60208
+    },
+    "sha256": {
+      "1x": "9355835272e7edc040d74f94fc1f9a737f5a989dba82f47d9956396d5676e98c",
+      "2x": "c42851c2a9bcb0081965493bdf02d54c59015b32a8d1bb725afe234dd20349df"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.47
+    }
+  },
+  {
+    "id": "worlds/pieces/cover-dark",
+    "src1x": "art/v1/worlds/pieces/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/pieces/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 16034,
+      "2x": 49684
+    },
+    "sha256": {
+      "1x": "2f59bd2eb695d0460e7b4c8bfb85c5fd48122bd3109bbc82695141be21766401",
+      "2x": "99149f0ec1489f6445cc5da157268de3c410fb6bdbc7b4bb302931aae0c6b542"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.47
+    }
+  },
+  {
+    "id": "worlds/coral/cover-light",
+    "src1x": "art/v1/worlds/coral/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/coral/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 21746,
+      "2x": 73654
+    },
+    "sha256": {
+      "1x": "f85e246a062536d5967f3f132d1ed0a6e20609f0772d4ba1c30e81463f6c83af",
+      "2x": "52ac458872b4727c0c976fa3ae415a0fedfdff143c7f545e61bd70fba41f59c5"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/coral/cover-dark",
+    "src1x": "art/v1/worlds/coral/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/coral/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 19560,
+      "2x": 62032
+    },
+    "sha256": {
+      "1x": "e5127766d391d7b3d9c73dcfcb38ac273206412a919f1946362646435157d756",
+      "2x": "a61464083d16caf08e0bff9d5f95bdbeca833d3fa127cbeb1903f3c8b3ee32ff"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/balance/cover-light",
+    "src1x": "art/v1/worlds/balance/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/balance/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 19818,
+      "2x": 63346
+    },
+    "sha256": {
+      "1x": "d37f48a35db6864888e7ee9a3ad23810575702baccad01455ea7942343862c1d",
+      "2x": "11f7e29cfe77f69b0b29c78150524ba3233948f759ee5c86f335171c35031815"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/balance/cover-dark",
+    "src1x": "art/v1/worlds/balance/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/balance/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 17964,
+      "2x": 54374
+    },
+    "sha256": {
+      "1x": "fafe6377ef90a1272ebac533c828fe9b9a30a7e62302949d5250313b0186b348",
+      "2x": "1fb098ec892f7c7d71b84c36cf4dd84c8b0f8a16f4d6bd6217b781dbfd510b85"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/cloud/cover-light",
+    "src1x": "art/v1/worlds/cloud/cover-light@1x.webp",
+    "src2x": "art/v1/worlds/cloud/cover-light@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "light",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 19660,
+      "2x": 56920
+    },
+    "sha256": {
+      "1x": "3737c409df759dc2bac0b68d6c135ce5d0be7a9cbf77ca77c1757ef2a3c95efe",
+      "2x": "1b2adb584d7a18dc7ca123e04f22347949dc0d42b12f03ebda207ad2e4381c00"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  },
+  {
+    "id": "worlds/cloud/cover-dark",
+    "src1x": "art/v1/worlds/cloud/cover-dark@1x.webp",
+    "src2x": "art/v1/worlds/cloud/cover-dark@2x.webp",
+    "width": 360,
+    "height": 180,
+    "theme": "dark",
+    "role": "월드 선택 커버",
+    "byteSize": {
+      "1x": 19776,
+      "2x": 59018
+    },
+    "sha256": {
+      "1x": "4029a77eaa9a9502c698b357fa01905f788a2d9be63b40558b32e6c71be40e38",
+      "2x": "9151ecb3432383891244db2cee46d87c42383665614ec309a3ee20bbbde2c297"
+    },
+    "fallback": "theme panel color with existing world icon",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.46
+    }
+  }
+]

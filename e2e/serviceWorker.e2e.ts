@@ -83,3 +83,68 @@ test('deployment waits for old tabs, preserves their lazy assets, then upgrades 
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });
+
+test('art is optional and recently used illustrations survive offline', async ({ page, context }) => {
+  const manifest = JSON.parse(await readFile(new URL('../public/art/v1/manifest.json', import.meta.url), 'utf8')) as {
+    src1x: string; src2x: string; byteSize: { '1x': number; '2x': number };
+  }[];
+  const files = manifest.flatMap(entry => [
+    { path: entry.src1x, size: entry.byteSize['1x'] },
+    { path: entry.src2x, size: entry.byteSize['2x'] },
+  ]);
+  const [first, second, ...remaining] = files;
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  const core = await page.evaluate(async () => {
+    const name = (await caches.keys()).find(key => key.startsWith('rail-tiles-'))!;
+    return (await (await caches.open(name)).keys()).map(request => new URL(request.url).pathname);
+  });
+  expect(core.some(path => path.includes('/assets/lab2-'))).toBe(true);
+  expect(core.some(path => path.endsWith('.woff2'))).toBe(true);
+  expect(core.some(path => path.includes('/art/'))).toBe(false);
+
+  const download = (path: string) => page.evaluate(async p => {
+    const response = await fetch('./' + p);
+    await response.arrayBuffer();
+    return response.ok;
+  }, path);
+  const stored = () => page.evaluate(async () => {
+    const name = (await caches.keys()).find(key => key.startsWith('rail-art-'))!;
+    return (await (await caches.open(name)).keys()).map(request => new URL(request.url).pathname.slice(1));
+  });
+  expect(await download(first.path)).toBe(true);
+  expect(await download(second.path)).toBe(true);
+  await expect.poll(stored).toContain(second.path);
+
+  // Fill from the same manifest the worker uses, touching the first file after each small batch.
+  // The older second file must get evicted while the first one is still used.
+  for (let i = 0; i < remaining.length; i += 8) {
+    const batch = remaining.slice(i, i + 8);
+    await page.evaluate(async paths => {
+      await Promise.all(paths.map(async path => (await fetch('./' + path)).arrayBuffer()));
+    }, batch.map(entry => entry.path));
+    await expect.poll(stored).toContain(batch.at(-1)!.path);
+    expect(await download(first.path)).toBe(true);
+  }
+  await expect.poll(stored).not.toContain(second.path);
+  expect(await stored()).toContain(first.path);
+  const sizeByPath = new Map(files.map(entry => [entry.path, entry.size]));
+  expect((await stored()).reduce((total, path) => total + (sizeByPath.get(path) ?? 0), 0)).toBeLessThanOrEqual(12 * 1024 * 1024);
+  expect(await page.evaluate(async () => {
+    const name = (await caches.keys()).find(key => key.startsWith('rail-art-'))!;
+    const index = await (await caches.open(name)).match('./.rail-art-index');
+    return index ? (await index.json()).length : 0;
+  })).toBeGreaterThan(0);
+
+  await context.setOffline(true);
+  expect(await download(first.path)).toBe(true);
+  await expect(download(second.path)).rejects.toThrow();
+  await page.reload();
+  await page.getByRole('button', { name: '시작하기', exact: true }).click();
+  await page.getByRole('button', { name: '실험실: 새 게임 해 보기' }).click();
+  await page.getByRole('button', { name: /정원.*깬 판|등불.*깬 판/ }).first().click();
+  const intro = page.getByRole('dialog');
+  if (await intro.isVisible()) await intro.getByRole('button').last().click();
+  await page.getByRole('button', { name: /^다음 판 바로 하기/ }).click();
+  await expect(page.locator('.lab2-board')).toBeVisible();
+});
