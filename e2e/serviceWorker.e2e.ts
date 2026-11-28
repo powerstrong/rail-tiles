@@ -14,10 +14,12 @@ test('deployment waits for old tabs, preserves their lazy assets, then upgrades 
   ]);
   const mime: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' };
   let deployed = false;
+  let failCore = false;
   const server = createServer(async (req, res) => {
     const pathname = new URL(req.url!, 'http://localhost').pathname;
     if (!pathname.startsWith('/rail-tiles/')) { res.writeHead(404).end(); return; }
     const file = pathname.slice('/rail-tiles/'.length) || 'index.html';
+    if (failCore && file.endsWith('.woff2')) { res.writeHead(503).end(); return; }
     try {
       const body = deployed ? await readFile(new URL(`../dist/${file}`, import.meta.url)) : legacy.get(file);
       if (body === undefined) { res.writeHead(404).end(); return; }
@@ -46,6 +48,26 @@ test('deployment waits for old tabs, preserves their lazy assets, then upgrades 
     const otherTab = await context.newPage();
     await otherTab.goto(url);
     deployed = true;
+    // A partial deployment must not replace a working installation or remove its lazy chunks.
+    failCore = true;
+    await oldPage.evaluate(async () => {
+      const registration = (await navigator.serviceWorker.getRegistration())!;
+      const failed = new Promise<void>(resolve => registration.addEventListener('updatefound', () => {
+        const installing = registration.installing!;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'redundant') resolve();
+        });
+      }, { once: true }));
+      await registration.update();
+      await failed;
+    });
+    expect(await oldPage.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())!.waiting)).toBe(false);
+    await context.setOffline(true);
+    await oldPage.reload();
+    await oldPage.getByRole('button', { name: 'Old game' }).click();
+    await expect(oldPage.locator('body')).toHaveText('Old game ready');
+    await context.setOffline(false);
+    failCore = false;
     const workerStarted = context.waitForEvent('serviceworker');
     await oldPage.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())!.update(); });
     const newWorker = await workerStarted;

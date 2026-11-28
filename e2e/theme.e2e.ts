@@ -63,8 +63,15 @@ async function readableText(page: Page) {
         remaining *= 1 - alpha;
         if (remaining < .001) break;
       }
-      const [bright, dark] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
-      const ratio = (bright + .05) / (dark + .05);
+      // A gradient paints over background-color. In particular the eruption control
+      // used to pass against the dark page while its actual orange surface failed.
+      const image = getComputedStyle(el).backgroundImage;
+      const stops = image.startsWith('linear-gradient(') ? (image.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/g) ?? []).map(rgb) : [];
+      const surfaces = stops.length ? stops.map(stop => background.map((n, i) => stop[i] * (stop[3] ?? 1) + n * (1 - (stop[3] ?? 1)))) : [background];
+      const ratio = Math.min(...surfaces.map(surface => {
+        const [bright, dark] = [luminance(foreground), luminance(surface)].sort((a, b) => b - a);
+        return (bright + .05) / (dark + .05);
+      }));
       return ratio < 4.5 ? [`${el.className}: ${el.textContent?.trim().slice(0, 50)} (${ratio.toFixed(2)}:1)`] : [];
     });
   });

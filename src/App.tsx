@@ -1,4 +1,5 @@
 import { StageRewardContext } from './ui/StageCompletion';
+import { ScreenBoundary } from './ui/ScreenBoundary';
 import { type Dispatch, type SetStateAction, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { MemoryCollection } from './memory/MemoryCollection';
 import { memoryChapterNote } from './memory/stages';
@@ -87,9 +88,11 @@ export function App() {
 
   return (
     <LookContext.Provider value={look}>
-      <Suspense fallback={<main className="screen-loading" aria-label="화면을 여는 중" />}>
-        <Screens progress={progress} setProgress={setProgress} look={look} onPlaying={setPlaying} />
-      </Suspense>
+      <ScreenBoundary>
+        <Suspense fallback={<main className="screen-loading screen-message" aria-label="화면을 여는 중"><p role="status">화면을 여는 중…</p></main>}>
+          <Screens progress={progress} setProgress={setProgress} look={look} onPlaying={setPlaying} />
+        </Suspense>
+      </ScreenBoundary>
       {fresh.length > 0 && !playing && (
         <div className="unlock-banner" role="status" onClick={() => setFresh([])}>
           <span className="unlock-gift">🎁</span>

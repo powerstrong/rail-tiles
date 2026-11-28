@@ -108,7 +108,24 @@ test('memory: initial map, thirty stages, one-star unlock, immediate results and
   await expect(page.locator('#memory-album')).toContainText('탐험 지도 완성!');
   await page.locator('.memory-map').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'auto' }));
   await shot(page, 'ch23-map');
-  await page.getByRole('button', { name: '3-10 · 우리가 찾은 세계', exact: true }).click();
+  // The detail must show the selected atlas cell, including the first and last
+  // rows. A loaded image alone does not prove that its crop matches the label.
+  for (const viewport of [{ width: 344, height: 882 }, { width: 707, height: 823 }]) {
+    await page.setViewportSize(viewport);
+    for (const stage of MEMORY_STAGES.filter(s => s.postcard?.map)) {
+      await page.getByRole('button', { name: `3-${stage.number} · ${stage.title}`, exact: true }).click();
+      await page.locator('.memory-postcard-large').scrollIntoViewIfNeeded();
+      const detail = page.locator('.memory-atlas-detail');
+      await expect(detail).toHaveAttribute('data-art', 'ready');
+      await expect.poll(() => detail.evaluate(el => {
+        const clip = el.parentElement!.getBoundingClientRect();
+        const image = el.querySelector('img')!.getBoundingClientRect();
+        const rounded = (n: number) => Math.round(n * 1000) / 1000;
+        return { col: rounded((clip.x - image.x) / clip.width), row: rounded((clip.y - image.y) / clip.height),
+          columns: rounded(image.width / clip.width), rows: rounded(image.height / clip.height) };
+      })).toEqual({ ...stage.postcard!.map, columns: 2, rows: 5 });
+    }
+  }
   await expect(page.locator('.memory-postcard-large')).toContainText('우리가 찾은 세계');
   await shot(page, 'ch23-album');
   expect(errors).toEqual([]);

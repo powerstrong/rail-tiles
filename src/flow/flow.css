@@ -16,4 +16,4 @@
 .flow-legend > span { color: var(--thread-color); }
 
 .flow-cloth { box-shadow: inset 0 1px 0 #fff5dd, 0 3px 0 #a58b6655, 0 7px 15px #6e785216; }
-.flow-note, .flow-rule p { font-size: var(--type-guide); }
+.flow-note, .flow-rule p { font-size: var(--type-guide); line-height: var(--line-guide); }

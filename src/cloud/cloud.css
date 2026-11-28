@@ -161,7 +161,7 @@ html[data-theme='dark'] .cloud-clear{background:var(--panel);border-color:var(--
 html[data-theme='dark'] .cloud-screen { background: radial-gradient(ellipse at top, #33465675, transparent 70%), var(--surface-page); }
 .cloud-board { border-color: #9a7d62; background: #fff9ee; box-shadow: 0 3px 0 #a9896848; }
 .cloud-screen .cloud-zoom[aria-pressed='true'] { outline: 2px solid var(--outline-functional); outline-offset: -3px; }
-.cloud-screen .cloud-zoom small { font-size: var(--type-meta); }
+.cloud-screen .cloud-zoom small { font-size: var(--type-meta); line-height: var(--line-meta); }
 @media (min-height: 481px) {
   .cloud-screen.is-zoomed .cloud-col { position: sticky; top: 0; z-index: 2; }
   .cloud-screen.is-zoomed .cloud-corner { position: sticky; top: 0; left: 0; z-index: 3; }

@@ -79,11 +79,16 @@ test('cloud input: drag paints a run, long press marks ×, a stroke undoes in on
   const context = await browser.newContext({ viewport: { width: 384, height: 742 }, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await open(page, big.number);
+  // Host/driver delays between pointer calls are not an intentional long press.
+  // Advance the game's clock only for the holds this scenario actually requests.
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 100));
   const center = async (c: number) => { const b = (await page.locator(`[data-cell="${c}"]`).boundingBox())!; return [b.x + b.width / 2, b.y + b.height / 2] as const; };
   const drag = async (from: number, to: number, hold = 0) => {
-    const [x, y] = await center(from); await page.mouse.move(x, y); await page.mouse.down();
-    if (hold) await page.waitForTimeout(hold);
-    const [tx, ty] = await center(to); await page.mouse.move(tx, ty, { steps: 6 }); await page.mouse.up();
+    const [x, y] = await center(from), [tx, ty] = await center(to);
+    await page.mouse.move(x, y); await page.mouse.down();
+    if (hold) await page.clock.runFor(hold);
+    await page.mouse.move(tx, ty, { steps: 6 }); await page.mouse.up();
   };
   await drag(10, 19);
   for (let c = 10; c < 20; c++) await expect(page.locator(`[data-cell="${c}"]`)).toHaveAttribute('data-mark', '1');
@@ -97,7 +102,7 @@ test('cloud input: drag paints a run, long press marks ×, a stroke undoes in on
   await expect(page.locator('[data-cell="10"]')).toHaveAttribute('data-mark', '1');
   await expect(page.locator('.cloud-score')).toContainText('✚ 10/');
   // Long press with the paint tool marks × instead, and can continue as a × stroke.
-  const [x, y] = await center(22); await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(650); await page.mouse.up();
+  const [x, y] = await center(22); await page.mouse.move(x, y); await page.mouse.down(); await page.clock.runFor(650); await page.mouse.up();
   await expect(page.locator('[data-cell="22"]')).toHaveAttribute('data-mark', '2');
   await drag(23, 25, 650);
   for (const c of [23, 24, 25]) await expect(page.locator(`[data-cell="${c}"]`)).toHaveAttribute('data-mark', '2');

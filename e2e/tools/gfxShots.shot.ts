@@ -96,7 +96,7 @@ for (const vp of phones) for (const theme of themes) {
       await seed(page, { schemaVersion: 2, stars: Object.fromEntries(ids.map(id => [id, 2])), stories: courses.map(c => c.world), last: { world: 'train', stage: courses[0].stages[13].id } });
       await shot(page, prefix, '02-title-resume');
       await page.getByRole('button', { name: /기차 꾸미기/ }).click();
-      await expect(page.locator('.garage-workbench')).toBeVisible();
+      await expect(page.locator('.garage-showcase')).toBeVisible();
       await shot(page, prefix, '03-garage');
       await shot(page, prefix, '03-garage', true);
       await page.goto('/');
@@ -159,8 +159,10 @@ for (const vp of phones) for (const theme of themes) {
       await page.getByRole('button', { name: '시작하기', exact: true }).click();
       await page.getByRole('button', { name: '놀러 가기', exact: true }).click();
       await page.getByRole('button', { name: /^발견한 엽서/ }).click();
-      await page.locator('.memory-atlas').scrollIntoViewIfNeeded();
-      await expect(page.locator('.memory-atlas')).toHaveAttribute('data-art', 'ready');
+      await page.locator('.memory-map').scrollIntoViewIfNeeded();
+      if (await page.locator('.memory-atlas').count()) {
+        await expect(page.locator('.memory-atlas')).toHaveAttribute('data-art', 'ready');
+      }
       await page.getByRole('button', { name: /^3-10 ·/ }).click();
       await page.locator('.memory-postcard-large').scrollIntoViewIfNeeded();
       await shot(page, prefix, 'memory-atlas', true);

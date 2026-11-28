@@ -32,7 +32,9 @@ const small = (arrows: Record<number, number>): Stage => ({ id: 'oracle', kind: 
 
 describe('bee 31–50 expansion', () => {
   it('preserves the exact shipped rabbit and bee 1–30 data file', () => {
-    const bytes = readFileSync(new URL('../stages.generated.json', import.meta.url));
+    // Git may check this text file out with CRLF on Windows. Preserve the shipped
+    // content fingerprint without treating checkout line endings as puzzle edits.
+    const bytes = readFileSync(new URL('../stages.generated.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
     expect(createHash('sha256').update(bytes).digest('hex')).toBe('950990d2144087f58b142094feda80766e373107984e4faf127303c92105e6f8');
   });
   it('adds two ten-stage chapters, sequential unlocks, continue and best-star saves', () => {

@@ -43,9 +43,12 @@
   --type-title: 700 24px/28px var(--font-ui);
   --type-play: 700 20px/24px var(--font-ui);
   --font-ui: 'Rail Korean', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-  --type-body: 16px/24px;
-  --type-guide: 14px/20px;
-  --type-meta: 12px/18px;
+  --type-body: 16px;
+  --line-body: 24px;
+  --type-guide: 14px;
+  --line-guide: 20px;
+  --type-meta: 12px;
+  --line-meta: 18px;
 }
 
 :root[data-theme='dark'] {

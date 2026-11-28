@@ -38,7 +38,7 @@ html[data-theme='dark'] .route-landscape { opacity: .5; }
 }
 .travel-cover[data-art='error']:empty { background: linear-gradient(155deg, var(--card), var(--line)); }
 .course-picker { padding-inline: 0; }
-.course-lock { margin-bottom: 8px; color: var(--ink-soft); font-size: var(--type-meta); }
+.course-lock { margin-bottom: 8px; color: var(--ink-soft); font-size: var(--type-meta); line-height: var(--line-meta); }
 
 @media (min-height: 481px) and (min-width: 640px) {
   .route > .route-panel { align-self: start; }
