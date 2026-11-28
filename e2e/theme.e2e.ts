@@ -72,7 +72,7 @@ async function readableText(page: Page) {
 }
 async function theme(page: Page, value: 'dark' | 'light') {
   await expect(page.locator('html')).toHaveAttribute('data-theme', value);
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', value === 'dark' ? '#252733' : '#f4e9d6');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', value === 'dark' ? '#1d2730' : '#f4ebdd');
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme)).toBe(value);
 }
 async function photograph(page: Page, name: string) {
@@ -104,7 +104,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.route('**/assets/*.css', route => route.abort());
     await page.goto('/');
     await theme(page, scheme);
-    await expect(page.locator('html')).toHaveCSS('background-color', scheme === 'dark' ? 'rgb(37, 39, 51)' : 'rgb(244, 233, 214)');
+    await expect(page.locator('html')).toHaveCSS('background-color', scheme === 'dark' ? 'rgb(29, 39, 48)' : 'rgb(244, 235, 221)');
     await expect(page.locator('#root')).toBeEmpty();
     expect(await page.evaluate(() => localStorage.getItem('rail-tiles:theme'))).toBeNull();
   });

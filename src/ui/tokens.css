@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Rail Korean';
+  src: url('/fonts/rail-korean-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rail Korean';
+  src: url('/fonts/rail-korean-Bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+:root {
+  --surface-page: #f4ebdd;
+  --surface-panel: #fff9ee;
+  --surface-raised: #fff;
+  --text-primary: #33423d;
+  --text-secondary: #687368;
+  --action-primary: #ee8e3e;
+  --on-action-primary: #36291f;
+  --action-secondary: #2f7169;
+  --on-action-secondary: #fff9ee;
+  --outline-functional: #768575;
+  --outline-decorative: #d6c7af;
+  --ink-art: #725849;
+  --status-success: #376b4a;
+  --status-danger: #ad4939;
+  --world-accent: var(--world, var(--action-secondary));
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --radius-control: 12px;
+  --radius-button: 14px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --shadow-card: 0 2px 0 #8f715326, 0 6px 16px #6a513314;
+  --type-brand: 700 32px/36px var(--font-ui);
+  --type-title: 700 24px/28px var(--font-ui);
+  --type-play: 700 20px/24px var(--font-ui);
+  --font-ui: 'Rail Korean', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --type-body: 16px/24px;
+  --type-guide: 14px/20px;
+  --type-meta: 12px/18px;
+}
+
+:root[data-theme='dark'] {
+  --surface-page: #1d2730;
+  --surface-panel: #26323b;
+  --surface-raised: #34424b;
+  --text-primary: #eef2e9;
+  --text-secondary: #bac6bc;
+  --action-primary: #f3b573;
+  --action-secondary: #a4d2bc;
+  --on-action-secondary: #24382e;
+  --outline-functional: #9aada0;
+  --outline-decorative: #465660;
+  --status-success: #a4d2ae;
+  --status-danger: #ffb7a1;
+  --shadow-card: 0 2px 0 #10182066, 0 6px 16px #10182033;
+}

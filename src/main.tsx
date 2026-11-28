@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+// Base tokens, shared rules, responsive overrides, then theme overrides.
+import './ui/tokens.css';
 import './styles.css';
 import './coverScreen.css';
 import './phoneLayout.css';

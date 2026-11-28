@@ -1,23 +1,23 @@
 /* Theme chrome is deliberately independent of puzzle pigments and SVG tile art.
-   Rules in this file only affect dark mode, preserving the existing light palette. */
+   Dark overrides follow the responsive styles. */
 :root { color-scheme: light; }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #252733;
+  --bg: var(--surface-page);
   --bg-deep: #20222d;
-  --card: #343744;
-  --ink: #fff2df;
-  --ink-soft: #d1c6b9;
-  --line: #555565;
-  --teal: #99d8cb;
+  --card: var(--surface-panel);
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --line: var(--outline-decorative);
+  --teal: var(--action-secondary);
   --teal-hi: #b4e4d8;
-  --amber: #ffc078;
+  --amber: var(--action-primary);
   --amber-deep: #f2b26b;
-  --red: #ffaaa0;
+  --red: var(--status-danger);
   --wood: #a98362;
   --wood-dark: #755943;
-  --shadow: 0 3px 0 #1c1f29, 0 10px 24px #11131b33;
-  --panel: #3d404d;
+  --shadow: var(--shadow-card);
+  --panel: var(--surface-raised);
   --selected: #36554f;
   --warning: #584632;
   --map-bg: #2b303b;
@@ -45,14 +45,14 @@
 
 /* World containers used to replace the root palette with a light one. */
 html[data-theme='dark'] :is(.world-ice, .world-machine, .world-volcano, .world-depot, .world-space, .world-clock, .world-memory) {
-  --bg: #252733;
-  --card: #343744;
-  --line: #555565;
-  --ink-soft: #d1c6b9;
-  --teal: #99d8cb;
+  --bg: var(--surface-page);
+  --card: var(--surface-panel);
+  --line: var(--outline-decorative);
+  --ink-soft: var(--text-secondary);
+  --teal: var(--action-secondary);
 }
 html[data-theme='dark'] body {
-  background: radial-gradient(circle at 20% 0%, #383342 0, transparent 55%), var(--bg);
+  background: radial-gradient(circle at 20% 0%, #303d46 0, transparent 55%), var(--bg);
 }
 html[data-theme='dark'] :is(.lab, .flow-play, .memory-screen, .pieces, .coral-play, .balance-play, .cloud-screen) {
   --lab-theme-accent: #99d8cb;
@@ -67,8 +67,8 @@ html[data-theme='dark'] :is(.lab, .flow-play, .memory-screen, .pieces, .coral-pl
 html[data-theme='dark'] :is(.coral-play, .balance-play, .cloud-screen) { background: var(--bg); }
 
 /* Shared controls, stage lists, overlays and story cards. */
-html[data-theme='dark'] :is(.primary, .go-btn, .board-go) { color: #36291f; }
-html[data-theme='dark'] .go-btn svg { fill: #36291f; }
+html[data-theme='dark'] :is(.primary, .go-btn, .board-go) { color: var(--on-action-primary); }
+html[data-theme='dark'] .go-btn svg { fill: var(--on-action-primary); }
 html[data-theme='dark'] :is(.all-clear, .route-continue) { color: #243c38; box-shadow: 0 3px 0 #49665d; }
 html[data-theme='dark'] .all-clear-bye { color: #243c38; }
 html[data-theme='dark'] :is(.daily-card, .robot-bar, .lava-bar, .depot-bar, .space-bar, .clock-bar, .unlock-banner) {
@@ -177,7 +177,7 @@ html[data-theme='dark'] .cloud-board.is-finished .cloud-corner { background: var
 html[data-theme='dark'] .flow-legend > span { color: color-mix(in srgb, var(--thread-color) 55%, #fff2df); }
 html[data-theme='dark'] :is(.stage-card.done .stage-num, .chapter .stage-card.done .stage-num) { background: #36554f; color: var(--ink); }
 html[data-theme='dark'] .world-badge { background: var(--panel); }
-html[data-theme='dark'] .tag-bonus { color: #36291f; }
+html[data-theme='dark'] .tag-bonus { color: var(--on-action-primary); }
 html[data-theme='dark'] .daily-icon svg { stroke: #36291f; }
 html[data-theme='dark'] .daily-card.done .daily-icon svg { stroke: #243c38; }
 html[data-theme='dark'] .balance-scale-caption { color: #705276; }

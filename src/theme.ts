@@ -18,7 +18,7 @@ export function currentTheme(): Theme {
 function apply(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#252733' : '#f4e9d6');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1d2730' : '#f4ebdd');
   window.dispatchEvent(new Event(CHANGE));
 }
 

@@ -1,20 +1,22 @@
 :root {
-  --bg: #f4e9d6;
+  --bg: var(--surface-page);
   --bg-deep: #ead9bd;
-  --card: #fffaf1;
-  --ink: #3a3846;
-  --ink-soft: #6d6878;
-  --line: #e2d3ba;
-  --teal: #2f7f78;
+  --card: var(--surface-panel);
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --line: var(--outline-decorative);
+  --teal: var(--action-secondary);
   --teal-hi: #3f9990;
-  --amber: #ee8e3e;
+  --amber: var(--action-primary);
   --amber-deep: #d8742a;
-  --red: #e24c4b;
+  --red: var(--status-danger);
   --wood: #d2a16e;
   --wood-dark: #ae7c4c;
-  --radius: 18px;
-  --shadow: 0 3px 0 rgba(120, 85, 45, 0.18), 0 10px 24px rgba(120, 85, 45, 0.12);
-  font-family: ui-rounded, 'SF Pro Rounded', 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  --radius: var(--radius-card);
+  --shadow: var(--shadow-card);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--bg);
   -webkit-tap-highlight-color: transparent;
@@ -53,7 +55,7 @@ button:disabled {
 }
 
 button:focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--outline-functional);
   outline-offset: 2px;
 }
 
@@ -77,7 +79,7 @@ p {
 
 .primary {
   background: var(--amber);
-  color: #fff;
+  color: var(--on-action-primary);
   box-shadow: 0 4px 0 var(--amber-deep);
 }
 
@@ -153,9 +155,8 @@ p {
 
 .title-kicker {
   font-weight: 800;
-  letter-spacing: 0.2em;
   color: var(--teal);
-  font-size: 14px;
+  font-size: var(--type-guide);
 }
 
 .logo {
@@ -201,8 +202,7 @@ p {
 
 .select-head h1 {
   flex: 1;
-  font-size: 22px;
-  font-weight: 900;
+  font: var(--type-title);
   word-break: keep-all;
 }
 
@@ -538,8 +538,7 @@ p {
 }
 
 .game-title h1 {
-  font-size: 20px;
-  font-weight: 900;
+  font: var(--type-play);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -833,7 +832,7 @@ p {
   border: 0;
   border-radius: var(--radius);
   background: var(--amber);
-  color: #fff;
+  color: var(--on-action-primary);
   font-weight: 900;
   font-size: 19px;
   box-shadow: 0 5px 0 var(--amber-deep);
@@ -848,7 +847,7 @@ p {
 .go-btn svg {
   width: 26px;
   height: 26px;
-  fill: #fff;
+  fill: currentColor;
 }
 
 .go-btn:active:not(:disabled) {
@@ -3337,7 +3336,7 @@ body:has(.world-clock) {
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--amber);
-  color: #fff;
+  color: var(--on-action-primary);
   font-weight: 900;
   font-size: 14px;
 }
