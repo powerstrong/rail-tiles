@@ -1,3 +1,4 @@
+import { StageRewardContext } from './ui/StageCompletion';
 import { type Dispatch, type SetStateAction, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { MemoryCollection } from './memory/MemoryCollection';
 import { memoryChapterNote } from './memory/stages';
@@ -389,19 +390,23 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
   if (!stage) return null;
   const next = screen.index + 1;
   const hasNext = next < world.stages.length;
+  const allCleared = world.stages.every(s => s.id === stage.id || cleared.has(s.id));
+  const chapterEnd = world.chapters.some(chapter => chapter.start + chapter.count === next);
   return (
-    <Game
-      key={stage.id}
-      stage={stage}
-      hasNext={hasNext}
-      allCleared={world.stages.every((s) => s.id === stage.id || cleared.has(s.id))}
-      bestStars={progress.stars[stage.id] ?? 0}
-      intro={world.intros?.[stage.id]}
-      onBack={toList}
-      // "Next" is only offered after a clear, which unlocks the following stage.
-      onNext={() => (hasNext ? playStage(world, next) : toList())}
-      onCleared={onCleared}
-      clearNote={world.id === 'memory' ? memoryChapterNote(stage.id, cleared) : openedNote(stage.id, progress)}
-    />
+    <StageRewardContext.Provider value={allCleared || chapterEnd ? world.id : undefined}>
+      <Game
+        key={stage.id}
+        stage={stage}
+        hasNext={hasNext}
+        allCleared={allCleared}
+        bestStars={progress.stars[stage.id] ?? 0}
+        intro={world.intros?.[stage.id]}
+        onBack={toList}
+        // "Next" is only offered after a clear, which unlocks the following stage.
+        onNext={() => (hasNext ? playStage(world, next) : toList())}
+        onCleared={onCleared}
+        clearNote={world.id === 'memory' ? memoryChapterNote(stage.id, cleared) : openedNote(stage.id, progress)}
+      />
+    </StageRewardContext.Provider>
   );
 }

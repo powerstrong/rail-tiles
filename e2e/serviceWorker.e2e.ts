@@ -137,6 +137,10 @@ test('art is optional and recently used illustrations survive offline', async ({
   })).toBeGreaterThan(0);
 
   await context.setOffline(true);
+  const protocol = await context.newCDPSession(page);
+  await protocol.send('ServiceWorker.enable');
+  await protocol.send('ServiceWorker.stopAllWorkers');
+  await protocol.detach();
   expect(await download(first.path)).toBe(true);
   await expect(download(second.path)).rejects.toThrow();
   await page.reload();

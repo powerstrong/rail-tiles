@@ -556,7 +556,7 @@
 }
 
 .ss-confetti {
-  animation: ss-confetti 2.8s linear infinite;
+  animation: ss-confetti .75s linear both;
 }
 
 @keyframes ss-confetti {
@@ -568,6 +568,7 @@
   }
   to {
     transform: translate(-6px, 330px) rotate(420deg);
+    opacity: 0;
   }
 }
 

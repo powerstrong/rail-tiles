@@ -1,7 +1,7 @@
 import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { type Intro, IntroCard } from '../ui/IntroCard';
-import { type CSSProperties, memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { type Stars, TWO_STAR_SLACK, starsFor } from '../engine/stars';
 import { StageCompletion } from '../ui/StageCompletion';
 import { isMuted, play, setMuted } from '../ui/sound';
@@ -303,13 +303,7 @@ export function MachineScreen({ stage, hasNext, bestStars, intro, onBack, onNext
       {won && (
         <ResultOverlay label="스테이지 클리어">
           <StageCompletion className="result-card" stars={earned} hasNext={hasNext} onNext={onNext} onBack={onBack}
-            nextClassName="primary" backClassName={hasNext ? 'secondary' : 'primary'} actionsClassName="result-actions" note={clearNote} overlay>
-            <div className="confetti" aria-hidden>
-              {Array.from({ length: 18 }, (_, i) => (
-                <i key={i} style={{ '--i': i } as CSSProperties} />
-              ))}
-            </div>
-          </StageCompletion>
+            nextClassName="primary" backClassName={hasNext ? 'secondary' : 'primary'} actionsClassName="result-actions" note={clearNote} overlay />
         </ResultOverlay>
       )}
       {showIntro && intro && <IntroCard intro={intro} onClose={() => setShowIntro(false)} />}

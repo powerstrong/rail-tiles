@@ -245,6 +245,8 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 330 }
       await expect(page.locator('.overlay')).toHaveCSS('opacity', '1');
       await expect(page.locator('.result-card')).toHaveCSS('opacity', '1');
       await expect(page.locator('.result-stars svg').last()).toHaveCSS('opacity', '1');
+      await expect(page.locator('.result-stars svg').first()).toHaveCSS('animation-name', 'none');
+      await expect(page.locator('.completion-stamp')).toHaveAttribute('data-art', 'ready');
       await expect(page.locator('.result-actions button').first()).toBeInViewport();
       await readableText(page);
       await photograph(page, `result${viewport.height === 330 ? '-cover' : ''}`);

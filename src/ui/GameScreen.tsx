@@ -1,7 +1,7 @@
 import { GameHeader } from './primitives/GameHeader';
 import { IconButton } from './primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from './BoardFirst';
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type CellPos, type EditorState, createEditor, eraseRail, paintStroke, placeBlock, placeRail, remaining, replaceRail, resetBoard, rotateRail, undo, usedCount } from '../engine/editor';
 import { type Pose, poseAt, traceToPath } from '../engine/geometry';
 import { RAIL_KINDS, type RailKind, normalizeRot } from '../engine/rail';
@@ -622,13 +622,7 @@ export function GameScreen({ stage, hasNext, bestStars, onBack, onNext, onCleare
       {success && (
         <ResultOverlay label="스테이지 클리어">
           <StageCompletion className="result-card" stars={earned} hasNext={hasNext} onNext={onNext} onBack={onBack}
-            nextClassName="primary" backClassName={hasNext ? 'secondary' : 'primary'} actionsClassName="result-actions" note={clearNote} overlay>
-            <div className="confetti" aria-hidden>
-              {Array.from({ length: 18 }, (_, i) => (
-                <i key={i} style={{ '--i': i } as CSSProperties} />
-              ))}
-            </div>
-          </StageCompletion>
+            nextClassName="primary" backClassName={hasNext ? 'secondary' : 'primary'} actionsClassName="result-actions" note={clearNote} overlay />
         </ResultOverlay>
       )}
     </div>

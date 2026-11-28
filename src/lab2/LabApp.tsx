@@ -1,3 +1,4 @@
+import { CompletionStamp } from '../ui/StageCompletion';
 import { ArtImage } from '../ui/art/ArtImage';
 import { Icon } from '../ui/primitives/Icon';
 import { IconButton } from '../ui/primitives/Button';
@@ -195,8 +196,11 @@ function LabPlay({ game, index, onList, onIndex }: { game: LabGame; index: numbe
     const s = Math.max(1, Math.min(3, Math.round(stars))) as LabStars;
     // Saved now; only the card waits for the game's celebration.
     recordLabClear(game.id, stage.id, s);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const show = () => {
-      for (let i = 1; i <= s; i++) timers.current.push(window.setTimeout(() => play(`star${i}` as 'star1'), 180 * i));
+      if (!reduced) {
+        for (let i = 1; i <= s; i++) timers.current.push(window.setTimeout(() => play(`star${i}` as 'star1'), 120 * i));
+      }
       setCleared(s);
     };
     if (cardDelayMs > 0) timers.current.push(window.setTimeout(show, cardDelayMs));
@@ -247,6 +251,7 @@ function ClearCard({ game, stage, stars, hasNext, onNext, onRetry, onList }: { g
   return (
     <section className="lab2-clear" role="dialog" aria-label="스테이지 완료">
       <div className="lab2-clear-top">
+        <CompletionStamp />
         <StarRow count={stars} className="result-stars lab2-clear-stars" />
         <strong>{stars === 3 ? '완벽해요!' : '해냈어요!'}</strong>
       </div>

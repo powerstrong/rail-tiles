@@ -60,7 +60,6 @@
 .cloud-clear{border:2px solid #caa77b;background:#fff9ee;border-radius:18px;padding:6px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}
 .cloud-clear .result-stars{margin:0;gap:4px}
 .cloud-clear .result-stars svg{width:34px;height:34px}
-.cloud-clear .result-stars svg:nth-child(1){animation-delay:.15s}.cloud-clear .result-stars svg:nth-child(2){animation-delay:.3s}.cloud-clear .result-stars svg:nth-child(3){animation-delay:.45s}
 .cloud-clear-actions{display:flex;gap:6px;width:100%;justify-content:center}
 .cloud-screen .cloud-clear-actions button{flex:1;min-height:48px;white-space:nowrap;padding-inline:6px}
 .cloud-art{display:block;width:100%;max-width:280px;margin:auto}

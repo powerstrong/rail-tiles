@@ -271,6 +271,7 @@ test('device routes live inside Wildflower and preserved boss records still unlo
 });
 
 test('official world result buttons wait for the card before accepting keyboard focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
     schemaVersion: 2, stars: { 'last-run': 3 }, stories: ['ice'],
@@ -283,14 +284,14 @@ test('official world result buttons wait for the card before accepting keyboard 
   await page.getByRole('button', { name: '왼쪽으로 밀기', exact: true }).click();
   await page.getByRole('button', { name: '아래로 밀기', exact: true }).click();
   const overlay = page.getByRole('dialog', { name: '스테이지 클리어', exact: true });
-  await expect(overlay).toHaveClass('overlay arming');
+  await expect(overlay).toHaveClass(/\barming\b/);
   const next = overlay.locator('.result-actions .primary');
   // Focusing an invisible button used to succeed (including its React autoFocus).
   await next.evaluate(button => button.focus());
   await expect(next).not.toBeFocused();
   await page.keyboard.press('Enter');
   await expect(overlay).toBeVisible();
-  await expect(overlay).toHaveClass('overlay');
+  await expect(overlay).not.toHaveClass(/\barming\b/);
   await expect(next).toBeFocused();
   await expectCompletion(overlay.getByRole('region', { name: '스테이지 완료' }));
   await page.keyboard.press('Enter');

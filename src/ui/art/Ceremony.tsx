@@ -12,10 +12,11 @@ const vars = (v: Record<string, string | number>) =>
 
 function Confetti({ seed }: { seed: number }) {
   const pieces = [];
-  for (let i = 0; i < 24; i++) {
+  const count = 18;
+  for (let i = 0; i < count; i++) {
     const r = (k: number) => cellHash(i, k, seed);
     // Spread a small handful evenly into a fan so each silhouette reads on a phone.
-    const angle = -Math.PI / 2 + ((i + r(1)) / 24 - 0.5) * Math.PI * 1.15;
+    const angle = -Math.PI / 2 + ((i + r(1)) / count - 0.5) * Math.PI * 1.15;
     const speed = 76 + r(2) * 85;
     const mx = Math.cos(angle) * speed;
     const my = Math.sin(angle) * speed;

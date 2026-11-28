@@ -332,7 +332,7 @@ const CONFETTI = ['#E5584F', '#F4C24F', '#3F8BD9', '#4CAF6A', '#EC6A8E', '#8E6BD
 export function Confetti({ count = 22 }: { count?: number }) {
   return (
     <g>
-      {Array.from({ length: count }, (_, i) => (
+      {Array.from({ length: Math.min(count, 24) }, (_, i) => (
         <rect
           key={i}
           x={(i * 149 + 23) % SCENE_W}
@@ -342,7 +342,7 @@ export function Confetti({ count = 22 }: { count?: number }) {
           rx={2}
           fill={CONFETTI[i % CONFETTI.length]}
           className="ss-confetti"
-          style={{ animationDelay: `${(i * 173) % 1600}ms`, animationDuration: `${2200 + ((i * 331) % 1400)}ms` }}
+          style={{ animationDelay: `${(i * 173) % 160}ms`, animationDuration: `${660 + ((i * 331) % 160)}ms` }}
         />
       ))}
     </g>

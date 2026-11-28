@@ -245,9 +245,6 @@
 
 /* Inline clear cards come up the moment the puzzle is solved; their stars should not wait for the
    overlay's 1.75s ceremony (the card looked empty until then). */
-.play-fit .stage-clear .result-stars svg:nth-child(1) { animation-delay: 0.15s; }
-.play-fit .stage-clear .result-stars svg:nth-child(2) { animation-delay: 0.35s; }
-.play-fit .stage-clear .result-stars svg:nth-child(3) { animation-delay: 0.55s; }
 
 /* Wider lab screens: the clear card sits under the tools like the other worlds' cards. Small
    phones keep lab.css's floating sheet, which leaves the 44px bee cells alone. */
