@@ -1,3 +1,4 @@
+import { ArtImage } from './art/ArtImage';
 import { IconButton } from './primitives/Button';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { CHIMNEY, TrainArt } from './art/TrainArt';
@@ -39,20 +40,25 @@ const SCALE = 2.4;
 function Showcase({ look }: { look: TrainLook }) {
   const smokeRef = useRef<SVGGElement>(null);
   useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let n = 0;
     const id = window.setInterval(() => {
+      if (document.hidden) return;
       smokeRef.current?.appendChild(makePuff(look.smoke, CHIMNEY.x * 1.6, -3 - Math.random() * 6, n++));
     }, 420);
     return () => clearInterval(id);
   }, [look.smoke]);
   return (
-    <svg className="garage-showcase" viewBox="-160 -95 320 190" aria-label="꾸민 기차">
-      <rect x={-160} y={-95} width={320} height={190} rx={22} fill={C.grass} />
+    <svg className="garage-showcase" viewBox="-160 -125 320 190" aria-label="꾸민 기차">
+      <rect className="garage-mat" x={-160} y={-125} width={320} height={190} rx={22} fill={C.grass} />
+      <g className="garage-track">
       <rect x={-160} y={-28} width={320} height={56} fill={C.ballast} />
       {Array.from({ length: 14 }, (_, k) => (
         <rect key={k} x={-156 + k * 23} y={-30} width={9} height={60} rx={3} fill={C.tie} />
       ))}
       <path d="M-160 -16 H160 M-160 16 H160" stroke={C.steel} strokeWidth={4} />
+      </g>
+      <ellipse cx="5" cy="7" rx="98" ry="24" fill="#332820" opacity=".24" />
       <g transform={`scale(${SCALE})`}>
         <g className="garage-train">
           <TrainArt look={look} />
@@ -79,7 +85,10 @@ export function Garage({ look, stars, seen, onChange, onBack }: Props) {
         <span className="select-progress">★ {stars}</span>
       </header>
 
-      <Showcase look={look} />
+      <div className="garage-workbench">
+        <ArtImage id="shared/garage" format="header" themed sizes="(max-width: 560px) calc(100vw - 32px), 528px" />
+        <Showcase look={look} />
+      </div>
 
       <div className="garage-next">
         {next ? (

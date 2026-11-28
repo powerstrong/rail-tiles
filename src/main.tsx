@@ -8,6 +8,7 @@ import './ui/art/art.css';
 import './coverScreen.css';
 import './phoneLayout.css';
 import './theme.css';
+import './ui/art/travel.css';
 import { initializeTheme } from './theme';
 import { listenForInstall } from './ui/InstallButton';
 

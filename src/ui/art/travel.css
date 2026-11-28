@@ -1,0 +1,63 @@
+/* The illustrated areas reserve their full size before the image arrives. */
+.title-inner { width: min(540px, 100%); gap: var(--space-lg); }
+.title-kicker { padding-inline: 44px; }
+.logo { font-size: clamp(32px, 10.5vw, 52px); line-height: 1.12; letter-spacing: 0; }
+.logo span { color: var(--teal); }
+.title-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  background: var(--surface-raised);
+}
+.title-art { background: linear-gradient(158deg, var(--card), var(--bg-deep)); }
+.title-rail { position: absolute; left: 0; bottom: 1%; width: 100%; }
+.title-copy { font-size: var(--type-guide); }
+.title-more { gap: var(--space-sm); }
+.title-more .secondary { min-height: 44px; }
+.title .big-secondary { margin-top: 0; }
+
+.route-paper { position: relative; isolation: isolate; background: var(--map-bg, #f3e8d2); }
+.route-landscape { position: absolute; inset-inline: 0; z-index: -1; opacity: .4; pointer-events: none; }
+html[data-theme='dark'] .route-landscape { opacity: .5; }
+.route-card-art { flex: none; width: 52px; height: 52px; border-radius: var(--radius-control); }
+.route-card-art .route-card-emblem { width: 100%; height: 100%; }
+.route-card .primary { min-height: 44px; }
+.route-continue { background: var(--action-secondary); color: var(--on-action-secondary); }
+
+.travel-cover {
+  width: 100%;
+  height: clamp(80px, 24vw, 124px);
+  margin-block: 0 var(--space-lg);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--world-accent) 14%, var(--card));
+}
+.travel-cover[data-art='error']:empty { background: linear-gradient(155deg, var(--card), var(--line)); }
+.course-picker { position: static; padding-inline: 0; }
+.course-lock { margin-bottom: 8px; color: var(--ink-soft); font-size: var(--type-meta); }
+
+.garage-workbench { position: relative; height: clamp(132px, 42vw, 210px); margin-bottom: 12px; overflow: hidden; border-radius: var(--radius-card); background: var(--surface-raised); box-shadow: var(--shadow-card); }
+.garage-workbench .art-image { position: absolute; inset: 0; }
+.garage-workbench .garage-showcase { position: absolute; width: 100%; height: 100%; inset: 0; margin: 0; box-shadow: none; }
+.garage-workbench:has([data-art='ready']) .garage-mat { display: none; }
+.garage-workbench .garage-track { opacity: .83; }
+.board-date .ui-icon, .board-side .ui-icon { margin-inline-end: 3px; }
+
+@media (min-height: 481px) and (min-width: 640px) {
+  .route > .route-panel { align-self: start; }
+  .route-card { padding: 12px; }
+  .route-card-art { width: 100%; height: auto; aspect-ratio: 2; border-radius: 12px; }
+  .route-card-art .route-card-emblem svg { width: 56px; height: 56px; }
+}
+@media (max-width: 360px) {
+  .title, .select { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .title-inner { gap: var(--space-md); }
+  .travel-cover { height: 84px; }
+  .select-next { margin-inline: -12px; }
+}
+@media (max-height: 480px) {
+  .title .title-inner { gap: 6px; }
+  .title-scene, .route-card-art { display: none; }
+  .travel-cover { height: 64px; margin-bottom: 8px; }
+}

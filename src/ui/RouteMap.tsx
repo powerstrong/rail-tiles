@@ -1,3 +1,4 @@
+import { ArtImage } from './art/ArtImage';
 import { IconButton } from './primitives/Button';
 import { type CSSProperties, type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { CHIMNEY, TrainArt } from './art/TrainArt';
@@ -205,8 +206,14 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
         )}
       </div>
       <div className="route-scroll" ref={scrollRef}>
+        <div className="route-paper">
+          {['meadow', 'workshops', 'faraway'].map((region, index) => {
+            const bounds = [150, 465, 765, layout.height];
+            return <ArtImage key={region} id={`map/${region}`} format="map" themed className="route-landscape"
+              sizes="(min-width: 640px) 430px, (max-width: 560px) 100vw, 560px"
+              style={{ top: `${100 * bounds[index] / layout.height}%`, bottom: `${100 - 100 * bounds[index + 1] / layout.height}%`, aspectRatio: 'auto' }} />;
+          })}
         <svg className="route-map" viewBox={`0 0 ${MAP_W} ${layout.height}`} role="group" aria-label="노선도">
-          <rect width={MAP_W} height={layout.height} fill="var(--map-bg, #F3E8D2)" />
           {/* The plaza, paved. */}
           <rect x={14} y={14} width={MAP_W - 28} height={140} rx={22} fill="var(--map-plaza, #E9DCC2)" />
           <text x={MAP_W - 30} y={146} textAnchor="end" className="route-plaza-name">
@@ -315,6 +322,7 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
             <TrainArt />
           </g>
         </svg>
+        </div>
       </div>
 
       <div className="route-panel">
@@ -341,9 +349,10 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
             </>
           ) : sel ? (
             <>
-              <span className="route-card-emblem" style={{ '--world': sel.color } as CSSProperties}>
-                <Emblem kind={sel.emblem} />
-              </span>
+              <ArtImage id={`worlds/${sel.id}/cover`} format="cover" themed className="route-card-art"
+                sizes="(min-width: 640px) 320px, 52px" fallback={
+                  <span className="route-card-emblem" style={{ '--world': sel.color } as CSSProperties}><Emblem kind={sel.emblem} /></span>
+                } />
               <div className="route-card-text">
                 <strong>{sel.title}</strong>
                 <span>{locked(sel) ? `🔒 ${sel.lockNote ?? '아직 잠겨 있어요'}` : sel.state === 'conquered' ? `여행 완료! ★ ${sel.stars}/${sel.maxStars}` : sel.blurb}</span>

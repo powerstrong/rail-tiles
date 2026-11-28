@@ -1,3 +1,4 @@
+import { ArtImage } from './art/ArtImage';
 import { IconButton } from './primitives/Button';
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react';
 import type { Chapter } from '../stages/stages';
@@ -35,6 +36,8 @@ interface Props {
   onFarewell?: () => void;
   daily?: DailyCardProps;
   collection?: ReactNode;
+  worldId?: string;
+  courses?: ReactNode;
 }
 
 interface DailyCardProps {
@@ -106,7 +109,7 @@ export function StarRow({ count, className }: { count: number; className?: strin
   );
 }
 
-export function StageSelect({ stages, heading = '스테이지 선택', theme, chapters, stars, cleared, allCleared, onPick, onBack, onStory, onFarewell, daily, collection }: Props) {
+export function StageSelect({ stages, heading = '스테이지 선택', theme, chapters, stars, cleared, allCleared, onPick, onBack, onStory, onFarewell, daily, collection, worldId, courses }: Props) {
   const totalStars = stages.reduce((sum, s) => sum + (stars[s.id] ?? 0), 0);
   // The stage to play next: the first open one not cleared yet (a main stage before a bonus).
   const open = stages.map((_, i) => i).filter((i) => !cleared.has(stages[i].id) && isUnlocked(stages, cleared, i));
@@ -133,6 +136,9 @@ export function StageSelect({ stages, heading = '스테이지 선택', theme, ch
           ★ {totalStars} / {stages.length * 3}
         </span>
       </header>
+      {worldId && <ArtImage id={`worlds/${worldId}/cover`} format="cover" themed className="travel-cover"
+        sizes="(max-width: 560px) calc(100vw - 32px), 528px" />}
+      {courses}
       {collection}
       {allCleared && (
         <div className="all-clear">

@@ -1,3 +1,5 @@
+import { ArtImage } from './art/ArtImage';
+import { Icon } from './primitives/Icon';
 import { IconButton } from './primitives/Button';
 import type { CSSProperties } from 'react';
 import { StarRow } from './StageSelect';
@@ -35,8 +37,9 @@ export function DailyBoard({ rows, date, onPlay, onBack }: Props) {
         <IconButton icon="back" onClick={onBack} label="노선도로" />
         <h1>오늘의 퍼즐 게시판</h1>
       </header>
+      <ArtImage id="shared/notice" format="header" themed className="travel-cover" sizes="(max-width: 560px) calc(100vw - 32px), 528px" />
       <p className="board-date">
-        📌 {m}월 {d}일 · {open.length ? `${done}/${open.length} 완료` : '아직 열린 퍼즐이 없어요'}
+        <Icon name="calendar" /> {m}월 {d}일 · {open.length ? `${done}/${open.length} 완료` : '아직 열린 퍼즐이 없어요'}
         {open.length > 0 && done === open.length && ' · 오늘 다 했어요! 🎉'}
       </p>
       <ul className="board-list">
@@ -56,7 +59,7 @@ export function DailyBoard({ rows, date, onPlay, onBack }: Props) {
                 <span className="board-title">{r.title}</span>
                 <span className="board-sub">
                   {r.state === 'locked'
-                    ? `🔒 ${r.lockText}`
+                    ? <><Icon name="lock" /> {r.lockText}</>
                     : r.state === 'loading'
                       ? (r.loadingText ?? '퍼즐을 만드는 중…')
                       : r.state === 'failed'
@@ -66,7 +69,7 @@ export function DailyBoard({ rows, date, onPlay, onBack }: Props) {
                           : '오늘 처음 도전!'}
                 </span>
               </span>
-              <span className="board-side">{r.state === 'done' ? <StarRow count={r.stars} /> : r.state === 'open' ? <span className="board-go">도전 ▶</span> : null}</span>
+              <span className="board-side">{r.state === 'done' ? <><Icon name="check" /><StarRow count={r.stars} /></> : r.state === 'open' ? <span className="board-go">도전 ▶</span> : null}</span>
             </button>
           </li>
         ))}

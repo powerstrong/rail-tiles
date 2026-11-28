@@ -1,3 +1,4 @@
+import { ArtImage } from '../ui/art/ArtImage';
 import { Icon } from '../ui/primitives/Icon';
 import { IconButton } from '../ui/primitives/Button';
 import { Component, type CSSProperties, type ReactNode, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
@@ -54,6 +55,7 @@ export default function LabApp({ onExit }: { onExit: () => void }) {
         <h1>🧪 실험실</h1>
         <ThemeToggle />
       </header>
+      <ArtImage id="shared/lab" format="header" themed className="travel-cover" sizes="(max-width: 760px) calc(100vw - 32px), 728px" />
       <p className="lab2-lead">아직 만들고 있는 새 게임들이에요. 해 보고 얼굴로 알려 주세요!</p>
       {games.length === 0 ? (
         <p className="lab2-empty">지금은 실험 중인 게임이 없어요. 곧 새 게임이 와요!</p>
@@ -65,7 +67,9 @@ export default function LabApp({ onExit }: { onExit: () => void }) {
             return (
               <li key={g.id} className="lab2-card" style={accent(g)}>
                 <button className="lab2-card-open" onClick={() => setView({ name: 'game', id: g.id })} aria-label={`${g.title}, 깬 판 ${done}/${g.stages.length}`}>
-                  <span className="lab2-emoji" aria-hidden>{g.emoji}</span>
+                  {isHidden(g.id) ? <span className="lab2-emoji" aria-hidden>{g.emoji}</span> :
+                    <ArtImage id={`lab/${g.id}-cover`} format="lab" className="lab2-cover"
+                      sizes="(max-width: 520px) 150px, 120px" fallback={<span className="lab2-emoji" aria-hidden>{g.emoji}</span>} />}
                   <span className="lab2-card-text">
                     <strong>
                       {g.title}
@@ -147,6 +151,7 @@ function StageList({ game, onBack, onPick }: { game: LabGame; onBack: () => void
             setHelp(false);
           }}
         >
+          {!isHidden(game.id) && <ArtImage id={`lab/${game.id}-cover`} format="lab" className="lab2-intro-cover" sizes="300px" />}
           <p className="lab2-intro">{game.intro}</p>
         </Sheet>
       )}
@@ -227,6 +232,7 @@ function LabPlay({ game, index, onList, onIndex }: { game: LabGame; index: numbe
       {cleared && <ClearCard game={game} stage={stage} stars={cleared} hasNext={hasNext} onNext={next} onRetry={retry} onList={onList} />}
       {help && game.intro && (
         <Sheet title={`${game.emoji} ${game.title}`} onClose={() => setHelp(false)}>
+          {!isHidden(game.id) && <ArtImage id={`lab/${game.id}-cover`} format="lab" className="lab2-intro-cover" sizes="300px" />}
           <p className="lab2-intro">{game.intro}</p>
         </Sheet>
       )}

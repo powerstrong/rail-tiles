@@ -5,13 +5,11 @@ import { continueTarget } from './continue';
 import { dailyStreak, dateKey } from './engine/generate';
 import type { Stars } from './engine/stars';
 import { PROGRESS_KEY, type Progress, absorbSaved, loadProgress, recordClear, saveProgress, totalStars } from './storage';
-import { type DailyRow, DailyBoard } from './ui/DailyBoard';
-import { Garage } from './ui/Garage';
+import type { DailyRow } from './ui/DailyBoard';
 import { withObject } from './ui/korean';
 import { type LookItem, LookContext, STARTER_COUNT, type TrainLook, safeLook, unlockedItems } from './ui/look';
 import { layoutRoutes } from './ui/routeLayout';
 import { RouteMap, type StationInfo } from './ui/RouteMap';
-import { SaveScreen } from './ui/SaveScreen';
 import { StageSelect } from './ui/StageSelect';
 import { TitleScreen } from './ui/TitleScreen';
 import { STORIES, farewellId } from './ui/stories';
@@ -20,6 +18,10 @@ import { WORLDS, type World, type WorldStage, openedNote, stageCards, untouched,
 
 /** The 실험실: its own chunk, loaded only when opened. */
 const LabApp = lazy(() => import('./lab2/LabApp'));
+
+const Garage = lazy(() => import('./ui/Garage').then(module => ({ default: module.Garage })));
+const SaveScreen = lazy(() => import('./ui/SaveScreen').then(module => ({ default: module.SaveScreen })));
+const DailyBoard = lazy(() => import('./ui/DailyBoard').then(module => ({ default: module.DailyBoard })));
 
 type Screen =
   | { name: 'title' }
@@ -83,7 +85,9 @@ export function App() {
 
   return (
     <LookContext.Provider value={look}>
-      <Screens progress={progress} setProgress={setProgress} look={look} onPlaying={setPlaying} />
+      <Suspense fallback={<main className="screen-loading" aria-label="화면을 여는 중" />}>
+        <Screens progress={progress} setProgress={setProgress} look={look} onPlaying={setPlaying} />
+      </Suspense>
       {fresh.length > 0 && !playing && (
         <div className="unlock-banner" role="status" onClick={() => setFresh([])}>
           <span className="unlock-gift">🎁</span>
@@ -328,12 +332,15 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
     const entry = dailies[world.id];
     const todays = entry?.date === today ? entry : null;
     return (
-      <>
-      {(world.id === 'train' || world.routeOf === 'train') && <nav className="course-picker" aria-label="들꽃 노선 고르기">
-        <button aria-pressed={world.id === 'train'} onClick={() => enter(worldById('train')!)}>기본 노선 40판</button>
-        <button aria-pressed={world.id === 'train2'} disabled={!cleared.has('last-run')} onClick={() => enter(worldById('train2')!)}>장치 노선 20판{!cleared.has('last-run') ? ' · 기본 1장 보스 뒤에 열려요' : ''}</button>
-      </nav>}
       <StageSelect
+        worldId={world.id}
+        courses={(world.id === 'train' || world.routeOf === 'train') && <>
+          <nav className="course-picker" aria-label="들꽃 노선 고르기">
+            <button aria-pressed={world.id === 'train'} onClick={() => enter(worldById('train')!)}>기본 노선 40판</button>
+            <button aria-pressed={world.id === 'train2'} disabled={!cleared.has('last-run')} onClick={() => enter(worldById('train2')!)}>장치 노선 20판</button>
+          </nav>
+          {!cleared.has('last-run') && <p className="course-lock">기본 1장 보스를 깨면 장치 노선이 열려요</p>}
+        </>}
         heading={world.title}
         theme={world.theme}
         stages={stageCards(world)}
@@ -359,7 +366,6 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
           }
         }
       />
-      </>
     );
   }
 
