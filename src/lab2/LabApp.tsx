@@ -1,3 +1,5 @@
+import { Icon } from '../ui/primitives/Icon';
+import { IconButton } from '../ui/primitives/Button';
 import { Component, type CSSProperties, type ReactNode, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { play } from '../ui/sound';
 import { StarRow } from '../ui/StageSelect';
@@ -8,14 +10,6 @@ import { FACES, type Face, clearFeedback, feedbackText, findFeedback, hasSeenInt
 import type { LabGame, LabStage, LabStars } from './types';
 
 type View = { name: 'list' } | { name: 'game'; id: string } | { name: 'play'; id: string; index: number } | { name: 'ratings' };
-
-const Back = ({ onClick, label }: { onClick: () => void; label: string }) => (
-  <button className="icon-btn" onClick={onClick} aria-label={label}>
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M15 5 L8 12 L15 19" />
-    </svg>
-  </button>
-);
 
 const accent = (game: LabGame) => ({ '--lab2-color': game.color }) as CSSProperties;
 
@@ -56,7 +50,7 @@ export default function LabApp({ onExit }: { onExit: () => void }) {
   return (
     <main className="lab2 lab2-page">
       <header className="lab2-head">
-        <Back onClick={onExit} label="노선도로" />
+        <IconButton icon="back" onClick={onExit} label="노선도로" />
         <h1>🧪 실험실</h1>
         <ThemeToggle />
       </header>
@@ -90,7 +84,7 @@ export default function LabApp({ onExit }: { onExit: () => void }) {
         </ul>
       )}
       <button className="secondary lab2-ratings-btn" onClick={() => setView({ name: 'ratings' })}>
-        📋 평가 모아 보기
+        <Icon name="rating" /> 평가 모아 보기
       </button>
     </main>
   );
@@ -114,14 +108,12 @@ function StageList({ game, onBack, onPick }: { game: LabGame; onBack: () => void
   return (
     <main className="lab2 lab2-page lab2-list" style={accent(game)} ref={list}>
       <header className="lab2-head">
-        <Back onClick={onBack} label="실험실로" />
+        <IconButton icon="back" onClick={onBack} label="실험실로" />
         <h1>
           <span aria-hidden>{game.emoji}</span> {game.title}
         </h1>
         {game.intro && (
-          <button className="icon-btn lab2-q" onClick={() => setHelp(true)} aria-label="규칙 보기">
-            ?
-          </button>
+          <IconButton icon="help" className="lab2-q" onClick={() => setHelp(true)} label="규칙 보기" />
         )}
       </header>
       {chapters.map((c) => (
@@ -214,7 +206,7 @@ function LabPlay({ game, index, onList, onIndex }: { game: LabGame; index: numbe
   return (
     <main className="lab2 lab2-play" style={accent(game)} data-lab-game={game.id}>
       <header className="lab2-head lab2-play-head">
-        <Back onClick={onList} label="스테이지 고르기" />
+        <IconButton icon="back" onClick={onList} label="스테이지 고르기" />
         <h1>
           <span aria-hidden>{game.emoji}</span> {stage.title}
         </h1>
@@ -222,9 +214,7 @@ function LabPlay({ game, index, onList, onIndex }: { game: LabGame; index: numbe
           {index + 1}/{game.stages.length}
         </span>
         {game.intro && (
-          <button className="icon-btn lab2-q" onClick={() => setHelp(true)} aria-label="규칙 보기">
-            ?
-          </button>
+          <IconButton icon="help" className="lab2-q" onClick={() => setHelp(true)} label="규칙 보기" />
         )}
       </header>
       <div className="lab2-stage">
@@ -270,6 +260,15 @@ function ClearCard({ game, stage, stars, hasNext, onNext, onRetry, onList }: { g
   );
 }
 
+function RatingFace({ face }: { face: Face }) {
+  const mouth = { good: 'M7 13q5 9 10 0Z', meh: 'M8 15h8', bad: 'M8 17q4-6 8 0' }[face];
+  return <svg viewBox="0 0 24 24" className="lab2-face-art" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#f8d88f" stroke="#78563a" strokeWidth="1.5" />
+    <path d="M8 9h.01m8 0h.01" stroke="#4d3a30" strokeWidth="2.4" strokeLinecap="round" />
+    <path d={mouth} fill={face === 'good' ? '#78563a' : 'none'} stroke="#78563a" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>;
+}
+
 /** 3 faces + an optional short memo. One rating per game (card) or per stage (clear card). */
 function Feedback({ game, stage, compact }: { game: LabGame; stage?: LabStage; compact?: boolean }) {
   const [entry, setEntry] = useState(() => findFeedback(game.id, stage?.id));
@@ -285,7 +284,7 @@ function Feedback({ game, stage, compact }: { game: LabGame; stage?: LabStage; c
       <div className="lab2-faces" role="group" aria-label={stage ? '이 판 평가' : `${game.title} 평가`}>
         {FACES.map((f) => (
           <button key={f.id} className="lab2-face" aria-pressed={entry?.face === f.id} onClick={() => save(f.id)} aria-label={f.label} title={f.label}>
-            <span aria-hidden>{f.emoji}</span>
+            <RatingFace face={f.id} />
             {!compact && <small>{f.label}</small>}
           </button>
         ))}
@@ -335,8 +334,8 @@ function Ratings({ games, onBack }: { games: LabGame[]; onBack: () => void }) {
   return (
     <main className="lab2 lab2-page lab2-ratings">
       <header className="lab2-head">
-        <Back onClick={onBack} label="실험실로" />
-        <h1>📋 평가 모아 보기</h1>
+        <IconButton icon="back" onClick={onBack} label="실험실로" />
+        <h1><Icon name="rating" /> 평가 모아 보기</h1>
       </header>
       <p className="lab2-lead">
         평가 {entries.length}개 · 게임 {games.length}개. 복사해서 Claude에게 붙여 넣으면 돼요.

@@ -1,3 +1,4 @@
+import { IconButton } from './primitives/Button';
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react';
 import type { Chapter } from '../stages/stages';
 import type { Stars } from '../engine/stars';
@@ -123,16 +124,10 @@ export function StageSelect({ stages, heading = '스테이지 선택', theme, ch
   return (
     <main className={`select ${theme ?? ''}`} ref={list}>
       <header className="select-head">
-        <button className="icon-btn" onClick={onBack} aria-label="여행지 목록으로">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="여행지 목록으로" />
         <h1>{heading}</h1>
         {onStory && (
-          <button className="icon-btn story-replay" onClick={onStory} aria-label="이야기 다시 보기">
-            <span aria-hidden>📖</span>
-          </button>
+          <IconButton icon="story" className="story-replay" onClick={onStory} label="이야기 다시 보기" />
         )}
         <span className="select-progress" aria-label={`별 ${totalStars}개 / ${stages.length * 3}개`}>
           ★ {totalStars} / {stages.length * 3}

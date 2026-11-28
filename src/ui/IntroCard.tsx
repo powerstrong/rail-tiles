@@ -1,3 +1,5 @@
+import { Panel } from './primitives/Panel';
+import { Button } from './primitives/Button';
 import type { ReactNode } from 'react';
 
 export interface Intro {
@@ -11,7 +13,7 @@ export interface Intro {
 export function IntroCard({ intro, onClose }: { intro: Intro; onClose: () => void }) {
   return (
     <div className="overlay intro-overlay" role="dialog" aria-label={`새로 나왔어요: ${intro.title}`} onClick={onClose}>
-      <div className="result-card intro-card" onClick={(e) => e.stopPropagation()}>
+      <Panel className="result-card intro-card" onClick={(e) => e.stopPropagation()}>
         <p className="result-kicker">새로 나왔어요!</p>
         <svg viewBox="-60 -60 120 120" className="intro-art" aria-hidden>
           {intro.art}
@@ -19,11 +21,11 @@ export function IntroCard({ intro, onClose }: { intro: Intro; onClose: () => voi
         <h2>{intro.title}</h2>
         <p className="result-sub">{intro.text}</p>
         <div className="result-actions">
-          <button className="primary" onClick={onClose} autoFocus>
+          <Button onClick={onClose} autoFocus>
             알았어요!
-          </button>
+          </Button>
         </div>
-      </div>
+      </Panel>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { IconButton } from './primitives/Button';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { CHIMNEY, TrainArt } from './art/TrainArt';
 import { C } from './art/palette';
@@ -73,11 +74,7 @@ export function Garage({ look, stars, seen, onChange, onBack }: Props) {
   return (
     <main className="select garage">
       <header className="select-head">
-        <button className="icon-btn" onClick={onBack} aria-label="처음 화면으로">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="처음 화면으로" />
         <h1>기차 꾸미기</h1>
         <span className="select-progress">★ {stars}</span>
       </header>

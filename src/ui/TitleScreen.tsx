@@ -1,3 +1,5 @@
+import { Icon } from './primitives/Icon';
+import { Button } from './primitives/Button';
 import { useEffect, useRef } from 'react';
 import { ALL_DIRS, DX, DY, E, N, S, W } from '../engine/dir';
 import { buildPath, poseAt, tileSegment } from '../engine/geometry';
@@ -129,27 +131,27 @@ export function TitleScreen({ continueText, continueResume, onContinue, onPlay, 
         <p className="title-copy">기차를 타고 낯선 퍼즐 세계를 하나씩 찾아가요.</p>
         {continueText ? (
           <>
-            <button className="primary big title-continue" onClick={onContinue} autoFocus>
+            <Button className="big title-continue" onClick={onContinue} autoFocus>
               <span className="title-continue-main">▶ {continueResume ? '이어하기' : '다음 퍼즐'}</span>
               <span className="title-continue-sub">{continueText}</span>
-            </button>
-            <button className="secondary big-secondary" onClick={onPlay}>
-              🗺️ 노선도 보기
-            </button>
+            </Button>
+            <Button variant="secondary" className="big-secondary" onClick={onPlay}>
+              <Icon name="map" /> 노선도 보기
+            </Button>
           </>
         ) : (
-          <button className="primary big" onClick={onPlay} autoFocus>
+          <Button className="big" onClick={onPlay} autoFocus>
             시작하기
-          </button>
+          </Button>
         )}
         <div className="title-more">
-          <button className="secondary" onClick={onGarage}>
-            🎨 기차 꾸미기
+          <Button variant="secondary" onClick={onGarage}>
+            <Icon name="paint" /> 기차 꾸미기
             {newLooks > 0 && <span className="new-dot">NEW {newLooks}</span>}
-          </button>
-          <button className="secondary" onClick={onSave}>
-            💾 기록 지키기
-          </button>
+          </Button>
+          <Button variant="secondary" onClick={onSave}>
+            <Icon name="save" /> 기록 지키기
+          </Button>
         </div>
         <InstallButton />
       </div>

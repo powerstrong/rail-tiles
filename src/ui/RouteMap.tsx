@@ -1,3 +1,4 @@
+import { IconButton } from './primitives/Button';
 import { type CSSProperties, type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { CHIMNEY, TrainArt } from './art/TrainArt';
 import { makePuff, useLook } from './look';
@@ -186,11 +187,7 @@ export function RouteMap({ layout, stations, focus, onFocus, onEnter, onBack, co
     <main className="route">
       <VersionLabel />
       <header className="select-head route-head">
-        <button className="icon-btn" onClick={onBack} aria-label="타이틀로">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="타이틀로" />
         <h1>다음 정거장은?</h1>
         <span className="route-stars" aria-label={`모은 별 ${totalStars}개`}>
           ★ {totalStars}

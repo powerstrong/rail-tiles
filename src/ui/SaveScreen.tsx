@@ -1,3 +1,4 @@
+import { IconButton } from './primitives/Button';
 import { useState } from 'react';
 import { type Progress, exportCode, mergeProgress, needsNewerBrowser, readCode, totalStars } from '../storage';
 
@@ -61,11 +62,7 @@ export function SaveScreen({ progress, onLoad, onBack }: Props) {
   return (
     <main className="select save-screen">
       <header className="select-head">
-        <button className="icon-btn" onClick={onBack} aria-label="처음 화면으로">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="처음 화면으로" />
         <h1>기록 지키기</h1>
         <span className="select-progress">★ {totalStars(progress)}</span>
       </header>

@@ -1,3 +1,5 @@
+import { GameHeader } from './primitives/GameHeader';
+import { IconButton } from './primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from './BoardFirst';
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type CellPos, type EditorState, createEditor, eraseRail, paintStroke, placeBlock, placeRail, remaining, replaceRail, resetBoard, rotateRail, undo, usedCount } from '../engine/editor';
@@ -445,39 +447,18 @@ export function GameScreen({ stage, hasNext, bestStars, onBack, onNext, onCleare
 
   return (
     <div className="game" ref={gameRef}>
-      <header className="game-head">
-        <button className="icon-btn" onClick={onBack} aria-label="스테이지 목록">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
-        <div className="game-title">
-          <span className="stage-no">
-            {stage.label ?? `STAGE ${stage.number}`}
-            {stage.boss && <span className="tag tag-boss">보스</span>}
-            {stage.oneShot && <span className="tag tag-bonus">보너스</span>}
-          </span>
-          <h1>{stage.title}</h1>
-        </div>
-        <div className="head-actions">
-          <button className="icon-btn" onClick={toggleMute} aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted}>
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" />
-              {muted ? <path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5" /> : <path d="M15.5 9 Q17.5 12 15.5 15 M18 6.5 Q22 12 18 17.5" />}
-            </svg>
-          </button>
-          <button className="icon-btn" onClick={doUndo} disabled={running || editor.history.length === 0} aria-label="되돌리기">
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="M9 7 L4 12 L9 17 M4 12 H14 A6 6 0 0 1 14 24" transform="translate(1 -3)" />
-            </svg>
-          </button>
-          <button className="icon-btn" onClick={doReset} disabled={running || usedCount(editor.placed) === 0} aria-label="모두 지우기">
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="M19 12 A7 7 0 1 1 16.5 6.6 M17 2.5 V7 H12.5" />
-            </svg>
-          </button>
-        </div>
-      </header>
+      <GameHeader onBack={onBack} backLabel="스테이지 목록" title={stage.title}
+        meta={<>
+          {stage.label ?? `STAGE ${stage.number}`}
+          {stage.boss && <span className="tag tag-boss">보스</span>}
+          {stage.oneShot && <span className="tag tag-bonus">보너스</span>}
+        </>}
+        actions={<>
+          <IconButton icon={muted ? 'mute' : 'sound'} onClick={toggleMute} label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} />
+          <IconButton icon="undo" onClick={doUndo} disabled={running || editor.history.length === 0} label="되돌리기" />
+          <IconButton icon="reset" onClick={doReset} disabled={running || usedCount(editor.placed) === 0} label="모두 지우기" />
+        </>}
+      />
 
       {stage.oneShot ? (
         <p className="tip one-shot-tip">

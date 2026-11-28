@@ -1,3 +1,4 @@
+import { IconButton } from './primitives/Button';
 import type { CSSProperties } from 'react';
 import { StarRow } from './StageSelect';
 import { Emblem, type WorldCard } from './WorldSelect';
@@ -31,11 +32,7 @@ export function DailyBoard({ rows, date, onPlay, onBack }: Props) {
   return (
     <main className="select board-screen">
       <header className="select-head">
-        <button className="icon-btn" onClick={onBack} aria-label="노선도로">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="노선도로" />
         <h1>오늘의 퍼즐 게시판</h1>
       </header>
       <p className="board-date">

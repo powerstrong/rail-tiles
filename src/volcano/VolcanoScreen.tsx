@@ -1,3 +1,4 @@
+import { IconButton } from '../ui/primitives/Button';
 import { BoardFirst, BoardMap, showBoard } from '../ui/BoardFirst';
 import { type CSSProperties, memo, useEffect, useMemo, useRef, useState } from 'react';
 import { type Stars, TWO_STAR_SLACK, starsFor } from '../engine/stars';
@@ -240,11 +241,7 @@ export function VolcanoScreen({ stage, hasNext, bestStars, intro, onBack, onNext
   return (
     <div className={`game world-volcano ${stage.boss ? 'is-boss' : ''} ${race ? 'is-bonus' : ''}`} ref={gameRef}>
       <header className="game-head">
-        <button className="icon-btn" onClick={onBack} aria-label="스테이지 목록">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
+        <IconButton icon="back" onClick={onBack} label="스테이지 목록" />
         <div className="game-title">
           <span className="stage-no">
             {stage.label}
@@ -254,12 +251,7 @@ export function VolcanoScreen({ stage, hasNext, bestStars, intro, onBack, onNext
           <h1>{stage.title}</h1>
         </div>
         <div className="head-actions">
-          <button className="icon-btn" onClick={toggleMute} aria-label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted}>
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" />
-              {muted ? <path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5" /> : <path d="M15.5 9 Q17.5 12 15.5 15 M18 6.5 Q22 12 18 17.5" />}
-            </svg>
-          </button>
+          <IconButton icon={muted ? 'mute' : 'sound'} onClick={toggleMute} label={muted ? '소리 켜기' : '소리 끄기'} aria-pressed={muted} />
           <button className="icon-btn" onClick={() => restart(true)} disabled={used === 0 || phase === 'won'} aria-label="처음으로">
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d="M19 12 A7 7 0 1 1 16.5 6.6 M17 2.5 V7 H12.5" />

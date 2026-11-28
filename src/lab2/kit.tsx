@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '../ui/primitives/Icon';
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 
 /**
@@ -21,6 +22,8 @@ export function LabLayout({ board, controls, status, aspect = 1 }: { board: Reac
   );
 }
 
+const toolIcons: Record<string, IconName> = { 되돌리기: 'undo', 다시: 'reset', 힌트: 'hint' };
+
 /**
  * A move control (undo / reset / hint / mode): an icon over a short label, at least 48px tall.
  * A finger tap fires on pointerup: after a fast swipe on a board, Chrome on Android can treat the
@@ -28,6 +31,7 @@ export function LabLayout({ board, controls, status, aspect = 1 }: { board: Reac
  * Mouse and keyboard still use the click.
  */
 export function LabTool({ icon, label, onClick, disabled, pressed }: { icon: ReactNode; label: string; onClick: () => void; disabled?: boolean; pressed?: boolean }) {
+  const symbol = toolIcons[label];
   const down = useRef(-1);
   const fired = useRef(-Infinity);
   return (
@@ -55,7 +59,7 @@ export function LabTool({ icon, label, onClick, disabled, pressed }: { icon: Rea
       aria-pressed={pressed}
       aria-label={label}
     >
-      <span className="lab2-tool-icon" aria-hidden>{icon}</span>
+      <span className="lab2-tool-icon" aria-hidden>{symbol ? <Icon name={symbol} /> : icon}</span>
       <span className="lab2-tool-label">{label}</span>
     </button>
   );
