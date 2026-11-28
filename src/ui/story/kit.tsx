@@ -179,9 +179,9 @@ export function useCues(key: number, cues: readonly (readonly [number, Sfx])[] |
 }
 
 /** Pops in at (x, y) and keeps gently bobbing: the friend of the scene. */
-export function Pop({ x, y, s = 1, delay = 0, bob = true, children }: { x: number; y: number; s?: number; delay?: number; bob?: boolean; children: ReactNode }) {
+export function Pop({ x, y, s = 1, delay = 0, bob = true, fallback, children }: { x: number; y: number; s?: number; delay?: number; bob?: boolean; fallback?: boolean; children: ReactNode }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g className={fallback ? "story-fallback-host" : undefined} transform={`translate(${x} ${y}) scale(${s})`}>
       <g className="story-friend" style={{ animationDelay: `${delay}ms` }}>
         <g className={bob ? 'story-bob' : undefined}>{children}</g>
       </g>

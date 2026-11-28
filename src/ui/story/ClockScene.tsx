@@ -126,7 +126,7 @@ export function ClockScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
   return (
     <g>
-      <Dusk />
+      <g className="story-fallback-scenery"><Dusk /></g>
 
       <Tower chimed={chimed} open={open} />
       {chimed && beat === 0 && (
@@ -213,7 +213,7 @@ export function ClockFarewell({ beat, arrived, onArrive }: SceneProps) {
   const mouse = upstairs ? { x: DOOR.x, y: DOOR.y + 4 } : { x: 404, y: ROW_Y };
   return (
     <g>
-      <Dusk />
+      <g className="story-fallback-scenery"><Dusk /></g>
       <Tower chimed open turns={beat >= 1 && step >= 1 ? 2 : 1} />
       {ringing && (
         <g transform={`translate(${FACE.x} ${FACE.y})`}>

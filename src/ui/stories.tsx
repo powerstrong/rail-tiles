@@ -36,9 +36,6 @@ export interface Farewell {
   tail: number;
 }
 
-/** The ids kept in progress for stories seen: the arrival is the world id, the farewell this. */
-export const farewellId = (world: string) => `${world}:bye`;
-
 /** One story per world, by world id (`src/ui/stories.test.ts` checks every world has one). */
 export const STORIES: Record<string, Story> = {
   flow: {

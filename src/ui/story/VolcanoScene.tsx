@@ -100,9 +100,9 @@ export function VolcanoScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
   return (
     <g>
-      <Sea />
+      <g className="story-fallback-scenery"><Sea /></g>
       <g key={rumble} className={rumble === 'still' ? undefined : 'ss-shake'}>
-        <Land />
+        <g className="story-fallback-scenery"><Land /></g>
 
         <Volcano erupting={beat === 0 ? step >= 1 : beat === 1} />
 
@@ -136,7 +136,7 @@ export function VolcanoScene({ beat, arrived, hurry, onArrive }: SceneProps) {
         <Rail a={[-100, TRACK_Y]} b={[660, TRACK_Y]} tint="#F1E1B0" />
         <RideTrain path={[[-90, TRACK_Y], [172, TRACK_Y]]} at={1} hurry={hurry} onReach={(i) => i === 1 && onArrive()} />
         {arrived && (
-          <Pop x={82} y={190} s={0.78}>
+          <Pop fallback x={82} y={190} s={0.78}>
             <PersonArt shirt="#F28C5B" hat="straw" hatColor="#F3D58A" cheer={safe || beat === 0} />
           </Pop>
         )}
@@ -177,8 +177,8 @@ export function VolcanoFarewell({ beat, arrived, onArrive }: SceneProps) {
   const gone = beat === 2 && step >= 1;
   return (
     <g>
-      <Sea />
-      <Land />
+      <g className="story-fallback-scenery"><Sea /></g>
+      <g className="story-fallback-scenery"><Land /></g>
       <Volcano erupting={false} />
       {beat === 2 && (
         <g transform={`translate(${CRATER.x} ${CRATER.y - 50})`}>
@@ -206,7 +206,7 @@ export function VolcanoFarewell({ beat, arrived, onArrive }: SceneProps) {
       <Platform x={28} w={210} />
       <Rail a={[-100, TRACK_Y]} b={[660, TRACK_Y]} tint="#F1E1B0" />
       <RideTrain path={[[-90, TRACK_Y], [172, TRACK_Y], [720, TRACK_Y]]} start={1} at={gone ? 2 : 1} ms={[2300, 2600]} />
-      <Pop x={82} y={190} s={0.78}>
+      <Pop fallback x={82} y={190} s={0.78}>
         <PersonArt shirt="#F28C5B" hat="straw" hatColor="#F3D58A" cheer />
       </Pop>
       {beat === 0 && HOUSES.map((h, i) => <Mark key={i} x={h.x} y={h.y - 34} text="♥" color={VO.roof} delay={i * 200} />)}

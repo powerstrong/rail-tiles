@@ -25,5 +25,5 @@ export function Picture({ stage }: { stage: PiecesStage }) {
 }
 export function PiecesScene({ beat, onArrive }: SceneProps) {
   useEffect(() => onArrive(), [onArrive]);
-  return <><rect width="560" height="300" fill="#eaf3e9" /><ellipse cx="280" cy="260" rx="220" ry="18" fill="#d4e4d9" /><g transform="translate(160 35)">{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${i % 2 * 88 + (beat < 1 ? (i % 2 ? 14 : -14) : 0)} ${Math.floor(i / 2) * 88})`}><Tiles cells={i % 2 ? [[0, 0], [1, 0], [0, 1]] : [[0, 0], [1, 0], [1, 1]]} index={i} /></g>)}</g><text x="280" y="278" textAnchor="middle" fontSize="20" fill="#355a53">{beat > 1 ? '조각을 모으면, 그림이 짠!' : '어떤 그림이 숨어 있을까?'}</text></>;
+  return <><rect className="story-fallback-scenery" width="560" height="300" fill="#eaf3e9" /><ellipse cx="280" cy="260" rx="220" ry="18" fill="#d4e4d9" /><g transform="translate(160 35)">{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${i % 2 * 88 + (beat < 1 ? (i % 2 ? 14 : -14) : 0)} ${Math.floor(i / 2) * 88})`}><Tiles cells={i % 2 ? [[0, 0], [1, 0], [0, 1]] : [[0, 0], [1, 0], [1, 1]]} index={i} /></g>)}</g><text x="280" y="278" textAnchor="middle" fontSize="20" fill="#355a53">{beat > 1 ? '조각을 모으면, 그림이 짠!' : '어떤 그림이 숨어 있을까?'}</text></>;
 }

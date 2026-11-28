@@ -23,13 +23,13 @@ export function Spool({ happy = false }: { happy?: boolean }) {
 }
 export function FlowScene({ beat, hurry, onArrive }: SceneProps) {
   useEffect(() => { if (hurry) onArrive(); }, [hurry, onArrive]);
-  return <><rect width="560" height="300" fill="#eee6d5" />
+  return <><rect className="story-fallback-scenery" width="560" height="300" fill="#eee6d5" />
     {[65,180,295,410].map((x, i) => <g key={x} transform={`translate(${x} 40)`}>
       <path d="M0 0 H82 V115 L41 145 L0 115 Z" fill={i % 2 ? '#d9e5d7' : '#f6d9bf'} stroke="#ad997a" strokeDasharray="4 3" />
       <path d={`M20 30 H60 ${beat ? 'V85 H20' : ''}`} fill="none" stroke={THREADS[i].color} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
       <g style={{ color: THREADS[i].color }}><ThreadMark color={i} x={20} y={30} /><ThreadMark color={i} x={20} y={85} /></g>
     </g>)}
-    <g transform="translate(257 155) scale(.7)"><Spool happy={beat > 0} /></g>
+    <g className="story-fallback-host" transform="translate(257 155) scale(.7)"><Spool happy={beat > 0} /></g>
     <Rail a={[0, TRACK_Y]} b={[560, TRACK_Y]} /><RideTrain path={[[-60, TRACK_Y], [155, TRACK_Y]]} at={1} hurry={hurry} onReach={onArrive} />
   </>;
 }

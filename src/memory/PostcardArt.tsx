@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { ArtImage } from '../ui/art/ArtImage';
+import type { CSSProperties, ReactNode } from 'react';
 import { MEMORY_STAGES } from './stages';
 
 // Original landscape drawings. These never read cards, seeds or picture names.
@@ -44,4 +45,22 @@ export function PostcardArt({ id }: { id: string }) {
       {asset === 'arrival' && <><path d="M136 79V53L155 58L136 64" fill="#dc9b70" stroke="#8d7b61" strokeWidth="2"/><circle cx="146" cy="82" r="8" fill="#58877f"/><path d="M142 82l3 3 5-6" fill="none" stroke="#fff5d6" strokeWidth="2"/></>}
     </> : <><rect width="160" height="100" fill="#dcebed"/><path d="M0 59Q66 39 160 60V100H0Z" fill="#b5c8a1"/>{scenes[asset]}</>}
   </svg>;
+}
+
+/** One landscape or a single 2×5 atlas cell, with the original drawing as its offline fallback. */
+export function IllustratedPostcard({ id, size = 320, loadAtlas = true }: { id: string; size?: number; loadAtlas?: boolean }) {
+  const postcard = MEMORY_STAGES.find(stage => stage.id === id)?.postcard;
+  if (!postcard) return null;
+  const fallback = <PostcardArt id={id} />;
+  if (postcard.map) {
+    if (!loadAtlas) return fallback;
+    const { row, col } = postcard.map;
+    return <span className="memory-landscape memory-atlas-cell">
+      {fallback}
+      <ArtImage id="memory/atlas" format="atlas" className="memory-atlas-detail" sizes={`${2 * size}px`}
+        style={{ '--atlas-col': col, '--atlas-row': row } as CSSProperties} />
+    </span>;
+  }
+  return <ArtImage id={`memory/postcards/${postcard.asset}`} format="postcard" className="memory-landscape"
+    sizes={`${size}px`} fallback={fallback} />;
 }

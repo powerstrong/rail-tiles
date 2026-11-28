@@ -50,14 +50,17 @@ function Leaf({ x, from, lowered }: { x: number; from: 'left' | 'right'; lowered
 function Banks() {
   return (
     <g>
+      <g className="story-fallback-scenery">
         <rect width={SCENE_W} height={SCENE_H} rx={24} fill="#BFE3D2" />
         {/* The river, flowing down the middle. */}
         <rect x={RIVER.x - 6} width={RIVER.w + 12} height={SCENE_H} fill="#E8DDB8" />
         <rect x={RIVER.x} width={RIVER.w} height={SCENE_H} fill="#6FC0E6" />
+      </g>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <path key={i} d={`M${RIVER.x + 18 + (i % 3) * 22} ${i * 50} v18`} stroke="#D6F0FA" strokeWidth={4} strokeLinecap="round" className="ss-flow" style={{ animationDelay: `${-i * 300}ms` }} />
         ))}
 
+      <g className="story-fallback-scenery">
         <g transform="translate(56 74) scale(1.7)">
           <g className="ss-gust">
             <DecorationArt deco="tree" seed={0.3} joins={[]} />
@@ -75,6 +78,7 @@ function Banks() {
         <g transform="translate(530 104) scale(0.95)">
           <DecorationArt deco="house" seed={0.6} joins={[]} />
         </g>
+      </g>
     </g>
   );
 }
@@ -151,7 +155,7 @@ export function RiverScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
       <RideTrain path={[[-90, TRACK_Y], [150, TRACK_Y], [520, TRACK_Y]]} at={across ? 2 : 1} ms={[2300, 2300]} hurry={hurry} onReach={(i) => i === 1 && onArrive()} />
       {arrived && (
-        <Pop x={206} y={190} s={0.78}>
+        <Pop fallback x={206} y={190} s={0.78}>
           <PersonArt shirt="#2FA38C" hat="conductor" hatColor="#E5584F" cheer={beat !== 1} />
         </Pop>
       )}
@@ -216,7 +220,7 @@ export function RiverFarewell({ beat, arrived, onArrive }: SceneProps) {
           <Sparkle x={SPOUT.x} y={TRACK_Y - 6} color="#9FD6F2" />
         </>
       )}
-      <Pop x={452} y={190} s={0.78}>
+      <Pop fallback x={452} y={190} s={0.78}>
         <PersonArt shirt="#2FA38C" hat="conductor" hatColor="#E5584F" cheer={beat !== 1} />
       </Pop>
       {beat === 2 && (

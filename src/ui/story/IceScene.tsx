@@ -32,6 +32,7 @@ function Pine({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 function Snowfield() {
   return (
     <g>
+      <g className="story-fallback-scenery">
         <rect width={SCENE_W} height={SCENE_H} rx={24} fill="#DCEFF9" />
         <Pine x={34} y={34} s={0.9} />
         <Pine x={528} y={40} />
@@ -41,6 +42,7 @@ function Snowfield() {
         <g transform="translate(430 30) scale(0.42)">
           <SnowArt />
         </g>
+      </g>
 
         {/* The ice lane, one row of tiles. */}
         <rect x={30} y={LANE_Y - 41} width={500} height={82} rx={16} fill={ICE.iceEdge} />

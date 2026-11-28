@@ -8,7 +8,7 @@ import { MemoryBoard } from './MemoryBoard';
 import { MemoryArt } from './MemoryArt';
 import { MEMORY_CHAPTERS } from './stages';
 import { MemoryPostcard } from './MemoryPostcard';
-import { PostcardArt } from './PostcardArt';
+import { IllustratedPostcard } from './PostcardArt';
 import './memory.css';
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 export function MemoryScreen({ stage, bestStars, hasNext, onCleared, onBack, onNext }: GameProps<MemoryStage>) {
@@ -62,7 +62,7 @@ export function MemoryScreen({ stage, bestStars, hasNext, onCleared, onBack, onN
     </BoardMap>
     </BoardFirst>
     <div className="memory-tools play-keep"><button onClick={() => { dispatch({ type: 'restart', stage, seed: newSeed() }); showBoard(); }}>↻ 새로 섞어 시작</button><button disabled={completed} onClick={() => dispatch({ type: 'hint' })}>본 짝 알려주기 · 사용하면 최대 ★★</button></div>
-    {completed && <StageCompletion className="memory-result" stars={rating} hasNext={hasNext} onNext={onNext} onBack={onBack} nextClassName="memory-primary">{stage.postcard && <figure className="memory-result-postcard"><PostcardArt id={stage.id}/></figure>}</StageCompletion>}
+    {completed && <StageCompletion className="memory-result" stars={rating} hasNext={hasNext} onNext={onNext} onBack={onBack} nextClassName="memory-primary">{stage.postcard && <figure className="memory-result-postcard"><IllustratedPostcard id={stage.id} size={80} loadAtlas={false} /></figure>}</StageCompletion>}
     <p className="memory-note" role="status">{state.note || (completed ? '모든 짝이 제자리를 찾았어요!' : state.pendingMismatch ? '다음 카드를 누르면 바로 이어져요.' : '천천히 기억해요. 몇 번이든 괜찮아요.')}</p>
     <p className="memory-limits">★★★ {limits.three}번 이하 · ★★ {limits.two}번 이하{state.hinted ? ' · 힌트 사용: 최대 ★★' : ''}</p>
     <label className="memory-observe"><input type="checkbox" checked={manualCover} onChange={e => setManualCover(e.target.checked)}/>다음 카드를 누를 때 덮기</label>

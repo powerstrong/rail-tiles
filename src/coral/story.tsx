@@ -7,9 +7,9 @@ import { CoralEmblem } from './art';
 function CoralScene({ beat, hurry, onArrive }: SceneProps) {
   useEffect(() => { if (hurry) onArrive(); }, [hurry, onArrive]);
   return <>
-    <rect width="560" height="300" fill="#dcf3ee" /><path d="M0 215Q160 190 310 216T560 205V300H0Z" fill="#e1d3ad" />
+    <rect className="story-fallback-scenery" width="560" height="300" fill="#dcf3ee" /><path className="story-fallback-scenery" d="M0 215Q160 190 310 216T560 205V300H0Z" fill="#e1d3ad" />
     {[65, 140, 400, 490].map((x, i) => <g key={x} transform={`translate(${x} 205)`}><path d="M0 0V-70m0 30-20-16m20-1 18-25m-18 60-20-12" stroke={COLORS[beat >= 2 ? 2 : i]} fill="none" strokeWidth="12" strokeLinecap="round" /><circle cx="22" cy="-92" r="5" fill="none" stroke="#83c8be" strokeWidth="2" /></g>)}
-    <g transform="translate(280 157)"><CoralEmblem size={95} /></g>
+    <g className="story-fallback-host" transform="translate(280 157)"><CoralEmblem size={95} /></g>
     <Rail a={[0, TRACK_Y]} b={[560, TRACK_Y]} /><RideTrain path={[[-60, TRACK_Y], [170, TRACK_Y]]} at={1} hurry={hurry} onReach={onArrive} />
   </>;
 }

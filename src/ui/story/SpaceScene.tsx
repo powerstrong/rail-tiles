@@ -101,7 +101,7 @@ export function SpaceScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
   return (
     <g>
-      <Sky />
+      <g className="story-fallback-scenery"><Sky /></g>
       <Deck lit={docked} />
       {beat === 1 && step >= 1 && <Gravity dir="down" />}
       {beat === 2 && step >= 1 && step < 3 && <Gravity dir="right" />}
@@ -118,7 +118,7 @@ export function SpaceScene({ beat, arrived, hurry, onArrive }: SceneProps) {
       <Rail a={[-100, TRACK_Y]} b={[660, TRACK_Y]} tint="#3B4886" />
       <RideTrain path={[[-90, TRACK_Y], [150, TRACK_Y]]} at={1} hurry={hurry} onReach={(i) => i === 1 && onArrive()} />
       {arrived && (
-        <Pop x={196} y={150} s={0.62}>
+        <Pop fallback x={196} y={150} s={0.62}>
           <g className="ss-float">
             <CapsuleArt capsule={3} docked={beat === 2} />
           </g>
@@ -171,7 +171,7 @@ export function SpaceFarewell({ beat, arrived, onArrive }: SceneProps) {
   const gone = beat === 2 && step >= 1;
   return (
     <g>
-      <Sky />
+      <g className="story-fallback-scenery"><Sky /></g>
       <Deck lit />
       {SPOTS[2].map(([c, r], i) => (
         <g key={i} transform={`translate(${at(c, r).x} ${at(c, r).y}) scale(0.6)`}>
@@ -194,7 +194,7 @@ export function SpaceFarewell({ beat, arrived, onArrive }: SceneProps) {
         <circle key={t} cx={RAMP[0][0] + (RAMP[1][0] - RAMP[0][0]) * t} cy={RAMP[0][1] + (RAMP[1][1] - RAMP[0][1]) * t - 30} r={3} fill="#FFF6D6" className="space-twinkle" style={{ animationDelay: `${i * 0.4}s` }} />
       ))}
       <RideTrain path={[[-90, TRACK_Y], [150, TRACK_Y], RAMP[0], RAMP[1]]} start={1} at={gone ? 3 : 1} ms={[2300, 0, 3200]} />
-      <Pop x={196} y={150} s={0.62}>
+      <Pop fallback x={196} y={150} s={0.62}>
         <g className="ss-float">
           <CapsuleArt capsule={3} docked />
         </g>

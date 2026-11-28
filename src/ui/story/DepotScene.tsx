@@ -58,11 +58,13 @@ function Shed() {
 function Yard() {
   return (
     <g>
+      <g className="story-fallback-scenery">
         <rect width={SCENE_W} height={SCENE_H} rx={24} fill="#E6DDCC" />
         {Array.from({ length: 40 }, (_, i) => (
           <circle key={i} cx={(i * 97) % 560} cy={(i * 53) % 300} r={2 + (i % 3)} fill="#D6CAB3" />
         ))}
         <Shed />
+      </g>
 
         {/* The yard floor, its fence, and the gates on the train's line. */}
         <rect x={YX - 8} y={YY - 8} width={CELL * 5 + 16} height={CELL * 4 + 16} rx={14} fill={DP.frame} />
@@ -148,7 +150,7 @@ export function DepotScene({ beat, arrived, hurry, onArrive }: SceneProps) {
       {beat === 1 && step >= 1 && <Mark x={YX + CELL} y={LINE_Y - 44} text="!" color="#E5584F" />}
       {done && <Sparkle x={YX + CELL * 5 + 24} y={LINE_Y} />}
       {arrived && (
-        <Pop x={130} y={YY - 12} s={0.74}>
+        <Pop fallback x={130} y={YY - 12} s={0.74}>
           <PersonArt shirt="#E0782E" hat="helmet" hatColor="#F4C24F" cheer={beat !== 1} />
           {beat === 0 && (
             <g transform="translate(-28 -14)">
@@ -212,7 +214,7 @@ export function DepotFarewell({ beat, arrived, onArrive }: SceneProps) {
           <Tag x={STOP_X} y={LINE_Y + 40} text="반짝반짝!" color="#2E6F8E" />
         </>
       )}
-      <Pop x={130} y={YY - 12} s={0.74}>
+      <Pop fallback x={130} y={YY - 12} s={0.74}>
         <PersonArt shirt="#E0782E" hat="helmet" hatColor="#F4C24F" cheer={beat !== 1} />
         {beat === 2 && (
           <g transform="translate(-28 -14)">

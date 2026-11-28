@@ -12,8 +12,7 @@ import { layoutRoutes } from './ui/routeLayout';
 import { RouteMap, type StationInfo } from './ui/RouteMap';
 import { StageSelect } from './ui/StageSelect';
 import { TitleScreen } from './ui/TitleScreen';
-import { STORIES, farewellId } from './ui/stories';
-import { WorldStory } from './ui/WorldStory';
+import { farewellId } from './ui/story/ids';
 import { WORLDS, type World, type WorldStage, openedNote, stageCards, untouched, worldById } from './worlds';
 
 /** The 실험실: its own chunk, loaded only when opened. */
@@ -22,6 +21,8 @@ const LabApp = lazy(() => import('./lab2/LabApp'));
 const Garage = lazy(() => import('./ui/Garage').then(module => ({ default: module.Garage })));
 const SaveScreen = lazy(() => import('./ui/SaveScreen').then(module => ({ default: module.SaveScreen })));
 const DailyBoard = lazy(() => import('./ui/DailyBoard').then(module => ({ default: module.DailyBoard })));
+
+const WorldStory = lazy(() => import('./ui/WorldStory').then(module => ({ default: module.WorldStory })));
 
 type Screen =
   | { name: 'title' }
@@ -130,10 +131,10 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
 
   const onCleared = (id: string, stars: Stars) => setProgress((p) => recordClear(p, id, stars));
   /** The story plays on the way into a world, once, unless the world was already being played. */
-  const storyFirst = (w: World) => !!STORIES[w.id] && untouched(w, progress);
+  const storyFirst = (w: World) => untouched(w, progress);
   const conquered = (w: World) => w.stages.every((s) => cleared.has(s.id));
   /** The farewell plays once a world is all cleared, on the way back to its stage list. */
-  const farewellDue = (w: World) => !!STORIES[w.id] && conquered(w) && !progress.stories?.includes(farewellId(w.id));
+  const farewellDue = (w: World) => conquered(w) && !progress.stories?.includes(farewellId(w.id));
   /** To a world's stage list, by way of its arrival or farewell when one is due. */
   const enter = (w: World) =>
     setScreen(storyFirst(w) ? { name: 'story', world: w.id } : farewellDue(w) ? { name: 'story', world: w.id, farewell: true } : { name: 'select', world: w.id });
@@ -309,14 +310,12 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
   const Game = world.Game;
 
   if (screen.name === 'story') {
-    const story = STORIES[world.id];
-    if (!story) return null;
     return (
       <WorldStory
         key={`${world.id}${screen.farewell ? ':bye' : ''}`}
         place={world.title}
         color={world.color}
-        story={story}
+        worldId={world.id}
         mode={screen.farewell ? 'farewell' : 'arrive'}
         first={!world.unlockAfter}
         onDone={() => {
@@ -351,8 +350,8 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
         allCleared={world.stages.every((s) => cleared.has(s.id))}
         onPick={(index) => playStage(world, index)}
         onBack={() => setScreen({ name: 'worlds' })}
-        onStory={STORIES[world.id] ? () => setScreen({ name: 'story', world: world.id }) : undefined}
-        onFarewell={STORIES[world.id] && conquered(world) ? () => setScreen({ name: 'story', world: world.id, farewell: true }) : undefined}
+        onStory={() => setScreen({ name: 'story', world: world.id })}
+        onFarewell={conquered(world) ? () => setScreen({ name: 'story', world: world.id, farewell: true }) : undefined}
         daily={
           daily && {
             title: todays?.stage?.title ?? null,

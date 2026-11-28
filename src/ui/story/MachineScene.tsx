@@ -93,7 +93,7 @@ export function MachineScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
   return (
     <g>
-      <Floor />
+      <g className="story-fallback-scenery"><Floor /></g>
       <Belt paused={dark} />
 
       {/* Lights out. */}
@@ -125,7 +125,7 @@ export function MachineScene({ beat, arrived, hurry, onArrive }: SceneProps) {
       <Rail a={[-100, TRACK_Y]} b={[660, TRACK_Y]} tint="#C9CFDB" />
       <RideTrain path={[[-90, TRACK_Y], [170, TRACK_Y]]} at={1} hurry={hurry} onReach={(i) => i === 1 && onArrive()} />
       {arrived && (
-        <Pop x={78} y={192} s={0.75}>
+        <Pop fallback x={78} y={192} s={0.75}>
           <RobotArt mood={mood} />
         </Pop>
       )}
@@ -151,7 +151,7 @@ export function MachineFarewell({ beat, arrived, onArrive }: SceneProps) {
   const gone = beat === 2 && step >= 1;
   return (
     <g>
-      <Floor />
+      <g className="story-fallback-scenery"><Floor /></g>
       <Belt paused={false} />
       <g transform={`translate(${LASER.x} ${LASER.y}) scale(0.5)`}>
         <LaserArt dir={1} color="white" />
@@ -171,7 +171,7 @@ export function MachineFarewell({ beat, arrived, onArrive }: SceneProps) {
       <Platform x={28} w={210} />
       <Rail a={[-100, TRACK_Y]} b={[660, TRACK_Y]} tint="#C9CFDB" />
       <RideTrain path={[[-90, TRACK_Y], [170, TRACK_Y], [720, TRACK_Y]]} start={1} at={gone ? 2 : 1} ms={[2300, 2600]} />
-      <Pop x={78} y={192} s={0.75}>
+      <Pop fallback x={78} y={192} s={0.75}>
         <g className={beat === 2 ? 'ss-hop' : undefined} style={{ animationIterationCount: 'infinite' }}>
           <RobotArt mood="happy" />
         </g>

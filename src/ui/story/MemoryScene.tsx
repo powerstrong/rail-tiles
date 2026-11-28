@@ -3,7 +3,7 @@ import { MemoryArt } from '../../memory/MemoryArt';
 import { Rail, RideTrain, TRACK_Y, type SceneProps } from './kit';
 export function MemoryScene({ beat, hurry, onArrive }: SceneProps) {
   return <>
-    <rect width="560" height="300" fill="#e7eddb"/>
+    <rect className="story-fallback-scenery" width="560" height="300" fill="#e7eddb"/>
     <path d="M85 190V65H475V190" fill="#e0bb87" stroke="#a4845f" strokeWidth="5"/>
     <path d="M85 130H475" stroke="#a4845f" strokeWidth="5"/>
     {[140, 240, 340, 440].map((x, i) => <g key={x} transform={`translate(${x - 30} 72)`}>

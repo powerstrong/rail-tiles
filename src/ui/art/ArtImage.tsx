@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function ArtImage({ id, themed, ...props }: Props) {
-  const theme = useSyncExternalStore(subscribeTheme, currentTheme);
+  const theme = useSyncExternalStore(subscribeTheme, currentTheme, () => 'light' as const);
   const variant = themed ? `${id}-${theme}` : id;
   return <ArtVariant key={variant} {...props} id={variant} />;
 }
@@ -26,7 +26,7 @@ function ArtVariant({ id, format, sizes, className, style, alt = '', focalPoint,
   const [status, setStatus] = useState<'pending' | 'ready' | 'error'>('pending');
   const { width, height } = artFormats[format];
   const src = import.meta.env.BASE_URL + artPath(id, 1);
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const saveData = typeof navigator !== 'undefined' && (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   const srcSet = saveData ? undefined : `${src} ${width}w, ${import.meta.env.BASE_URL + artPath(id, 2)} ${width * 2}w`;
   return <span className={`art-image${className ? ` ${className}` : ''}`} data-art={status}
     style={{ aspectRatio: `${width}/${height}`, ...style }}>

@@ -34,6 +34,7 @@ function Flower({ x, y, color, delay }: { x: number; y: number; color: string; d
 function Village() {
   return (
     <g>
+      <g className="story-fallback-scenery">
         <rect width={SCENE_W} height={SCENE_H} rx={24} fill="#C8E4A6" />
         <path d="M0 196 H560" stroke="#BEDD9B" strokeWidth={6} opacity={0.6} />
         {FLOWERS.map(([x, y, c], i) => (
@@ -51,6 +52,7 @@ function Village() {
         <g transform="translate(528 58) scale(1.5)">
           <DecorationArt deco="tree" seed={0.55} joins={[]} />
         </g>
+      </g>
 
         <Platform x={60} w={210} />
         <Platform x={466} w={92} />
@@ -116,7 +118,7 @@ export function TrainScene({ beat, arrived, hurry, onArrive }: SceneProps) {
 
       <RideTrain path={[[-90, TRACK_Y], [190, TRACK_Y], [508, TRACK_Y]]} at={across ? 2 : 1} ms={[2300, 2000]} hurry={hurry} onReach={(i) => i === 1 && onArrive()} />
       {arrived && (
-        <Pop x={244} y={190} s={0.8}>
+        <Pop fallback x={244} y={190} s={0.8}>
           <PersonArt shirt="#2F5D8A" hat="conductor" hatColor="#2F5D8A" cheer={beat !== 1} />
         </Pop>
       )}
@@ -176,7 +178,7 @@ export function TrainFarewell({ beat, arrived, onArrive }: SceneProps) {
         </g>
       ))}
       <RideTrain path={[[-90, TRACK_Y], [190, TRACK_Y], [720, TRACK_Y]]} start={1} at={gone ? 2 : 1} ms={[2300, 2800]} />
-      <Pop x={244} y={190} s={0.8}>
+      <Pop fallback x={244} y={190} s={0.8}>
         <PersonArt shirt="#2F5D8A" hat="conductor" hatColor="#2F5D8A" cheer />
       </Pop>
       {beat === 0 && step >= 1 && (

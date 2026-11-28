@@ -82,7 +82,7 @@ test('memory: initial map, thirty stages, one-star unlock, immediate results and
     if (n === 8) { await page.evaluate(() => window.scrollTo(0, 0)); await shot(page, '03-complete'); }
     if (n === 29) {
       await expect(result.getByRole('button')).toHaveText(['스테이지 고르기']);
-      await expect(result.locator('.memory-result-postcard svg')).toBeVisible();
+      await expect(result.locator('.memory-result-postcard > .memory-landscape')).toBeVisible();
       await result.evaluate(node => node.scrollIntoView({ block: 'end', behavior: 'auto' })); await shot(page, 'ch23-final-complete');
     }
     await expect.poll(() => page.evaluate(({ key, id }) => JSON.parse(localStorage.getItem(key) ?? '{}').stars?.[id], { key: PROGRESS_KEY, id: stage.id })).toBeGreaterThanOrEqual(1);
@@ -101,7 +101,10 @@ test('memory: initial map, thirty stages, one-star unlock, immediate results and
   await page.getByRole('button', { name: '스테이지 고르기', exact: true }).click();
   await page.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await page.getByRole('button', { name: '발견한 엽서 20 / 20 +', exact: true }).click();
-  await expect(page.locator('.memory-map .memory-landscape')).toHaveCount(10);
+  await expect(page.locator('.memory-map > div > .memory-landscape')).toHaveCount(10);
+  await page.locator('.memory-map').scrollIntoViewIfNeeded();
+  await expect(page.locator('.memory-atlas')).toHaveAttribute('data-art', 'ready');
+  await expect(page.locator('.memory-map-missing')).toHaveCount(0);
   await expect(page.locator('#memory-album')).toContainText('탐험 지도 완성!');
   await page.locator('.memory-map').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'auto' }));
   await shot(page, 'ch23-map');
@@ -228,7 +231,7 @@ test('memory: legacy save, partial rewards, storage event and 8/10-pair responsi
   await expect(result.getByRole('button')).toHaveText(['스테이지 고르기']);
   await expect(result).not.toContainText('탐험 지도 완성');
   await expect(result).not.toContainText('30판을 모두');
-  await expect(result.locator('.memory-result-postcard svg')).toBeVisible();
+  await expect(result.locator('.memory-result-postcard > .memory-landscape')).toBeVisible();
   await expect(page.getByRole('button', { name: '다음 스테이지 →', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: '스테이지 고르기', exact: true }).click();
   await page.getByRole('button', { name: '발견한 엽서 2 / 20 +', exact: true }).click();

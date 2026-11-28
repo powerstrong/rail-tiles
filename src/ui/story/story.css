@@ -680,3 +680,52 @@
     transform: scale(1.04, 0.95);
   }
 }
+
+.story-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 300;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+}
+.story-stage > .art-image { position: absolute; }
+.story-backdrop { inset: 0; }
+.story-stage .story-scene { display: block; position: relative; border-radius: 0; box-shadow: none; }
+.story-stage:has(.story-backdrop[data-art='ready']) .story-fallback-scenery,
+.story-stage:has(.story-host[data-art='ready']) .story-fallback-host { display: none; }
+.story-host {
+  z-index: 1;
+  left: var(--speaker);
+  bottom: 12%;
+  height: 68%;
+  width: 29%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.story-host > img, .story-gift > img { object-fit: contain; }
+.story-gift { z-index: 1; width: 21%; bottom: 5%; right: 6%; pointer-events: none; }
+.story-gift.on-left { left: 6%; right: auto; }
+.story-stage:has(.story-gift[data-art='ready']) .story-fallback-gift { display: none; }
+.story-bubble::before { left: clamp(18px, calc(var(--speaker) - 12px), calc(100% - 42px)); }
+.story-name { background: var(--surface-raised); color: var(--ink); }
+.story-line { font-size: 16px; line-height: 24px; }
+.story-bubble.shown { opacity: 1; }
+.story-bubble.shown, .story-line { animation: story-up .2s ease-out both; }
+.story-actions button { min-height: 44px; }
+.story-place { font-size: clamp(22px, 6vw, 30px); color: var(--ink); }
+html[data-theme='dark'] .story-place { color: var(--ink); }
+
+@media (max-width: 360px) {
+  .story { padding-inline: 12px; }
+}
+@media (max-height: 480px) {
+  .story-stage { height: 50px; aspect-ratio: auto; box-shadow: none; background: none; }
+  .story-stage .art-image { display: none; }
+  .story-stage:has(.story-backdrop[data-art='ready']) .story-fallback-scenery,
+  .story-stage:has(.story-host[data-art='ready']) .story-fallback-host { display: initial; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-bubble.shown, .story-line { animation: none; }
+}

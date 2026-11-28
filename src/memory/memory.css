@@ -78,3 +78,18 @@
 .memory-postcard-large figcaption { padding: 8px; font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) { .memory-postcard-covers span { transition: none; } }
 .memory-heading h1:focus { outline: none; }
+
+.memory-map { position: relative; max-width: 640px; }
+.memory-map > div { position: relative; }
+.memory-map > .memory-atlas { position: absolute; inset: 0; }
+.memory-map:has(.memory-atlas[data-art='ready']) > div > .memory-landscape { visibility: hidden; }
+.memory-postcard-list .art-image.memory-landscape,
+.memory-postcard-large .art-image.memory-landscape { height: auto; padding: 0; }
+.memory-postcard-large { max-width: 320px; }
+.memory-atlas-cell { position: relative; aspect-ratio: 8 / 5; height: auto; overflow: hidden; }
+.memory-atlas-detail {
+  position: absolute;
+  inset: calc(-100% * var(--atlas-row)) auto auto calc(-100% * var(--atlas-col));
+  width: 200%;
+  height: 500%;
+}
