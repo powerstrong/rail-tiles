@@ -2,13 +2,13 @@ import type { Dir } from '../engine/dir';
 
 /** Penguin world palette: cold, bright and friendly. */
 export const ICE = {
-  ice: '#DDF1FA',
-  iceAlt: '#D3ECF8',
-  iceEdge: '#B4DAEC',
+  ice: '#d7ebf1',
+  iceAlt: '#cfe5ee',
+  iceEdge: '#adcedd',
   iceHi: '#F5FCFF',
-  frame: '#9FD0E8',
-  frameDark: '#6FAED0',
-  frameHi: '#CBE9F6',
+  frame: '#91bccc',
+  frameDark: '#628eaa',
+  frameHi: '#bbdce7',
   water: '#3A8CC4',
   waterDeep: '#2C74A8',
   waterHi: '#8FD0F0',
@@ -36,9 +36,9 @@ export const IGLOO_COLORS = ['#8E6BD1', '#2FA38C', '#E0782E', '#D85A8C'];
 export function IceTile({ seed }: { seed: number }) {
   return (
     <g>
-      <rect x={-47} y={-47} width={94} height={94} rx={14} fill={seed > 0.5 ? ICE.ice : ICE.iceAlt} />
-      <rect x={-47} y={41} width={94} height={6} rx={3} fill={ICE.iceEdge} opacity={0.7} />
-      <path d={seed > 0.3 ? 'M-30 -22 L-12 -34 M-24 -10 L-4 -24' : 'M10 18 L28 6 M18 30 L34 19'} stroke={ICE.iceHi} strokeWidth={5} strokeLinecap="round" />
+      <rect x={-47} y={-47} width={94} height={94} rx={14} fill={seed > 0.5 ? `var(--ice-floor, ${ICE.ice})` : `var(--ice-floor-alt, ${ICE.iceAlt})`} />
+      <rect x={-47} y={41} width={94} height={6} rx={3} fill={`var(--ice-edge, ${ICE.iceEdge})`} opacity={0.68} />
+      {seed > 0.6 && <path d="M-32 -22 L-17 -31" stroke={ICE.iceHi} opacity=".38" strokeWidth={3} strokeLinecap="round" />}
     </g>
   );
 }

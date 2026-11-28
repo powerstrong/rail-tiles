@@ -4,13 +4,13 @@ import type { Dir } from '../engine/dir';
 export const SP = {
   space: '#141B33',
   spaceHi: '#1F2A4D',
-  floor: '#2C3B66',
-  floorAlt: '#293760',
-  floorEdge: '#22305A',
-  rivet: '#4A5C8E',
-  frame: '#9AA8C7',
-  frameDark: '#6C7AA0',
-  frameHi: '#C9D3EA',
+  floor: '#303d5c',
+  floorAlt: '#2c3857',
+  floorEdge: '#23304d',
+  rivet: '#465673',
+  frame: '#8a9bb7',
+  frameDark: '#5a6c8a',
+  frameHi: '#b6c4db',
   panel: '#B9C3DA',
   panelDark: '#7F8BAA',
   hazard: '#F2C13A',
@@ -56,10 +56,10 @@ export function FloorTile({ seed }: { seed: number }) {
     <g>
       <rect x={-48} y={-48} width={96} height={96} rx={12} fill={seed > 0.5 ? SP.floor : SP.floorAlt} />
       <rect x={-48} y={42} width={96} height={6} rx={3} fill={SP.floorEdge} opacity={0.7} />
-      <circle cx={-37} cy={-37} r={2.5} fill={SP.rivet} />
-      <circle cx={37} cy={-37} r={2.5} fill={SP.rivet} />
-      <circle cx={-37} cy={33} r={2.5} fill={SP.rivet} />
-      <circle cx={37} cy={33} r={2.5} fill={SP.rivet} />
+      <circle cx={-37} cy={-37} r={2.25} fill={SP.rivet} opacity=".64" />
+      <circle cx={37} cy={-37} r={2.25} fill={SP.rivet} opacity=".64" />
+      <circle cx={-37} cy={33} r={2.25} fill={SP.rivet} opacity=".64" />
+      <circle cx={37} cy={33} r={2.25} fill={SP.rivet} opacity=".64" />
     </g>
   );
 }

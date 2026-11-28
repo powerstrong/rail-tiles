@@ -1,9 +1,9 @@
 /** Volcano island palette: green grass, dark basalt, glowing lava. */
 export const VO = {
-  grass: '#8CCB5E',
-  grassAlt: '#83C257',
-  grassEdge: '#6FA845',
-  grassHi: '#A9DD7F',
+  grass: '#a8be78',
+  grassAlt: '#9db36e',
+  grassEdge: '#7f9658',
+  grassHi: '#c4d39a',
   frame: '#6B4A3A',
   frameDark: '#4E3428',
   frameHi: '#8C6650',
@@ -40,7 +40,8 @@ export function GrassTile({ seed }: { seed: number }) {
       <path
         d={seed > 0.3 ? 'M-26 -14 l4 -10 l4 10 M-14 -18 l3 -8 l3 8' : 'M14 22 l4 -10 l4 10 M26 18 l3 -8 l3 8'}
         stroke={VO.grassHi}
-        strokeWidth={4}
+        opacity=".54"
+        strokeWidth={3}
         fill="none"
         strokeLinecap="round"
         strokeLinejoin="round"

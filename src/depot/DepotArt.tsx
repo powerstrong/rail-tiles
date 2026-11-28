@@ -5,17 +5,17 @@ import type { Vehicle } from './model';
 
 /** Depot world palette: concrete yard, brick walls, brass and a deep teal accent. */
 export const DP = {
-  floor: '#ECE7DD',
-  floorAlt: '#E4DED2',
-  floorEdge: '#D2CABB',
+  floor: '#e8dfd2',
+  floorAlt: '#e4dace',
+  floorEdge: '#d1c3af',
   bolt: '#C9C0AE',
-  rail: '#A7ADB6',
+  rail: '#8f9295',
   railHi: '#C9CED6',
-  tie: '#CDB89B',
-  frame: '#B8673F',
-  frameDark: '#8E4A2B',
-  frameHi: '#D98E62',
-  mortar: '#9C5434',
+  tie: '#baa588',
+  frame: '#a46e4d',
+  frameDark: '#79503a',
+  frameHi: '#ca9973',
+  mortar: '#896047',
   teal: '#2E6F8E',
   brass: '#E0B145',
   brassDark: '#B88A26',
@@ -63,8 +63,8 @@ export function FloorTile({ seed }: { seed: number }) {
     <g>
       <rect x={-48} y={-48} width={96} height={96} rx={10} fill={seed > 0.5 ? DP.floor : DP.floorAlt} />
       <rect x={-48} y={42} width={96} height={6} rx={3} fill={DP.floorEdge} opacity={0.6} />
-      <circle cx={-36} cy={-36} r={2.5} fill={DP.bolt} />
-      <circle cx={36} cy={36} r={2.5} fill={DP.bolt} />
+      <circle cx={-36} cy={-36} r={2.25} fill={DP.bolt} opacity=".62" />
+      <circle cx={36} cy={36} r={2.25} fill={DP.bolt} opacity=".62" />
     </g>
   );
 }

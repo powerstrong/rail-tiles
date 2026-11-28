@@ -2,12 +2,12 @@ import type { Dir } from '../engine/dir';
 import type { Color } from './model';
 
 export const MC = {
-  floor: '#36405A',
-  floorAlt: '#323B53',
-  bolt: '#4A5571',
-  frame: '#56617C',
-  frameDark: '#3C4459',
-  frameHi: '#7C88A6',
+  floor: '#394654',
+  floorAlt: '#35424f',
+  bolt: '#4b5762',
+  frame: '#566576',
+  frameDark: '#374352',
+  frameHi: '#8395a7',
   wall: '#8A94A6',
   wallDark: '#6F7A8E',
   steel: '#59647D',
@@ -34,7 +34,7 @@ export function FloorTile({ alt }: { alt: boolean }) {
         [-36, 36],
         [36, 36],
       ].map(([x, y]) => (
-        <circle key={`${x},${y}`} cx={x} cy={y} r={3.5} fill={MC.bolt} />
+        <circle key={`${x},${y}`} cx={x} cy={y} r={2.5} fill={MC.bolt} opacity=".64" />
       ))}
     </g>
   );

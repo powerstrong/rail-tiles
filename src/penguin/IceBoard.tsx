@@ -19,9 +19,9 @@ const IceGround = memo(function IceGround({ stage }: { stage: PenguinStage }) {
   const h = stage.height * ICE_CELL;
   return (
     <g>
-      <rect x={-PAD + 2} y={-PAD + 8} width={w + PAD * 2} height={h + PAD * 2} rx={28} fill={ICE.frameDark} />
-      <rect x={-PAD} y={-PAD} width={w + PAD * 2} height={h + PAD * 2} rx={28} fill={ICE.frame} />
-      <rect x={-PAD + 8} y={-PAD + 5} width={w + PAD * 2 - 16} height={5} rx={2.5} fill={ICE.frameHi} />
+      <rect x={-PAD + 2} y={-PAD + 8} width={w + PAD * 2} height={h + PAD * 2} rx={28} fill={`var(--ice-frame-edge, ${ICE.frameDark})`} />
+      <rect x={-PAD} y={-PAD} width={w + PAD * 2} height={h + PAD * 2} rx={28} fill={`var(--ice-frame, ${ICE.frame})`} />
+      <rect x={-PAD + 8} y={-PAD + 5} width={w + PAD * 2 - 16} height={5} rx={2.5} fill={`var(--ice-frame-light, ${ICE.frameHi})`} />
       {stage.tiles.map((tile, i) => {
         const x = cx(stage, i);
         const y = cy(stage, i);

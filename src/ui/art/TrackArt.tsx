@@ -44,7 +44,7 @@ export function SegmentArt({ seg, tint }: { seg: Segment; tint?: string }) {
       {[left, right].map((d) => (
         <g key={d}>
           <path d={d} stroke={C.steel} strokeWidth={5} fill="none" />
-          <path d={d} stroke={C.steelHi} strokeWidth={1.7} fill="none" />
+          <path d={d} stroke={C.steelHi} strokeWidth={1.5} fill="none" opacity=".88" />
         </g>
       ))}
     </g>
@@ -69,7 +69,7 @@ function RailsOnly({ seg, ties }: { seg: Segment; ties: number[] }) {
       {[segmentPath(seg, -GAUGE, CELL), segmentPath(seg, GAUGE, CELL)].map((d) => (
         <g key={d}>
           <path d={d} stroke={C.steel} strokeWidth={5} fill="none" />
-          <path d={d} stroke={C.steelHi} strokeWidth={1.7} fill="none" />
+          <path d={d} stroke={C.steelHi} strokeWidth={1.5} fill="none" opacity=".88" />
         </g>
       ))}
     </g>

@@ -142,9 +142,9 @@ const StaticLayer = memo(function StaticLayer({ stage }: { stage: Stage }) {
     <g>
       <rect x={-BOARD_PAD + 3} y={-BOARD_PAD + 9} width={w + BOARD_PAD * 2} height={h + BOARD_PAD * 2} rx={30} fill={C.shadow} />
       <rect x={-BOARD_PAD} y={-BOARD_PAD + 6} width={w + BOARD_PAD * 2} height={h + BOARD_PAD * 2} rx={30} fill={C.boardWoodDark} />
-      <rect x={-BOARD_PAD} y={-BOARD_PAD} width={w + BOARD_PAD * 2} height={h + BOARD_PAD * 2} rx={30} fill={C.boardWoodHi} />
-      <rect x={-BOARD_PAD + 3} y={-BOARD_PAD + 4} width={w + BOARD_PAD * 2 - 6} height={h + BOARD_PAD * 2 - 5} rx={27} fill={C.boardWood} />
-      <rect x={-BOARD_PAD + 9} y={-BOARD_PAD + 6} width={w + BOARD_PAD * 2 - 18} height={4} rx={2} fill={C.boardWoodHi} opacity={0.7} />
+      <rect x={-BOARD_PAD} y={-BOARD_PAD} width={w + BOARD_PAD * 2} height={h + BOARD_PAD * 2} rx={30} fill={`var(--rail-frame-light, ${C.boardWoodHi})`} />
+      <rect x={-BOARD_PAD + 3} y={-BOARD_PAD + 4} width={w + BOARD_PAD * 2 - 6} height={h + BOARD_PAD * 2 - 5} rx={27} fill={`var(--rail-frame, ${C.boardWood})`} />
+      <rect x={-BOARD_PAD + 9} y={-BOARD_PAD + 6} width={w + BOARD_PAD * 2 - 18} height={4} rx={2} fill={`var(--rail-frame-light, ${C.boardWoodHi})`} opacity={0.7} />
       <rect x={-8} y={-8} width={w + 16} height={h + 16} rx={19} fill={C.boardWoodDark} />
       <rect x={-6} y={-4} width={w + 12} height={h + 10} rx={17} fill={C.boardInset} />
       {tiles}
@@ -302,7 +302,7 @@ export function Board(props: BoardProps) {
 
   return (
     <svg
-      className="board"
+      className="board rail-board"
       viewBox={`${-BOARD_PAD} ${-BOARD_PAD} ${w + BOARD_PAD * 2} ${h + BOARD_PAD * 2 + 10}`}
       ref={svgRef}
       role="grid"

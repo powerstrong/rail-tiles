@@ -14,3 +14,24 @@
 }
 
 .art-image[data-art='pending'] > img { visibility: hidden; }
+
+/* Night pigments for the board furniture. Puzzle pieces keep their own colours. */
+html[data-theme='dark'] .rail-board {
+  --rail-grass: #a9bd93;
+  --rail-grass-alt: #a2b58a;
+  --rail-grass-edge: #819975;
+  --rail-frame: #a78768;
+  --rail-frame-light: #c6a684;
+}
+html[data-theme='dark'] .ice-board {
+  --ice-floor: #b8d0da;
+  --ice-floor-alt: #afc9d5;
+  --ice-edge: #83a6b7;
+  --ice-frame: #7395a8;
+  --ice-frame-light: #9ebbc9;
+  --ice-frame-edge: #526e85;
+}
+
+.game:has(.space-board) .board-wrap {
+  background: radial-gradient(ellipse at 50% 58%, #788bb420, transparent 67%);
+}

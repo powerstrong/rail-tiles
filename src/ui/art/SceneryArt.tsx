@@ -16,13 +16,13 @@ export type TileVariant = 'grass' | 'stone' | 'paved';
 
 /** A raised board tile: top face plus a darker side band for a touch of depth. */
 export function TileBase({ variant, alt }: { variant: TileVariant; alt: boolean }) {
-  const top = variant === 'grass' ? (alt ? C.grassAlt : C.grass) : variant === 'stone' ? C.stone : C.paving;
-  const side = variant === 'grass' ? C.grassSide : C.stoneSide;
+  const top = variant === 'grass' ? (alt ? `var(--rail-grass-alt, ${C.grassAlt})` : `var(--rail-grass, ${C.grass})`) : variant === 'stone' ? C.stone : C.paving;
+  const side = variant === 'grass' ? `var(--rail-grass-edge, ${C.grassSide})` : C.stoneSide;
   return (
     <g>
       <rect x={-48} y={-45} width={96} height={95} rx={13} fill={side} />
       <rect x={-48} y={-48} width={96} height={93} rx={13} fill={top} />
-      <rect x={-46.5} y={-46.5} width={93} height={89} rx={11.5} fill="none" stroke={variant === 'grass' ? C.grassHi : C.cream} strokeWidth={1.5} opacity={0.45} />
+      <rect x={-46.5} y={-46.5} width={93} height={89} rx={11.5} fill="none" stroke={variant === 'grass' ? C.grassHi : C.cream} strokeWidth={1.5} opacity={0.34} />
       {variant === 'stone' &&
         [
           [-37, -37],
@@ -30,7 +30,7 @@ export function TileBase({ variant, alt }: { variant: TileVariant; alt: boolean 
           [-37, 34],
           [37, 34],
         ].map(([x, y]) => (
-          <g key={`${x}${y}`} transform={`translate(${x} ${y})`}>
+          <g key={`${x}${y}`} transform={`translate(${x} ${y})`} opacity=".6">
             <circle cy={1} r={3.5} fill={C.stoneSide} />
             <circle r={2.8} fill={C.bolt} />
             <path d="M-1.2 -1.2 L1.2 -1.2" stroke={C.cream} strokeWidth={1} strokeLinecap="round" />
@@ -41,7 +41,7 @@ export function TileBase({ variant, alt }: { variant: TileVariant; alt: boolean 
 }
 
 export const GroundDetail = memo(function GroundDetail({ seed }: { seed: number }) {
-  if (seed > 0.38) return null;
+  if (seed > 0.29) return null;
   const x = -30 + seed * 120;
   const y = 22 - seed * 70;
   if (seed < 0.13) {
