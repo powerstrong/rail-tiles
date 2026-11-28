@@ -3,6 +3,7 @@ import { ArtImage } from '../ui/art/ArtImage';
 import { Icon } from '../ui/primitives/Icon';
 import { IconButton } from '../ui/primitives/Button';
 import { Component, type CSSProperties, type ReactNode, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import { useBackButton } from '../ui/backButton';
 import { play } from '../ui/sound';
 import { StarRow } from '../ui/StageSelect';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -28,6 +29,12 @@ export default function LabApp({ onExit }: { onExit: () => void }) {
       live = false;
     };
   }, [dev]);
+
+  // The phone's back button inside the lab; on the lab's front page the app's own handler takes over.
+  useBackButton(view.name === 'list' ? null : () => {
+    if (view.name === 'play') refresh();
+    setView(view.name === 'play' ? { name: 'game', id: view.id } : { name: 'list' });
+  }, 1);
 
   if (!games) return <main className="lab2 lab2-page"><p className="lab2-loading">실험실 문을 여는 중…</p></main>;
   const game = 'id' in view ? games.find((g) => g.id === view.id) : undefined;

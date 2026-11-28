@@ -1,6 +1,7 @@
 import { StageRewardContext } from './ui/StageCompletion';
 import { ScreenBoundary } from './ui/ScreenBoundary';
 import { type Dispatch, type SetStateAction, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { useBackButton } from './ui/backButton';
 import { MemoryCollection } from './memory/MemoryCollection';
 import { memoryChapterNote } from './memory/stages';
 import { continueTarget } from './continue';
@@ -183,6 +184,28 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
     }
   }, [wanted, today, dailies]);
 
+  // The phone's back button: one screen back, the same place each screen's own back button goes.
+  const leaveGarage = (fromMap?: boolean) => {
+    setProgress((p) => ({ ...p, lookSeen: unlockedItems(totalStars(p)).length }));
+    setScreen(fromMap ? { name: 'worlds' } : { name: 'title' });
+  };
+  useBackButton(screen.name === 'title' ? null : () => {
+    switch (screen.name) {
+      case 'garage': return leaveGarage(screen.fromMap);
+      case 'save': return setScreen(screen.fromMap ? { name: 'worlds' } : { name: 'title' });
+      case 'worlds': return setScreen({ name: 'title' });
+      case 'lab': case 'board': case 'select': return setScreen({ name: 'worlds' });
+      case 'story': return setScreen(screen.farewell ? { name: 'select', world: screen.world } : { name: 'worlds' });
+      case 'daily':
+      case 'game': {
+        // A daily opened from the notice board goes back there; otherwise back to the world's list.
+        if (screen.name === 'daily' && screen.fromBoard) return setScreen({ name: 'board' });
+        const w = worldById(screen.world);
+        return w ? enter(w) : setScreen({ name: 'worlds' });
+      }
+    }
+  });
+
   if (screen.name === 'title') {
     return (
       <TitleScreen
@@ -204,10 +227,7 @@ function Screens({ progress, setProgress, look, onPlaying }: { progress: Progres
         stars={stars}
         seen={progress.lookSeen ?? STARTER_COUNT}
         onChange={(l) => setProgress((p) => ({ ...p, look: { ...l } }))}
-        onBack={() => {
-          setProgress((p) => ({ ...p, lookSeen: unlockedItems(totalStars(p)).length }));
-          setScreen(screen.fromMap ? { name: 'worlds' } : { name: 'title' });
-        }}
+        onBack={() => leaveGarage(screen.fromMap)}
       />
     );
   }
